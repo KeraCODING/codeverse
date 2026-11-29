@@ -47,6 +47,7 @@ export const MODULES: ModuleDef[] = [
   { id: "whatif", icon: "columns", group: "practice", phase: 9, status: "done", load: () => import("../modules/training/WhatIfPage") },
   { id: "dbstudio", icon: "layers", group: "practice", phase: 9, status: "done", load: () => import("../modules/dbstudio/DbStudioPage") },
   { id: "apistudio", icon: "bolt", group: "practice", phase: 9, status: "done", load: () => import("../modules/apistudio/ApiStudioPage") },
+  { id: "company", icon: "users", group: "practice", phase: 9, status: "done", load: () => import("../modules/company/CompanyPage") },
   // PRACTICE_PLACEHOLDER
 
   { id: "explain", icon: "spark", group: "tools", phase: 3, status: "done", load: () => import("../modules/explain/ExplainPage") },

@@ -154,7 +154,9 @@ export function pick(text: L | null | undefined, chain: readonly Locale[]): stri
 
 /** Locale chain for reading content: preferred, then Azerbaijani (primary), then English. */
 export function contentChain(preferred: Locale): Locale[] {
-  return [...new Set<Locale>([preferred, "az", "en"])];
+  // Turkish readers understand Azerbaijani best; Russian readers get English first.
+  const rest: Locale[] = preferred === "ru" ? ["en", "az"] : ["az", "en"];
+  return [...new Set<Locale>([preferred, ...rest])];
 }
 
 /** Every L value inside an object (deep). Used for translation-completeness tracking. */

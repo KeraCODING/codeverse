@@ -94,3 +94,6 @@
 .g-label { font-size: 10px; fill: var(--muted); }
 .holo .g-node text, .holo svg text { fill: var(--holo-text); }
 .holo .g-node text.holo-dim, .holo svg text.holo-dim { fill: var(--holo-dim); }
+.grow { flex: 1 1 auto; }
+.center { text-align: center; }
+.btn.small { padding: 3px 9px; font-size: 12px; min-height: 0; }

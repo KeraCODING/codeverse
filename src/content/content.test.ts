@@ -86,9 +86,10 @@ describe("lessons", () => {
 });
 
 describe("content helpers", () => {
-  it("falls back from the preferred locale to az, then en", () => {
-    expect(contentChain("ru")).toEqual(["ru", "az", "en"]);
-    expect(pick({ en: "E", az: "A" }, contentChain("ru"))).toBe("A");
+  it("falls back from the preferred locale (tr → az → en, ru → en → az)", () => {
+    expect(contentChain("ru")).toEqual(["ru", "en", "az"]);
+    expect(contentChain("tr")).toEqual(["tr", "az", "en"]);
+    expect(pick({ en: "E", az: "A" }, contentChain("ru"))).toBe("E");
     expect(pick({ en: "E" }, contentChain("tr"))).toBe("E");
     expect(pick({ ru: "R", az: "A" }, contentChain("ru"))).toBe("R");
   });
