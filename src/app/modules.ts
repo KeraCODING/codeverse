@@ -60,7 +60,7 @@ export const MODULES: ModuleDef[] = [
   { id: "gitviz", icon: "graph", group: "tools", phase: 6, status: "done", load: () => import("../modules/gitviz/GitVizPage") },
 
   { id: "projects", icon: "folder", group: "workspace", phase: 6, status: "done", load: () => import("../modules/projects/ProjectsPage") },
-  { id: "workspace", icon: "users", group: "workspace", phase: 7, status: "notStarted" },
+  { id: "workspace", icon: "users", group: "workspace", phase: 7, status: "done", load: () => import("../modules/team/TeamPage") },
   { id: "notes", icon: "note", group: "workspace", phase: 5, status: "done", load: () => import("../modules/notes/NotesPage") },
   { id: "library", icon: "bookmark", group: "workspace", phase: 5, status: "done", load: () => import("../modules/library/LibraryPage") },
 

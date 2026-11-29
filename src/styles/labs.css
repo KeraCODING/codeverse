@@ -30,7 +30,7 @@
 .lab-section-title { font-size: 0.8em; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 14px 0 6px; }
 .lab-stat-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .lab-stat { background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 6px 10px; min-width: 90px; }
-.lab-stat b { display: block; font-size: 1.15em; font-variant-numeric: tabular-nums; }
+.lab-stat b, .lab-stat strong { display: block; font-size: 1.15em; font-variant-numeric: tabular-nums; }
 .lab-stat span { font-size: 0.8em; color: var(--muted); }
 .lab-explain { border-left: 3px solid var(--accent); background: var(--bg-2); padding: 8px 12px; border-radius: 0 var(--radius) var(--radius) 0; min-height: 2.6em; }
 .lab-pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 0.78em; border: 1px solid var(--border); color: var(--text-2); background: var(--bg-2); }
