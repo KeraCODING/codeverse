@@ -33,6 +33,9 @@ export const MODULES: ModuleDef[] = [
 
   // ---- visual labs ----
   { id: "algoviz", icon: "chart", group: "labs", phase: 9, status: "done", load: () => import("../modules/algoviz/AlgoVizPage") },
+  { id: "animations", icon: "play", group: "labs", phase: 9, status: "done", load: () => import("../modules/animations/AnimationsPage") },
+  { id: "compiler", icon: "code", group: "labs", phase: 9, status: "done", load: () => import("../modules/compiler/CompilerPage") },
+  { id: "browser", icon: "globe", group: "labs", phase: 9, status: "done", load: () => import("../modules/browser/BrowserPage") },
   // LABS_PLACEHOLDER
   // ---- practice & simulation ----
   { id: "codereading", icon: "eye", group: "practice", phase: 9, status: "done", load: () => import("../modules/training/CodeReadingPage") },

@@ -92,3 +92,5 @@
 .g-edge.cycle { stroke: var(--error); }
 .g-edge.dim { opacity: 0.15; }
 .g-label { font-size: 10px; fill: var(--muted); }
+.holo .g-node text, .holo svg text { fill: var(--holo-text); }
+.holo .g-node text.holo-dim, .holo svg text.holo-dim { fill: var(--holo-dim); }
