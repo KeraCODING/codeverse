@@ -1,7 +1,8 @@
 import type { FieldInfo, L } from "../types";
+import { ROADMAPS } from "./roadmaps";
 
 // Development fields. Names in all four languages; descriptions az + en.
-// Roadmaps are written for some fields only; the rest show "not written yet".
+// Frontend and backend roadmaps are inline; the others live in roadmaps.ts.
 const n = (az: string, en: string, tr: string, ru: string): L => ({ az, en, tr, ru });
 const d = (az: string, en: string): L => ({ az, en });
 
@@ -62,3 +63,5 @@ export const FIELDS: FieldInfo[] = [
   { id: "networking", name: n("Kompüter şəbəkələri", "Computer Networking", "Bilgisayar Ağları", "Компьютерные сети"), desc: d("Kompüterlərin məlumat mübadiləsi: IP, TCP/UDP, DNS, HTTP.", "How computers exchange data: IP, TCP/UDP, DNS, HTTP."), languages: ["python", "c", "go"], technologies: [] },
   { id: "graphics", name: n("Kompüter qrafikası", "Computer Graphics", "Bilgisayar Grafikleri", "Компьютерная графика"), desc: d("Ekranda 2D və 3D təsvirlərin yaradılması və renderinqi.", "Creating and rendering 2D and 3D images on screen."), languages: ["cpp", "c", "rust"], technologies: ["unreal", "godot", "opencv"] },
 ];
+
+for (const f of FIELDS) f.roadmap ??= ROADMAPS[f.id];

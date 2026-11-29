@@ -145,3 +145,12 @@ describe("simple explanations", () => {
     }
   });
 });
+
+describe("development fields", () => {
+  it("every field has a roadmap in az and en", () => {
+    for (const f of FIELDS) {
+      expect(f.roadmap?.length ?? 0, f.id).toBeGreaterThanOrEqual(6);
+      for (const step of f.roadmap!) expect(step.az && step.en, f.id).toBeTruthy();
+    }
+  });
+});
