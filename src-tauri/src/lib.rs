@@ -34,6 +34,9 @@ fn user_db_migrations() -> Vec<Migration> {
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
+        // API Studio: HTTP and WebSocket requests the learner sends explicitly (see capabilities).
+        .plugin(tauri_plugin_http::init())
+        .plugin(tauri_plugin_websocket::init())
         .plugin(
             tauri_plugin_sql::Builder::default()
                 .add_migrations("sqlite:user.db", user_db_migrations())
