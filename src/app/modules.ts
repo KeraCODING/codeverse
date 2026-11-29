@@ -6,7 +6,7 @@ export type ModuleStatus = "done" | "inProgress" | "notStarted";
 export interface ModuleDef {
   id: string;
   icon: IconName;
-  group: "overview" | "learn" | "tools" | "workspace" | "system";
+  group: "overview" | "learn" | "labs" | "practice" | "tools" | "workspace" | "system";
   phase: number;
   status: ModuleStatus;
   /** Present only for implemented modules. Each is a separate lazy chunk. */
@@ -31,6 +31,12 @@ export const MODULES: ModuleDef[] = [
   { id: "cheatsheets", icon: "doc", group: "learn", phase: 5, status: "done", load: () => import("../modules/cheatsheets/CheatSheetsPage") },
   { id: "security", icon: "shield", group: "learn", phase: 8, status: "done", load: () => import("../modules/security/SecurityPage") },
 
+  // ---- visual labs ----
+  { id: "algoviz", icon: "chart", group: "labs", phase: 9, status: "done", load: () => import("../modules/algoviz/AlgoVizPage") },
+  // LABS_PLACEHOLDER
+  // ---- practice & simulation ----
+  // PRACTICE_PLACEHOLDER
+
   { id: "explain", icon: "spark", group: "tools", phase: 3, status: "done", load: () => import("../modules/explain/ExplainPage") },
   { id: "search", icon: "search", group: "tools", phase: 3, status: "done", load: () => import("../modules/search/SearchPage") },
   { id: "errors", icon: "alert", group: "tools", phase: 3, status: "done", load: () => import("../modules/errors/ErrorsPage") },
@@ -48,6 +54,6 @@ export const MODULES: ModuleDef[] = [
   { id: "diagnostics", icon: "gauge", group: "system", phase: 1, status: "done", load: () => import("../modules/diagnostics/DiagnosticsPage") },
 ];
 
-export const GROUPS = ["overview", "learn", "tools", "workspace", "system"] as const;
+export const GROUPS = ["overview", "learn", "labs", "practice", "tools", "workspace", "system"] as const;
 
 export const findModule = (id: string) => MODULES.find((m) => m.id === id);
