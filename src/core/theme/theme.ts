@@ -6,6 +6,7 @@ const SYSTEM_QUERY = "(prefers-color-scheme: dark)";
 
 export function resolveTheme(mode: ThemeMode, systemPrefersDark: boolean): ResolvedTheme {
   if (mode === "system") return systemPrefersDark ? "dark" : "light";
+  if (mode === "hologram") return "dark";
   return mode;
 }
 
@@ -17,6 +18,7 @@ export function systemPrefersDark(): boolean {
 export function applyAppearance(s: Settings, root: HTMLElement = document.documentElement): ResolvedTheme {
   const resolved = resolveTheme(s.theme, systemPrefersDark());
   root.dataset.theme = resolved;
+  root.dataset.skin = s.theme === "hologram" ? "holo" : "plain";
   root.dataset.accent = s.accent;
   root.dataset.density = s.density;
   root.dataset.motion = s.reduceMotion || s.lowResourceMode ? "reduced" : "full";

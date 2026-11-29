@@ -70,3 +70,21 @@
 @media (prefers-reduced-motion: reduce) {
   :root { --dur: 0ms; }
 }
+
+/* Hologram skin: deep navy, cyan light, glass panels. Applied on top of the dark theme. */
+:root[data-skin="holo"] {
+  --bg: #050b16;
+  --sidebar: #07101f;
+  --bg-2: #0a1628;
+  --card: rgb(12 28 48 / 0.72);
+  --text: #d7f3ff;
+  --text-2: #8fc4dc;
+  --muted: #7fb0c8;
+  --border: rgb(90 210 255 / 0.22);
+  --accent: #46d7ff;
+  --accent-2: #7a8cff;
+  --success: #5ee6b0;
+  --warning: #ffcc66;
+  --error: #ff7a90;
+  --on-accent: #031021;
+}

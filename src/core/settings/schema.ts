@@ -5,7 +5,7 @@
 export const LOCALES = ["az", "tr", "en", "ru"] as const;
 export type Locale = (typeof LOCALES)[number];
 
-export const THEMES = ["dark", "light", "system"] as const;
+export const THEMES = ["dark", "light", "system", "hologram"] as const;
 export type ThemeMode = (typeof THEMES)[number];
 
 export const ACCENTS = ["slate", "sage", "sand", "rose", "violet"] as const;
