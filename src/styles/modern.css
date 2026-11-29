@@ -228,7 +228,7 @@ kbd {
 .hb-sub { display: flex; align-items: center; gap: 6px; margin: 14px 0 0; font-size: 0.95em; color: var(--text-2); }
 
 /* ---- GhostCoder: brand, top bar, sidebar filter ---- */
-.brand-mark { --brand-ink: var(--on-accent); background: linear-gradient(135deg, var(--accent), var(--accent-2, var(--accent))); }
+.brand-mark { --brand-ink: #2c3f6b; color: #f4f7fc; background: linear-gradient(135deg, #5d78c4, #2f9a86); }
 .brand-name { font-weight: 700; letter-spacing: -0.01em; }
 .nav-filter-wrap { padding: 0 10px 6px; }
 .nav-filter { width: 100%; font: inherit; font-size: 13px; padding: 6px 10px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--bg-2); color: var(--text); }

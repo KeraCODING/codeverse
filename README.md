@@ -8,7 +8,7 @@ masaüstü proqramdır. İnterfeys dilləri: Azərbaycan (əsas), Türk, İngili
 ## Yüklə və quraşdır (Windows 10 / 11)
 
 1. [**Releases**](https://github.com/KeraCODING/codeverse/releases/latest) səhifəsindən
-   `GhostCoder_0.3.0_x64-setup.exe` faylını yükləyin. Python daxil olduğu üçün fayl əvvəlkindən böyükdür; internet olmadan işləyir.
+   `GhostCoder_0.5.0_x64-setup.exe` faylını yükləyin. Python daxil olduğu üçün fayl əvvəlkindən böyükdür; internet olmadan işləyir.
 2. Faylı işə salın. Administrator hüququ lazım deyil.
 3. Windows "Windows protected your PC" (SmartScreen) desə: **More info → Run anyway**.
    Bu, quraşdırıcının hələ rəqəmsal imzası olmadığı üçündür.
@@ -27,6 +27,10 @@ Windows Parametrləri → Proqramlar → GhostCoder.
 - **Qeydlərim, Kod kitabxanası, Kartlar (aralıqlı təkrar), Yol xəritəsi, Layihə mərkəzi**
 - **Qısa bələdçilər, Git və GitHub, Git vizualizatoru, Vizual öyrənmə**
 - **Kibertəhlükəsizlik akademiyası** — müdafiə yönümlü, təhsil məqsədli
+- **Vizual laboratoriyalar** — Alqoritm vizualizatoru, Animasiya mühərriki, Kompilyatorun içi, Brauzerin içi, Bilik qrafı, Texnologiya qalaktikası, Arxitektura vizualizatoru, Canlı arxitektura qurucusu, Proqramlaşdırmanın fizikası
+- **Praktika** — Kod oxuma, Kodu sındır, "Nə olar əgər", Verilənlər bazası studiyası, API studiyası, Proqram şirkəti simulyatoru, İnsident simulyatoru
+- **Komanda iş sahəsi** — komandalar, rollar və icazələr, lövhələr, müzakirələr, paylaşılan sənəd və kod (JSON ilə paylaşma və birləşdirmə)
+- **Sevimlilər, son fəaliyyət, bildirişlər, klaviatura qısayolları (?), profil**
 
 Bütün məlumatlar yalnız sizin kompüterinizdə saxlanılır.
 

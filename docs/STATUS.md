@@ -1,6 +1,19 @@
 # GhostCoder — Development Status
 
-Last updated: 2026-11-29 · Version 0.4.0
+Last updated: 2026-11-30 · Version 0.5.0
+
+## 0.5.0 — GhostCoder: labs, simulators, team workspace (2026-11-30)
+
+| Item | Evidence |
+|---|---|
+| Renamed to **GhostCoder** (window, installer, brand, texts, new icon). Internal identifier and storage keys unchanged, so existing data is kept | build |
+| **Labs:** Algorithm visualizer (25 algorithms, step player), Animation engine, Inside the compiler (lexer → parser → IR → optimiser → bytecode → VM), Inside the browser (10 stages, sandboxed iframes), Knowledge graph, Technology galaxy, Architecture visualizer (local folder analysis in a worker), Live architecture builder (templates, design review, request tracing, JSON/SVG/PNG), Physics of programming (number systems, logic, matrices, probability, geometry, integrators, numerical methods, exercises) | tests + browser |
+| **Practice:** Code reading (24), Break the code (17 bugs, tests run in sandboxes), What happens if (traced Python), Database studio (query plans, ERD designer, DDL for 4 dialects, indexes, transactions, normalisation, NoSQL, DB world), API studio (collections, environments, auth, GraphQL, WebSocket, docs export; real HTTP via the Tauri HTTP plugin), Software company simulator (3 projects × 4 roles, sprints, events, evaluation), Production incident simulator (6 scenarios, simulated terminal, metrics, postmortem) | tests + browser |
+| **Team workspace:** teams, owner/admin/member/viewer permissions, boards, comments, discussions, shared docs and code, export/import with merge. Real-time sync would need a server, accounts, CRDTs and a database — explained in the app | tests |
+| **Global UI:** favorites (Alt+S), notifications (Alt+N), shortcuts (?), sidebar filter (/), profile, recent activity on the dashboard. Daily goal removed; study time is shown without targets | browser |
+| Roadmaps written for all 27 development fields | test |
+| Russian content falls back to English, Turkish to Azerbaijani | test |
+| `npm test`: **379 passed** | |
 
 ## 0.4.0 — A handbook for every language (2026-11-29)
 
