@@ -69,8 +69,8 @@ export function forceLayout(nodes: LNode[], edges: LEdge[], opts: { iterations?:
     for (let i = 0; i < n; i++) {
       if (pos[i].fixed) continue;
       // gentle pull to the centre keeps disconnected parts on screen
-      dx[i] -= pos[i].x * 0.02;
-      dy[i] -= pos[i].y * 0.02;
+      dx[i] -= pos[i].x * 1;
+      dy[i] -= pos[i].y * 1;
       const d = Math.sqrt(dx[i] * dx[i] + dy[i] * dy[i]) || 1;
       const m = Math.min(d, temp);
       pos[i].x += (dx[i] / d) * m;

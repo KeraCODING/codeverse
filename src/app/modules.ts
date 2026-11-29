@@ -36,6 +36,10 @@ export const MODULES: ModuleDef[] = [
   { id: "animations", icon: "play", group: "labs", phase: 9, status: "done", load: () => import("../modules/animations/AnimationsPage") },
   { id: "compiler", icon: "code", group: "labs", phase: 9, status: "done", load: () => import("../modules/compiler/CompilerPage") },
   { id: "browser", icon: "globe", group: "labs", phase: 9, status: "done", load: () => import("../modules/browser/BrowserPage") },
+  { id: "knowledge", icon: "graph", group: "labs", phase: 9, status: "done", load: () => import("../modules/knowledge/KnowledgePage") },
+  { id: "galaxy", icon: "spark", group: "labs", phase: 9, status: "done", load: () => import("../modules/knowledge/GalaxyPage") },
+  { id: "archviz", icon: "folder", group: "labs", phase: 9, status: "done", load: () => import("../modules/archviz/ArchVizPage") },
+  { id: "archbuilder", icon: "box", group: "labs", phase: 9, status: "done", load: () => import("../modules/archbuilder/ArchBuilderPage") },
   // LABS_PLACEHOLDER
   // ---- practice & simulation ----
   { id: "codereading", icon: "eye", group: "practice", phase: 9, status: "done", load: () => import("../modules/training/CodeReadingPage") },

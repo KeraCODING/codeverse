@@ -371,7 +371,7 @@ export default function ApiStudioPage() {
                 </label>
               </div>
               <KVEditor rows={e.vars} onChange={(vars) => setEnvs((all) => all.map((x) => (x.id === e.id ? { ...x, vars } : x)))} />
-              <p className="small muted">{t("apistudio.envHelp")}</p>
+              <p className="small muted">{t("apistudio.envHelp", { v: "{{name}}", tk: "{{token}}" })}</p>
             </div>
           ))}
           <button type="button" className="btn" onClick={() => setEnvs((all) => [...all, { id: uid(), name: `Env ${all.length + 1}`, vars: [{ key: "base", value: "https://", on: true }] }])}>

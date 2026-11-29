@@ -23,3 +23,4 @@
 .api-life-bar .d { background: var(--success); }
 .api-ws-log { height: 280px; overflow: auto; background: #0c0f14; color: #d6dde6; border-radius: var(--radius); padding: 8px 10px; margin: 8px 0; font-family: var(--code-font); font-size: 12.5px; }
 .api-ws.in { color: #7fe0c4; } .api-ws.out { color: #e2b86b; } .api-ws.sys { color: #8aa0b8; }
+.api-line .lab-select { flex: 0 0 auto; width: auto; }

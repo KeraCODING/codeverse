@@ -1,0 +1,24 @@
+.ab-layout { display: grid; grid-template-columns: 200px minmax(0, 1fr) 280px; gap: var(--gap); align-items: start; }
+@media (max-width: 1200px) { .ab-layout { grid-template-columns: 1fr; } }
+.ab-palette { max-height: 640px; overflow: auto; }
+.ab-pal-item { display: flex; gap: 8px; width: 100%; text-align: left; font: inherit; font-size: 13px; background: var(--bg-2); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius); padding: 6px 8px; margin-bottom: 4px; cursor: grab; }
+.ab-pal-item:hover { border-color: var(--accent); }
+.ab-canvas { position: relative; border-radius: var(--radius-lg, 10px); border: 1px solid #1d2a3b; overflow: hidden; }
+.ab-canvas svg { width: 100%; height: auto; display: block; touch-action: none; }
+.ab-empty { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #8aa0b8; pointer-events: none; }
+.ab-node { cursor: grab; }
+.ab-node rect { fill: #0f1a29; stroke: #2a3b52; stroke-width: 1.5; transition: stroke var(--dur); }
+.ab-node.on rect { stroke: #6fb3ff; filter: drop-shadow(0 0 6px #6fb3ff66); }
+.ab-node.warn rect { stroke: #e2b86b; }
+.ab-node text { pointer-events: none; }
+.ab-icon { font-size: 16px; }
+.ab-name { font-size: 13px; font-weight: 600; }
+.ab-tech { font-size: 11px; fill: #8aa0b8 !important; }
+.ab-link { stroke: #4a6688; stroke-width: 1.8; }
+.ab-link.async { stroke-dasharray: 6 6; }
+.ab-link.on { stroke: #6fb3ff; stroke-width: 2.6; }
+.ab-link-g { cursor: pointer; }
+.ab-proto { font-size: 10px; fill: #8aa0b8 !important; pointer-events: none; }
+.ab-props { max-height: 640px; overflow: auto; }
+.ab-warn { padding-left: 4px; list-style: none; margin: 0; display: grid; gap: 6px; font-size: 13px; }
+.ab-warn li.warn { color: var(--warning); }

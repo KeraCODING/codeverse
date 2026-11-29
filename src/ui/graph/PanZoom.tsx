@@ -32,8 +32,11 @@ export function PanZoom({
   const fit = useCallback((): View => {
     const w = Math.max(1, bounds.maxX - bounds.minX);
     const h = Math.max(1, bounds.maxY - bounds.minY);
-    const k = Math.min(2, Math.max(0.1, Math.min((width - 40) / w, (height - 40) / h)));
-    return { k, x: width / 2 - (bounds.minX + w / 2) * k, y: height / 2 - (bounds.minY + h / 2) * k };
+    const raw = Math.min((width - 40) / w, (height - 40) / h);
+    // Never start so far out that labels become unreadable; show the top-centre instead.
+    const k = Math.min(2, Math.max(0.65, raw));
+    const y = k > raw && h * k > height - 40 ? 20 - bounds.minY * k : height / 2 - (bounds.minY + h / 2) * k;
+    return { k, x: width / 2 - (bounds.minX + w / 2) * k, y };
   }, [bounds.minX, bounds.minY, bounds.maxX, bounds.maxY, width, height]);
   const [view, setView] = useState<View>(fit);
   const fitKey = `${bounds.minX}|${bounds.minY}|${bounds.maxX}|${bounds.maxY}|${width}|${height}`;
