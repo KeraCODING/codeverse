@@ -40,6 +40,7 @@ export const MODULES: ModuleDef[] = [
   { id: "galaxy", icon: "spark", group: "labs", phase: 9, status: "done", load: () => import("../modules/knowledge/GalaxyPage") },
   { id: "archviz", icon: "folder", group: "labs", phase: 9, status: "done", load: () => import("../modules/archviz/ArchVizPage") },
   { id: "archbuilder", icon: "box", group: "labs", phase: 9, status: "done", load: () => import("../modules/archbuilder/ArchBuilderPage") },
+  { id: "mathphys", icon: "bolt", group: "labs", phase: 9, status: "done", load: () => import("../modules/mathphys/MathPhysPage") },
   // LABS_PLACEHOLDER
   // ---- practice & simulation ----
   { id: "codereading", icon: "eye", group: "practice", phase: 9, status: "done", load: () => import("../modules/training/CodeReadingPage") },
