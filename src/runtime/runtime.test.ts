@@ -220,6 +220,51 @@ describe("handbook examples print what the handbook says", () => {
   });
 });
 
+describe("training content runs as documented", () => {
+  it("code-reading exercises marked as verified print exactly what the answers say", async () => {
+    const { READING } = await import("../modules/training/reading");
+    let checked = 0;
+    for (const ex of READING) {
+      if (ex.verified === undefined) continue;
+      checked++;
+      const lang = ex.lang as PracticeTask["lang"];
+      expect(normalizeOutput(safeRun({ lang }, ex.code)), ex.id).toBe(normalizeOutput(ex.verified));
+      for (const q of ex.questions) if (q.kind === "output") expect(normalizeOutput(q.answer), ex.id).toBe(normalizeOutput(ex.verified));
+    }
+    expect(checked).toBeGreaterThan(15);
+  });
+
+  it("Break the Code: buggy code fails its tests and the solution passes", async () => {
+    const { BUGS, buildTestProgram, readReport } = await import("../modules/training/breakcode");
+    for (const c of BUGS) {
+      const lang = c.lang as PracticeTask["lang"];
+      const exec = (code: string) => {
+        try {
+          return { out: run({ lang }, buildTestProgram(c, code)), ok: true };
+        } catch (e) {
+          return { out: String((e as Error).message), ok: false };
+        }
+      };
+      const good = exec(c.solution);
+      expect(readReport(c, good.out, good.ok).ok, `${c.id} solution: ${good.out}`).toBe(true);
+      const bad = exec(c.buggy);
+      expect(readReport(c, bad.out, bad.ok).ok, `${c.id} buggy`).toBe(false);
+    }
+  });
+
+  it("What-if: the Python tracer reports output, executed lines and final variables", async () => {
+    const { pythonTraceProgram, parseTrace, EXPERIMENTS } = await import("../modules/training/whatif");
+    const tr = parseTrace(runPyInNode(pythonTraceProgram("total = 0\nfor i in range(3):\n    total += i\nprint(total)")));
+    expect(tr.output).toBe("3");
+    expect(tr.events.map((e) => e[0])).toEqual([1, 2, 3, 2, 3, 2, 3, 2, 4]);
+    expect(tr.final).toEqual({ total: "3", i: "2" });
+    const err = parseTrace(runPyInNode(pythonTraceProgram("x = 1\ny = x / 0")));
+    expect(err.error?.[0]).toBe("ZeroDivisionError");
+    expect(err.error?.[2]).toBe(2);
+    for (const ex of EXPERIMENTS) for (const tw of ex.tweaks) expect(ex.code.includes(tw.from) || ex.tweaks.some((o) => o.to.includes(tw.from)), `${ex.id}: ${tw.from}`).toBe(true);
+  });
+});
+
 describe("TypeScript runner", () => {
   it("removes types but keeps every line in place", () => {
     const src = "interface A {\n  x: number;\n}\nconst a: A = { x: 1 };\nlet s: string = \"hi\";\nconsole.log(a.x, s);";

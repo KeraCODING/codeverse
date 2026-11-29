@@ -35,6 +35,9 @@ export const MODULES: ModuleDef[] = [
   { id: "algoviz", icon: "chart", group: "labs", phase: 9, status: "done", load: () => import("../modules/algoviz/AlgoVizPage") },
   // LABS_PLACEHOLDER
   // ---- practice & simulation ----
+  { id: "codereading", icon: "eye", group: "practice", phase: 9, status: "done", load: () => import("../modules/training/CodeReadingPage") },
+  { id: "breakcode", icon: "alert", group: "practice", phase: 9, status: "done", load: () => import("../modules/training/BreakCodePage") },
+  { id: "whatif", icon: "columns", group: "practice", phase: 9, status: "done", load: () => import("../modules/training/WhatIfPage") },
   // PRACTICE_PLACEHOLDER
 
   { id: "explain", icon: "spark", group: "tools", phase: 3, status: "done", load: () => import("../modules/explain/ExplainPage") },
