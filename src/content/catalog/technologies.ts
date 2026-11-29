@@ -33,7 +33,7 @@ export const TECHNOLOGIES: TechInfo[] = [
   t("compose", "Jetpack Compose", "mobile", "kotlin", "Android üçün deklarativ interfeys toolkiti.", "A declarative UI toolkit for Android.", "https://developer.android.com/compose"),
   // Desktop
   t("electron", "Electron", "desktop", "javascript", "Chromium və Node.js ilə masaüstü tətbiqlər yaratmaq üçün freymvork.", "A framework for desktop apps built on Chromium and Node.js.", "https://www.electronjs.org/docs/latest"),
-  t("tauri", "Tauri", "desktop", "rust", "Sistemin veb görünüşündən (WebView) istifadə edən yüngül masaüstü freymvork; CODEVERSE də onunla qurulub.", "A lightweight desktop framework that uses the system WebView; CODEVERSE is built with it.", "https://v2.tauri.app/"),
+  t("tauri", "Tauri", "desktop", "rust", "Sistemin veb görünüşündən (WebView) istifadə edən yüngül masaüstü freymvork; GhostCoder də onunla qurulub.", "A lightweight desktop framework that uses the system WebView; GhostCoder is built with it.", "https://v2.tauri.app/"),
   t("maui", ".NET MAUI", "desktop", "csharp", "Bir kod bazasından Windows, macOS, Android və iOS tətbiqləri yaradan .NET freymvorku.", "A .NET framework for Windows, macOS, Android and iOS apps from one codebase.", "https://learn.microsoft.com/dotnet/maui/"),
   t("wpf", "WPF", "desktop", "csharp", "XAML ilə Windows masaüstü tətbiqləri yaratmaq üçün .NET freymvorku.", "A .NET framework for Windows desktop apps using XAML.", "https://learn.microsoft.com/dotnet/desktop/wpf/"),
   // AI & data
@@ -56,7 +56,7 @@ export const TECHNOLOGIES: TechInfo[] = [
   t("redis", "Redis", "infra", null, "Yaddaşda işləyən açar-dəyər verilənlər anbarı; keş üçün geniş istifadə olunur.", "An in-memory key-value data store, widely used for caching.", "https://redis.io/docs/latest/"),
   t("postgresql", "PostgreSQL", "infra", "sql", "Güclü açıq mənbəli relyasion verilənlər bazası.", "A powerful open-source relational database.", "https://www.postgresql.org/docs/"),
   t("mysql", "MySQL", "infra", "sql", "Geniş yayılmış açıq mənbəli relyasion verilənlər bazası.", "A widely used open-source relational database.", "https://dev.mysql.com/doc/"),
-  t("sqlite", "SQLite", "infra", "sql", "Fayl şəklində işləyən, server tələb etməyən verilənlər bazası; CODEVERSE də ondan istifadə edir.", "A serverless, file-based database; CODEVERSE uses it too.", "https://www.sqlite.org/docs.html"),
+  t("sqlite", "SQLite", "infra", "sql", "Fayl şəklində işləyən, server tələb etməyən verilənlər bazası; GhostCoder də ondan istifadə edir.", "A serverless, file-based database; GhostCoder uses it too.", "https://www.sqlite.org/docs.html"),
   t("mongodb", "MongoDB", "infra", null, "Məlumatı JSON-a bənzər sənədlər kimi saxlayan NoSQL verilənlər bazası.", "A NoSQL database that stores JSON-like documents.", "https://www.mongodb.com/docs/"),
   t("supabase", "Supabase", "infra", "sql", "PostgreSQL üzərində autentifikasiya, real vaxt və saxlama təqdim edən backend platforması.", "A backend platform offering auth, realtime and storage on top of PostgreSQL.", "https://supabase.com/docs"),
   t("firebase", "Firebase", "infra", null, "Google-un autentifikasiya, verilənlər bazası və hostinq xidmətləri platforması.", "Google's platform for auth, databases and hosting.", "https://firebase.google.com/docs"),

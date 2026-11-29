@@ -8,7 +8,7 @@ type Part = "html" | "css" | "js";
 
 export const WEB_STARTER: Record<Part, string> = {
   html: `<main class="card">
-  <h1>Salam, CODEVERSE!</h1>
+  <h1>Salam, GhostCoder!</h1>
   <p>Düyməyə basın: <strong id="count">0</strong></p>
   <button id="btn">+1</button>
 </main>

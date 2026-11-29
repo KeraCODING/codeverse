@@ -30,10 +30,10 @@
     "Последние 7 дней"
   ],
   "dashboard.goal.note": [
-    "Vaxt CODEVERSE açıq olduqda və siz aktiv olduqda sayılır; 2 dəqiqə hərəkətsizlikdən sonra dayanır. Yalnız bu cihazda saxlanılır.",
-    "Time counts while CODEVERSE is open and you are active; it pauses after 2 minutes without input. Stored on this device only.",
-    "Süre, CODEVERSE açıkken ve siz etkinken sayılır; 2 dakika hareketsizlikten sonra durur. Yalnızca bu cihazda saklanır.",
-    "Время считается, пока CODEVERSE открыт и вы активны; после 2 минут бездействия счёт останавливается. Хранится только на этом устройстве."
+    "Vaxt GhostCoder açıq olduqda və siz aktiv olduqda sayılır; 2 dəqiqə hərəkətsizlikdən sonra dayanır. Yalnız bu cihazda saxlanılır.",
+    "Time counts while GhostCoder is open and you are active; it pauses after 2 minutes without input. Stored on this device only.",
+    "Süre, GhostCoder açıkken ve siz etkinken sayılır; 2 dakika hareketsizlikten sonra durur. Yalnızca bu cihazda saklanır.",
+    "Время считается, пока GhostCoder открыт и вы активны; после 2 минут бездействия счёт останавливается. Хранится только на этом устройстве."
   ],
   "dashboard.goal.off": [
     "Öyrənmə vaxtı ölçülmür, çünki Parametrlər → Məxfilik bölməsində fəaliyyətin qeydə alınması söndürülüb.",

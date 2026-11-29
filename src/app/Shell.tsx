@@ -7,6 +7,7 @@ import { useI18n } from "../core/i18n/i18n";
 import { useSettings } from "../core/settings/SettingsContext";
 import { useStudyTracker } from "../core/study/useStudy";
 import { onPaletteOpen, openPalette } from "./paletteBus";
+import { TopBar } from "./TopBar";
 
 const CommandPalette = lazy(() => import("./CommandPalette"));
 
@@ -49,7 +50,7 @@ export function Shell({ storageWarning }: { storageWarning?: string }) {
     } catch {
       /* ignore */
     }
-    document.title = `${t(`module.${id}.title`)} · CODEVERSE`;
+    document.title = `${t(`module.${id}.title`)} · GhostCoder`;
     // Log real navigations only: not the initial page, not StrictMode's repeated effect run.
     const prev = prevId.current;
     prevId.current = id;
@@ -88,6 +89,7 @@ export function Shell({ storageWarning }: { storageWarning?: string }) {
             {t("storage.memoryFallback")}
           </div>
         )}
+        <TopBar moduleId={id} />
         {/* The boundary stays mounted across pages, so a transition can keep the old page visible. */}
         <Suspense fallback={<div className="loading">{t("common.loading")}</div>}>
           <div className="page-enter" key={id}>

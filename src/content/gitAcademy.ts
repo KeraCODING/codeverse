@@ -620,7 +620,7 @@ const GIT: GitTopic[] = [
     ),
     examples: [
       ex(
-        code("<<<<<<< HEAD", "<h1>Welcome to CODEVERSE</h1>", "=======", "<h1>Welcome, developer!</h1>", ">>>>>>> feature/greeting"),
+        code("<<<<<<< HEAD", "<h1>Welcome to GhostCoder</h1>", "=======", "<h1>Welcome, developer!</h1>", ">>>>>>> feature/greeting"),
         l("Konfliktli faylın görünüşü: yuxarıda cari branch-ın (HEAD), aşağıda birləşdirilən branch-ın versiyası.", "What a conflicted file looks like: the current branch (HEAD) version on top, the merged branch's version below."),
       ),
       ex(

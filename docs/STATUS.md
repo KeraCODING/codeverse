@@ -1,4 +1,4 @@
-# CODEVERSE — Development Status
+# GhostCoder — Development Status
 
 Last updated: 2026-11-29 · Version 0.4.0
 
@@ -99,8 +99,8 @@ The Rust release profile was already size-optimised (LTO, `opt-level = "s"`, str
 
 ## Installer (0.2.0)
 * NSIS only (the English-only MSI was dropped). Installs per user into
-  `%LOCALAPPDATA%\CODEVERSE` without administrator rights; Start-menu folder "CODEVERSE" and a
-  desktop shortcut; uninstall entry under Apps (publisher "CODEVERSE", category Education).
+  `%LOCALAPPDATA%\GhostCoder` without administrator rights; Start-menu folder "GhostCoder" and a
+  desktop shortcut; uninstall entry under Apps (publisher "GhostCoder", category Education).
 * Installer languages: Turkish, English, Russian with a language selector (NSIS has no
   Azerbaijani language file; the OS language is chosen automatically). The app itself starts in
   Azerbaijani.

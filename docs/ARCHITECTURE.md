@@ -1,4 +1,4 @@
-# CODEVERSE — Architecture Plan
+# GhostCoder — Architecture Plan
 
 Status: Phase 1 (Core Foundation). Last updated 2026-11-22.
 
@@ -17,7 +17,7 @@ so the Tauri desktop shell is written but has not been compiled yet (see STATUS.
 | .NET MAUI / WPF | 30–80 MB | 80–200 MB | medium | No shared web build; would need a second UI for the web app. |
 | Flutter desktop | 20–40 MB | 100–200 MB | fast | Web build is heavy; weak code-editor ecosystem. |
 
-Figures are typical published ranges, not measurements of CODEVERSE. Real numbers will be
+Figures are typical published ranges, not measurements of GhostCoder. Real numbers will be
 recorded in STATUS.md once the desktop build runs.
 
 Frontend: **React 19 + TypeScript + Vite**. Same code serves the desktop WebView and the web app.

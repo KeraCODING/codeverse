@@ -1,20 +1,20 @@
-# CODEVERSE
+# GhostCoder
 
 **Sadəcə kod yazma. Hər sətri başa düş.** — *Don't just write code. Understand every line.*
 
-CODEVERSE proqramlaşdırmanı sıfırdan peşəkar səviyyəyə qədər öyrənmək üçün yüngül, internetsiz işləyən
+GhostCoder proqramlaşdırmanı sıfırdan peşəkar səviyyəyə qədər öyrənmək üçün yüngül, internetsiz işləyən
 masaüstü proqramdır. İnterfeys dilləri: Azərbaycan (əsas), Türk, İngilis, Rus.
 
 ## Yüklə və quraşdır (Windows 10 / 11)
 
 1. [**Releases**](https://github.com/KeraCODING/codeverse/releases/latest) səhifəsindən
-   `CODEVERSE_0.3.0_x64-setup.exe` faylını yükləyin. Python daxil olduğu üçün fayl əvvəlkindən böyükdür; internet olmadan işləyir.
+   `GhostCoder_0.3.0_x64-setup.exe` faylını yükləyin. Python daxil olduğu üçün fayl əvvəlkindən böyükdür; internet olmadan işləyir.
 2. Faylı işə salın. Administrator hüququ lazım deyil.
 3. Windows "Windows protected your PC" (SmartScreen) desə: **More info → Run anyway**.
    Bu, quraşdırıcının hələ rəqəmsal imzası olmadığı üçündür.
 
-Proqram iş masasında və Start menyusunda "CODEVERSE" qısayolu yaradır. Silmək üçün:
-Windows Parametrləri → Proqramlar → CODEVERSE.
+Proqram iş masasında və Start menyusunda "GhostCoder" qısayolu yaradır. Silmək üçün:
+Windows Parametrləri → Proqramlar → GhostCoder.
 
 ## Nələr var
 

@@ -48,5 +48,5 @@ async function boot() {
 
 boot().catch((err) => {
   console.error(err);
-  document.getElementById("root")!.textContent = "CODEVERSE failed to start: " + String(err);
+  document.getElementById("root")!.textContent = "GhostCoder failed to start: " + String(err);
 });

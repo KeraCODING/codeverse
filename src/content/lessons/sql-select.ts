@@ -22,8 +22,8 @@ const lesson: Lesson = {
       en: "Almost every application stores data in a database. To display, search or report on it you need `SELECT`.",
     },
     where: {
-      az: "Veb saytların backend-i, analitika və hesabatlar, mobil tətbiqlərdə SQLite. CODEVERSE də öz məlumatını SQLite-da saxlayır.",
-      en: "Website backends, analytics and reports, SQLite in mobile apps. CODEVERSE itself stores its data in SQLite.",
+      az: "Veb saytların backend-i, analitika və hesabatlar, mobil tətbiqlərdə SQLite. GhostCoder də öz məlumatını SQLite-da saxlayır.",
+      en: "Website backends, analytics and reports, SQLite in mobile apps. GhostCoder itself stores its data in SQLite.",
     },
   },
   syntax: {

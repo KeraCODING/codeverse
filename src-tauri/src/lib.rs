@@ -43,5 +43,5 @@ pub fn run() {
                 .build(),
         )
         .run(tauri::generate_context!())
-        .expect("error while running CODEVERSE");
+        .expect("error while running GhostCoder");
 }

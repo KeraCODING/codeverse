@@ -59,7 +59,7 @@ export class MockApi {
       }
     };
     try {
-      if (path === "/" && m === "GET") return { status: 200, body: { name: "CODEVERSE practice API", endpoints: ["GET /users", "GET /users/:id", "POST /users", "PUT/PATCH/DELETE /users/:id", "GET /todos?userId=1", "POST /login", "GET /me (Bearer token)", "GET /slow", "GET /error", "GET /xml", "POST /graphql"] } };
+      if (path === "/" && m === "GET") return { status: 200, body: { name: "GhostCoder practice API", endpoints: ["GET /users", "GET /users/:id", "POST /users", "PUT/PATCH/DELETE /users/:id", "GET /todos?userId=1", "POST /login", "GET /me (Bearer token)", "GET /slow", "GET /error", "GET /xml", "POST /graphql"] } };
       if (path === "/users") {
         if (m === "GET") {
           const city = u.searchParams.get("city");
