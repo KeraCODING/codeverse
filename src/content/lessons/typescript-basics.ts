@@ -50,7 +50,7 @@ const lesson: Lesson = {
     {
       title: { az: "Orta nümunə: interfeys", en: "Intermediate example: an interface" },
       lang: "typescript",
-      code: 'interface Student {\n  name: string;\n  score: number;\n  email?: string;\n}\nconst s: Student = { name: "Murad", score: 88 };\nconsole.log(`${s.name}: ${s.score}`);',
+      code: 'interface Student {\n  name: string;\n  score: number;\n  email?: string;\n}\nconst s: Student = { name: "Mason", score: 88 };\nconsole.log(`${s.name}: ${s.score}`);',
       lines: [
         { az: "`interface` obyektin formasını təsvir edir: hansı xüsusiyyətlər, hansı tiplərlə.", en: "An `interface` describes an object's shape: which properties, with which types." },
         { az: "`name` mətn olmalıdır.", en: "`name` must be text." },
@@ -58,9 +58,9 @@ const lesson: Lesson = {
         { az: "`?` — xüsusiyyət məcburi deyil.", en: "`?` — the property is optional." },
         { az: "İnterfeys bitir (işləyəndə tamamilə silinir).", en: "End of the interface (it disappears completely at run time)." },
         { az: "Obyekt `Student` formasına uyğun olmalıdır; `score`-u unutsanız `tsc` xəta verər.", en: "The object must match `Student`; forget `score` and `tsc` reports an error." },
-        { az: "`Murad: 88` çıxır.", en: "Prints `Murad: 88`." },
+        { az: "`Mason: 88` çıxır.", en: "Prints `Mason: 88`." },
       ],
-      output: "Murad: 88",
+      output: "Mason: 88",
     },
     {
       title: { az: "Real nümunə: union tip və tipli funksiya", en: "Real-world example: a union type and a typed function" },

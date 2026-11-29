@@ -30,8 +30,8 @@ const handbook: Handbook = {
           "az": "Böyük-kiçik hərf fərqi yoxdur: `get-process` də işləyir."
         }
       ],
-      "code": "$name = \"Aysel\"\nWrite-Output \"Salam, PowerShell!\"\nWrite-Output \"Xoş gəldin, $name!\"\n\"2 + 3 = $(2 + 3)\"",
-      "output": "Salam, PowerShell!\nXoş gəldin, Aysel!\n2 + 3 = 5"
+      "code": "$name = \"Alice\"\nWrite-Output \"Salam, PowerShell!\"\nWrite-Output \"Xoş gəldin, $name!\"\n\"2 + 3 = $(2 + 3)\"",
+      "output": "Salam, PowerShell!\nXoş gəldin, Alice!\n2 + 3 = 5"
     },
     {
       "id": "variables",
@@ -121,17 +121,17 @@ const handbook: Handbook = {
           "az": "`$list = @(1, 2, 3); $list += 4` — elementin sayı `$list.Count`."
         },
         {
-          "az": "`$ages = @{ Aysel = 24; Murad = 31 }`, `$ages[\"Murad\"]` və ya `$ages.Murad`."
+          "az": "`$ages = @{ Alice = 24; Mason = 31 }`, `$ages[\"Mason\"]` və ya `$ages.Mason`."
         },
         {
-          "az": "`[PSCustomObject]@{ Name = \"Aysel\"; Age = 24 }`."
+          "az": "`[PSCustomObject]@{ Name = \"Alice\"; Age = 24 }`."
         },
         {
           "az": "`ConvertTo-Json`, `Export-Csv` — obyektləri fayla yazmaq."
         }
       ],
-      "code": "$cities = @(\"Baku\", \"Ganja\")\n$cities += \"Shaki\"\n\"$($cities.Count) şəhər: $($cities -join ', ')\"\n\n$ages = @{ Aysel = 24; Murad = 31 }\n$ages[\"Leyla\"] = 19\n$ages.Murad\n\n$user = [PSCustomObject]@{ Name = \"Aysel\"; City = \"Baku\" }\n$user | ConvertTo-Json -Compress",
-      "output": "3 şəhər: Baku, Ganja, Shaki\n31\n{\"Name\":\"Aysel\",\"City\":\"Baku\"}"
+      "code": "$cities = @(\"Baku\", \"Ganja\")\n$cities += \"Shaki\"\n\"$($cities.Count) şəhər: $($cities -join ', ')\"\n\n$ages = @{ Alice = 24; Mason = 31 }\n$ages[\"Laura\"] = 19\n$ages.Mason\n\n$user = [PSCustomObject]@{ Name = \"Alice\"; City = \"Baku\" }\n$user | ConvertTo-Json -Compress",
+      "output": "3 şəhər: Baku, Ganja, Shaki\n31\n{\"Name\":\"Alice\",\"City\":\"Baku\"}"
     },
     {
       "id": "functions",
@@ -149,14 +149,14 @@ const handbook: Handbook = {
           "az": "`[Parameter(Mandatory)]` — parametr məcburidir."
         },
         {
-          "az": "Çağırış: `Get-Greeting -Name Leyla` (mötərizə və vergül yox!)."
+          "az": "Çağırış: `Get-Greeting -Name Laura` (mötərizə və vergül yox!)."
         },
         {
           "az": "`[CmdletBinding()]` funksiyanı tam cmdlet kimi edir (`-Verbose` və s.)."
         }
       ],
-      "code": "function Get-Greeting {\n    param([string]$Name = \"dost\")\n    \"Salam, $Name!\"\n}\n\nfunction Get-Area {\n    param([Parameter(Mandatory)][double]$Width, [double]$Height = 1)\n    $Width * $Height\n}\n\nGet-Greeting\nGet-Greeting -Name Leyla\nGet-Area -Width 3 -Height 4",
-      "output": "Salam, dost!\nSalam, Leyla!\n12"
+      "code": "function Get-Greeting {\n    param([string]$Name = \"dost\")\n    \"Salam, $Name!\"\n}\n\nfunction Get-Area {\n    param([Parameter(Mandatory)][double]$Width, [double]$Height = 1)\n    $Width * $Height\n}\n\nGet-Greeting\nGet-Greeting -Name Laura\nGet-Area -Width 3 -Height 4",
+      "output": "Salam, dost!\nSalam, Laura!\n12"
     },
     {
       "id": "files",

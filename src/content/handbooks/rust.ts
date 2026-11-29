@@ -27,8 +27,8 @@ const handbook: Handbook = {
           "az": "Hər əmr `;` ilə bitir; son ifadə `;`-siz yazılarsa, blokun nəticəsi olur."
         }
       ],
-      "code": "fn main() {\n    println!(\"Salam, Rust!\");\n    let name = \"Aysel\";\n    println!(\"Xoş gəldin, {name}!\");\n}",
-      "output": "Salam, Rust!\nXoş gəldin, Aysel!"
+      "code": "fn main() {\n    println!(\"Salam, Rust!\");\n    let name = \"Alice\";\n    println!(\"Xoş gəldin, {name}!\");\n}",
+      "output": "Salam, Rust!\nXoş gəldin, Alice!"
     },
     {
       "id": "variables",

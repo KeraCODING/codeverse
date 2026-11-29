@@ -52,8 +52,8 @@ const handbook: Handbook = {
           "az": "`fmt.Printf` formatları: `%d`, `%.2f`, `%s`, `%v` (istənilən dəyər)."
         }
       ],
-      "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    var age int = 24\n    name := \"Aysel\"\n    height := 1.68\n    var active bool\n    fmt.Printf(\"%s %d %.2f %v\\n\", name, age, height, active)\n    fmt.Println(float64(age) / 5)\n}",
-      "output": "Aysel 24 1.68 false\n4.8"
+      "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    var age int = 24\n    name := \"Alice\"\n    height := 1.68\n    var active bool\n    fmt.Printf(\"%s %d %.2f %v\\n\", name, age, height, active)\n    fmt.Println(float64(age) / 5)\n}",
+      "output": "Alice 24 1.68 false\n4.8"
     },
     {
       "id": "control",
@@ -149,8 +149,8 @@ const handbook: Handbook = {
           "az": "İnterfeyslər avtomatik ödənilir: lazım olan metodlar varsa, tip interfeysə uyğundur."
         }
       ],
-      "code": "package main\n\nimport \"fmt\"\n\ntype Account struct {\n    Owner   string\n    Balance float64\n}\n\nfunc (a *Account) Deposit(x float64) {\n    if x > 0 {\n        a.Balance += x\n    }\n}\n\nfunc main() {\n    acc := Account{Owner: \"Aysel\", Balance: 100}\n    acc.Deposit(50)\n    fmt.Printf(\"%s: %.0f\\n\", acc.Owner, acc.Balance)\n}",
-      "output": "Aysel: 150"
+      "code": "package main\n\nimport \"fmt\"\n\ntype Account struct {\n    Owner   string\n    Balance float64\n}\n\nfunc (a *Account) Deposit(x float64) {\n    if x > 0 {\n        a.Balance += x\n    }\n}\n\nfunc main() {\n    acc := Account{Owner: \"Alice\", Balance: 100}\n    acc.Deposit(50)\n    fmt.Printf(\"%s: %.0f\\n\", acc.Owner, acc.Balance)\n}",
+      "output": "Alice: 150"
     },
     {
       "id": "errors",

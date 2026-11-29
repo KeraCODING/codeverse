@@ -27,8 +27,8 @@ const handbook: Handbook = {
           "az": "`iex` interaktiv konsoldur — kodu sınamaq üçün ideal."
         }
       ],
-      "code": "name = \"Aysel\"\nIO.puts(\"Salam, Elixir!\")\nIO.puts(\"Xoş gəldin, #{name}!\")\nIO.inspect(1 + 2 * 3)",
-      "output": "Salam, Elixir!\nXoş gəldin, Aysel!\n7"
+      "code": "name = \"Alice\"\nIO.puts(\"Salam, Elixir!\")\nIO.puts(\"Xoş gəldin, #{name}!\")\nIO.inspect(1 + 2 * 3)",
+      "output": "Salam, Elixir!\nXoş gəldin, Alice!\n7"
     },
     {
       "id": "types",
@@ -46,14 +46,14 @@ const handbook: Handbook = {
           "az": "Kortej: `{:ok, 42}` — sabit ölçülü; siyahı: `[1, 2, 3]` — dəyişkən ölçülü."
         },
         {
-          "az": "Map: `%{name: \"Aysel\", age: 24}` — `user.name` ilə oxunur."
+          "az": "Map: `%{name: \"Alice\", age: 24}` — `user.name` ilə oxunur."
         },
         {
           "az": "Mətn birləşdirmə: `<>`."
         }
       ],
-      "code": "user = %{name: \"Murad\", age: 31}\nresult = {:ok, 42}\nIO.puts(user.name <> \" \" <> Integer.to_string(user.age))\nIO.inspect(result)\nIO.inspect(is_atom(:ok))",
-      "output": "Murad 31\n{:ok, 42}\ntrue"
+      "code": "user = %{name: \"Mason\", age: 31}\nresult = {:ok, 42}\nIO.puts(user.name <> \" \" <> Integer.to_string(user.age))\nIO.inspect(result)\nIO.inspect(is_atom(:ok))",
+      "output": "Mason 31\n{:ok, 42}\ntrue"
     },
     {
       "id": "pattern-matching",

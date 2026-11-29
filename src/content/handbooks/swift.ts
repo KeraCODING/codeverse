@@ -27,8 +27,8 @@ const handbook: Handbook = {
           "az": "Şərh `//` və `/* */` ilə yazılır."
         }
       ],
-      "code": "let name = \"Aysel\"\nprint(\"Salam, Swift!\")\nprint(\"Xoş gəldin, \\(name)!\")\nprint(\"2 + 3 = \\(2 + 3)\")",
-      "output": "Salam, Swift!\nXoş gəldin, Aysel!\n2 + 3 = 5"
+      "code": "let name = \"Alice\"\nprint(\"Salam, Swift!\")\nprint(\"Xoş gəldin, \\(name)!\")\nprint(\"2 + 3 = \\(2 + 3)\")",
+      "output": "Salam, Swift!\nXoş gəldin, Alice!\n2 + 3 = 5"
     },
     {
       "id": "variables",
@@ -111,7 +111,7 @@ const handbook: Handbook = {
         "az": "Funksiyalar və closure-lar"
       },
       "simple": {
-        "az": "Swift funksiyalarının parametrlərinin \"xarici adı\" (etiketi) var — çağırış cümlə kimi oxunur: `greet(person: \"Aysel\")`. `_` etiketi götürür. Closure adsız funksiyadır və `map`, `filter`, `sorted` kimi metodlara ötürülür."
+        "az": "Swift funksiyalarının parametrlərinin \"xarici adı\" (etiketi) var — çağırış cümlə kimi oxunur: `greet(person: \"Alice\")`. `_` etiketi götürür. Closure adsız funksiyadır və `map`, `filter`, `sorted` kimi metodlara ötürülür."
       },
       "points": [
         {
@@ -127,8 +127,8 @@ const handbook: Handbook = {
           "az": "Bir ifadəli funksiyada `return` yazmamaq olar."
         }
       ],
-      "code": "func greet(_ name: String = \"dost\") -> String {\n    \"Salam, \\(name)!\"\n}\n\nfunc area(width w: Int, height h: Int) -> Int { w * h }\n\nprint(greet())\nprint(greet(\"Leyla\"))\nprint(area(width: 3, height: 4))\nprint([1, 2, 3, 4].filter { $0 % 2 == 0 }.map { $0 * 10 })",
-      "output": "Salam, dost!\nSalam, Leyla!\n12\n[20, 40]"
+      "code": "func greet(_ name: String = \"dost\") -> String {\n    \"Salam, \\(name)!\"\n}\n\nfunc area(width w: Int, height h: Int) -> Int { w * h }\n\nprint(greet())\nprint(greet(\"Laura\"))\nprint(area(width: 3, height: 4))\nprint([1, 2, 3, 4].filter { $0 % 2 == 0 }.map { $0 * 10 })",
+      "output": "Salam, dost!\nSalam, Laura!\n12\n[20, 40]"
     },
     {
       "id": "collections",
@@ -143,7 +143,7 @@ const handbook: Handbook = {
           "az": "`var nums = [5, 2, 8]`, `nums.append(1)`, `nums.count`, `nums.sorted()`."
         },
         {
-          "az": "`var age = [\"Aysel\": 24]`, `age[\"Aysel\"]` optional qaytarır."
+          "az": "`var age = [\"Alice\": 24]`, `age[\"Alice\"]` optional qaytarır."
         },
         {
           "az": "`Set([1, 2, 2])` — `{1, 2}`."
@@ -152,7 +152,7 @@ const handbook: Handbook = {
           "az": "`reduce(0, +)` — cəm."
         }
       ],
-      "code": "var nums = [5, 2, 8]\nnums.append(1)\nprint(nums.sorted(), nums.reduce(0, +))\n\nvar ages = [\"Aysel\": 24, \"Murad\": 31]\nages[\"Leyla\"] = 19\nprint(ages[\"Murad\"] ?? 0, ages.count)\nprint(Set([1, 2, 2, 3]).count)",
+      "code": "var nums = [5, 2, 8]\nnums.append(1)\nprint(nums.sorted(), nums.reduce(0, +))\n\nvar ages = [\"Alice\": 24, \"Mason\": 31]\nages[\"Laura\"] = 19\nprint(ages[\"Mason\"] ?? 0, ages.count)\nprint(Set([1, 2, 2, 3]).count)",
       "output": "[1, 2, 5, 8] 16\n31 3\n3"
     },
     {

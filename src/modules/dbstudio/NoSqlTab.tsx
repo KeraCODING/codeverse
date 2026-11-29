@@ -4,13 +4,13 @@ import { MiniMongo, MiniRedis } from "./nosql";
 
 const MONGO_SEED = {
   users: [
-    { name: "Aysel", age: 24, city: "Baku", tags: ["js", "react"] },
-    { name: "Murad", age: 31, city: "Ganja", tags: ["go"] },
-    { name: "Leyla", age: 19, city: "Baku", tags: ["python", "ml"] },
+    { name: "Alice", age: 24, city: "Baku", tags: ["js", "react"] },
+    { name: "Mason", age: 31, city: "Ganja", tags: ["go"] },
+    { name: "Laura", age: 19, city: "Baku", tags: ["python", "ml"] },
   ],
   orders: [
-    { user: "Aysel", total: 14.5, items: [{ product: "Pen", qty: 5 }, { product: "Notebook", qty: 1 }], status: "paid" },
-    { user: "Murad", total: 45, items: [{ product: "Backpack", qty: 1 }], status: "new" },
+    { user: "Alice", total: 14.5, items: [{ product: "Pen", qty: 5 }, { product: "Notebook", qty: 1 }], status: "paid" },
+    { user: "Mason", total: 45, items: [{ product: "Backpack", qty: 1 }], status: "new" },
   ],
 };
 
@@ -19,12 +19,12 @@ const MONGO_EXAMPLES = [
   "db.users.find({ city: 'Baku' }, { name: 1, _id: 0 }).sort({ age: -1 })",
   "db.users.find({ tags: 'python' })",
   "db.orders.find({ 'items.product': { $exists: true }, total: { $gte: 20 } })",
-  "db.users.insertOne({ name: 'Nigar', age: 27, city: 'Baku' })",
-  "db.users.updateOne({ name: 'Leyla' }, { $inc: { age: 1 }, $push: { tags: 'sql' } })",
+  "db.users.insertOne({ name: 'Nancy', age: 27, city: 'Baku' })",
+  "db.users.updateOne({ name: 'Laura' }, { $inc: { age: 1 }, $push: { tags: 'sql' } })",
   "db.users.countDocuments({ city: 'Baku' })",
   "show collections",
 ];
-const REDIS_EXAMPLES = ["SET page:views 100", "INCR page:views", "SET session:42 token EX 60", "TTL session:42", "RPUSH jobs email resize report", "LPOP jobs", "LRANGE jobs 0 -1", "HSET user:1 name Aysel city Baku", "HGETALL user:1", "SADD online 1 3 5", "SMEMBERS online", "KEYS *"];
+const REDIS_EXAMPLES = ["SET page:views 100", "INCR page:views", "SET session:42 token EX 60", "TTL session:42", "RPUSH jobs email resize report", "LPOP jobs", "LRANGE jobs 0 -1", "HSET user:1 name Alice city Baku", "HGETALL user:1", "SADD online 1 3 5", "SMEMBERS online", "KEYS *"];
 
 export function NoSqlTab() {
   const { t } = useI18n();

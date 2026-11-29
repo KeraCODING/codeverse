@@ -10,7 +10,7 @@ const EXAMPLES = [
   "SELECT u.name, COUNT(o.id) AS orders\nFROM users u LEFT JOIN orders o ON o.user_id = u.id\nGROUP BY u.id\nORDER BY orders DESC;",
   "SELECT p.title, SUM(oi.qty) AS sold, SUM(oi.qty * p.price) AS revenue\nFROM order_items oi JOIN products p ON p.id = oi.product_id\nGROUP BY p.id ORDER BY revenue DESC;",
   "SELECT kind, COUNT(*) AS n, AVG(amount) AS avg_amount\nFROM events GROUP BY kind;",
-  "INSERT INTO users (name, email, city, age) VALUES ('Kamal', 'kamal@mail.az', 'Sumgait', 29);\nSELECT * FROM users;",
+  "INSERT INTO users (name, email, city, age) VALUES ('Kevin', 'kevin@mail.az', 'Sumgait', 29);\nSELECT * FROM users;",
 ];
 
 export function PlanView({ plan }: { plan: PlanNode[] }) {

@@ -30,8 +30,8 @@ const handbook: Handbook = {
           "az": "Nöqtəli vergül çox vaxt könüllüdür, amma yazmaq səhvlərin qarşısını alır."
         }
       ],
-      "code": "const name = \"Aysel\";\nconsole.log(\"Salam, JavaScript!\");\nconsole.log(`Xoş gəldin, ${name}!`);\nconsole.log(\"2 + 3 =\", 2 + 3);",
-      "output": "Salam, JavaScript!\nXoş gəldin, Aysel!\n2 + 3 = 5"
+      "code": "const name = \"Alice\";\nconsole.log(\"Salam, JavaScript!\");\nconsole.log(`Xoş gəldin, ${name}!`);\nconsole.log(\"2 + 3 =\", 2 + 3);",
+      "output": "Salam, JavaScript!\nXoş gəldin, Alice!\n2 + 3 = 5"
     },
     {
       "id": "variables",
@@ -102,8 +102,8 @@ const handbook: Handbook = {
           "az": "Qalan parametrlər: `function sum(...nums)` — istənilən sayda arqument."
         }
       ],
-      "code": "function greet(name = \"dost\") {\n  return `Salam, ${name}!`;\n}\nconst square = (x) => x * x;\nconst sum = (...nums) => nums.reduce((a, b) => a + b, 0);\n\nconsole.log(greet());\nconsole.log(greet(\"Leyla\"));\nconsole.log(square(7), sum(1, 2, 3, 4));",
-      "output": "Salam, dost!\nSalam, Leyla!\n49 10"
+      "code": "function greet(name = \"dost\") {\n  return `Salam, ${name}!`;\n}\nconst square = (x) => x * x;\nconst sum = (...nums) => nums.reduce((a, b) => a + b, 0);\n\nconsole.log(greet());\nconsole.log(greet(\"Laura\"));\nconsole.log(square(7), sum(1, 2, 3, 4));",
+      "output": "Salam, dost!\nSalam, Laura!\n49 10"
     },
     {
       "id": "arrays",
@@ -155,8 +155,8 @@ const handbook: Handbook = {
           "az": "Olmaya bilən xassə: `user.address?.city` (optional chaining)."
         }
       ],
-      "code": "const user = { name: \"Murad\", age: 31 };\nconst { name, age } = user;\nconst older = { ...user, age: age + 1 };\nconsole.log(name, older.age, user.age);\nconsole.log(Object.keys(user));\nconsole.log(JSON.stringify(older));\nconsole.log(user.address?.city ?? \"ünvan yoxdur\");",
-      "output": "Murad 32 31\n[ 'name', 'age' ]\n{\"name\":\"Murad\",\"age\":32}\nünvan yoxdur"
+      "code": "const user = { name: \"Mason\", age: 31 };\nconst { name, age } = user;\nconst older = { ...user, age: age + 1 };\nconsole.log(name, older.age, user.age);\nconsole.log(Object.keys(user));\nconsole.log(JSON.stringify(older));\nconsole.log(user.address?.city ?? \"ünvan yoxdur\");",
+      "output": "Mason 32 31\n[ 'name', 'age' ]\n{\"name\":\"Mason\",\"age\":32}\nünvan yoxdur"
     },
     {
       "id": "classes",
@@ -171,7 +171,7 @@ const handbook: Handbook = {
           "az": "`class Account { constructor(owner) { this.owner = owner; } }`."
         },
         {
-          "az": "`new Account(\"Aysel\")` — obyekt yaratmaq."
+          "az": "`new Account(\"Alice\")` — obyekt yaratmaq."
         },
         {
           "az": "`#balance` — xüsusi sahə; `get balance()` — oxumaq üçün getter."
@@ -180,8 +180,8 @@ const handbook: Handbook = {
           "az": "Varislik: `class Savings extends Account`, üst sinfə `super(...)`."
         }
       ],
-      "code": "class Account {\n  #balance;\n  constructor(owner, balance = 0) {\n    this.owner = owner;\n    this.#balance = balance;\n  }\n  deposit(amount) {\n    if (amount > 0) this.#balance += amount;\n    return this;\n  }\n  get balance() {\n    return this.#balance;\n  }\n}\n\nconst acc = new Account(\"Aysel\", 100);\nacc.deposit(50).deposit(-5);\nconsole.log(`${acc.owner}: ${acc.balance}`);",
-      "output": "Aysel: 150"
+      "code": "class Account {\n  #balance;\n  constructor(owner, balance = 0) {\n    this.owner = owner;\n    this.#balance = balance;\n  }\n  deposit(amount) {\n    if (amount > 0) this.#balance += amount;\n    return this;\n  }\n  get balance() {\n    return this.#balance;\n  }\n}\n\nconst acc = new Account(\"Alice\", 100);\nacc.deposit(50).deposit(-5);\nconsole.log(`${acc.owner}: ${acc.balance}`);",
+      "output": "Alice: 150"
     },
     {
       "id": "errors",

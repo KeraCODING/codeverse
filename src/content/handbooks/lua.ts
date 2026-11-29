@@ -27,8 +27,8 @@ const handbook: Handbook = {
           "az": "Şərh `--` ilə, çoxsətirli şərh `--[[ ... ]]` ilə yazılır."
         }
       ],
-      "code": "local name = \"Aysel\"\nprint(\"Salam, Lua!\")\nprint(\"Xoş gəldin, \" .. name .. \"!\")",
-      "output": "Salam, Lua!\nXoş gəldin, Aysel!"
+      "code": "local name = \"Alice\"\nprint(\"Salam, Lua!\")\nprint(\"Xoş gəldin, \" .. name .. \"!\")",
+      "output": "Salam, Lua!\nXoş gəldin, Alice!"
     },
     {
       "id": "variables",
@@ -102,8 +102,8 @@ const handbook: Handbook = {
           "az": "Anonim funksiya: `function(x) return x * 2 end`."
         }
       ],
-      "code": "local function greet(name)\n  name = name or \"dost\"\n  return \"Salam, \" .. name .. \"!\"\nend\n\nlocal function minmax(a, b)\n  if a < b then return a, b end\n  return b, a\nend\n\nprint(greet())\nprint(greet(\"Leyla\"))\nlocal lo, hi = minmax(9, 4)\nprint(lo, hi)",
-      "output": "Salam, dost!\nSalam, Leyla!\n4\t9"
+      "code": "local function greet(name)\n  name = name or \"dost\"\n  return \"Salam, \" .. name .. \"!\"\nend\n\nlocal function minmax(a, b)\n  if a < b then return a, b end\n  return b, a\nend\n\nprint(greet())\nprint(greet(\"Laura\"))\nlocal lo, hi = minmax(9, 4)\nprint(lo, hi)",
+      "output": "Salam, dost!\nSalam, Laura!\n4\t9"
     },
     {
       "id": "tables",
@@ -118,7 +118,7 @@ const handbook: Handbook = {
           "az": "Siyahı: `local t = {\"a\", \"b\"}` — `t[1]` birinci elementdir."
         },
         {
-          "az": "Lüğət: `local u = {name = \"Aysel\", age = 24}` — `u.name` və ya `u[\"name\"]`."
+          "az": "Lüğət: `local u = {name = \"Alice\", age = 24}` — `u.name` və ya `u[\"name\"]`."
         },
         {
           "az": "`table.insert(t, x)`, `table.remove(t)`, `table.concat(t, \", \")`, `table.sort(t)`."
@@ -127,8 +127,8 @@ const handbook: Handbook = {
           "az": "`pairs` sırasız gəzir; sıra lazımdırsa, açarları ayrıca sıralayın."
         }
       ],
-      "code": "local nums = {5, 2, 8}\ntable.insert(nums, 1)\ntable.sort(nums)\nprint(table.concat(nums, \", \"), #nums)\n\nlocal user = {name = \"Murad\", age = 31}\nuser.city = \"Ganja\"\nprint(user.name, user.city)",
-      "output": "1, 2, 5, 8\t4\nMurad\tGanja"
+      "code": "local nums = {5, 2, 8}\ntable.insert(nums, 1)\ntable.sort(nums)\nprint(table.concat(nums, \", \"), #nums)\n\nlocal user = {name = \"Mason\", age = 31}\nuser.city = \"Ganja\"\nprint(user.name, user.city)",
+      "output": "1, 2, 5, 8\t4\nMason\tGanja"
     },
     {
       "id": "strings",
@@ -174,8 +174,8 @@ const handbook: Handbook = {
           "az": "`function Class:deposit(x)` — `self` avtomatik gəlir."
         }
       ],
-      "code": "local Account = {}\nAccount.__index = Account\n\nfunction Account.new(owner, balance)\n  return setmetatable({owner = owner, balance = balance or 0}, Account)\nend\n\nfunction Account:deposit(amount)\n  if amount > 0 then self.balance = self.balance + amount end\nend\n\nlocal a = Account.new(\"Aysel\", 100)\na:deposit(50)\nprint(a.owner .. \": \" .. a.balance)",
-      "output": "Aysel: 150"
+      "code": "local Account = {}\nAccount.__index = Account\n\nfunction Account.new(owner, balance)\n  return setmetatable({owner = owner, balance = balance or 0}, Account)\nend\n\nfunction Account:deposit(amount)\n  if amount > 0 then self.balance = self.balance + amount end\nend\n\nlocal a = Account.new(\"Alice\", 100)\na:deposit(50)\nprint(a.owner .. \": \" .. a.balance)",
+      "output": "Alice: 150"
     },
     {
       "id": "errors",

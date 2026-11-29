@@ -40,7 +40,7 @@ describe("Node-style value formatting", () => {
   });
 
   it("formats SQL result tables like the lessons", () => {
-    expect(formatTable(["name", "age"], [["Aysel", 24], ["Elvin", null]])).toBe("name  | age\nAysel | 24\nElvin | NULL");
+    expect(formatTable(["name", "age"], [["Alice", 24], ["Ethan", null]])).toBe("name  | age\nAlice | 24\nEthan | NULL");
   });
 
   it("compares output ignoring trailing whitespace and line-ending style", () => {

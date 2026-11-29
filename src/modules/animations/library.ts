@@ -6,7 +6,7 @@ const FN_CODE = `function greet(name) {
   return text + "!";
 }
 
-const message = greet("Aysel");
+const message = greet("Alice");
 console.log(message);`;
 
 const typingAnim: Animation = {
@@ -159,7 +159,7 @@ const dbAnim: Animation = {
     { from: "pool", to: "db", label: "conn #3", note: l("Hovuz boş bağlantı #3-ü verir.", "The pool hands out idle connection #3."), log: "pool: borrowed conn #3" },
     { from: "db", to: "pool", label: "1 row (2 ms)", back: true, note: l("Baza indeks ilə sətri tapır və qaytarır.", "The database finds the row via an index and returns it."), log: "db: index scan users_pkey" },
     { from: "pool", to: "orm", label: "conn #3 → idle", back: true, note: l("Bağlantı hovuza qaytarılır, bağlanmır.", "The connection goes back to the pool instead of closing."), log: "pool: released conn #3" },
-    { from: "orm", to: "app", label: "{ id: 7, name: 'Leyla' }", back: true, note: l("Sətir JS obyektinə çevrilir.", "The row is mapped to a JS object."), log: "app: got user" },
+    { from: "orm", to: "app", label: "{ id: 7, name: 'Laura' }", back: true, note: l("Sətir JS obyektinə çevrilir.", "The row is mapped to a JS object."), log: "app: got user" },
   ]),
 };
 

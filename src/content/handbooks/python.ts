@@ -30,8 +30,8 @@ const handbook: Handbook = {
           "az": "Girinti səhvi `IndentationError` verir — həmişə 4 boşluq istifadə edin."
         }
       ],
-      "code": "name = \"Aysel\"\nprint(\"Salam, Python!\")\nprint(f\"Xoş gəldin, {name}!\")\nprint(\"2 + 3 =\", 2 + 3)",
-      "output": "Salam, Python!\nXoş gəldin, Aysel!\n2 + 3 = 5"
+      "code": "name = \"Alice\"\nprint(\"Salam, Python!\")\nprint(f\"Xoş gəldin, {name}!\")\nprint(\"2 + 3 =\", 2 + 3)",
+      "output": "Salam, Python!\nXoş gəldin, Alice!\n2 + 3 = 5"
     },
     {
       "id": "variables",
@@ -96,7 +96,7 @@ const handbook: Handbook = {
           "az": "`def greet(name: str = \"dost\") -> str:`."
         },
         {
-          "az": "Adlı arqument: `greet(name=\"Leyla\")`."
+          "az": "Adlı arqument: `greet(name=\"Laura\")`."
         },
         {
           "az": "`*args` — istənilən sayda mövqeli arqument (kortej kimi)."
@@ -105,8 +105,8 @@ const handbook: Handbook = {
           "az": "`lambda x: x * 2` — kiçik anonim funksiya."
         }
       ],
-      "code": "def greet(name: str = \"dost\") -> str:\n    return f\"Salam, {name}!\"\n\ndef total(*nums: float) -> float:\n    return sum(nums)\n\nprint(greet())\nprint(greet(name=\"Leyla\"))\nprint(total(1, 2, 3.5))\nprint(sorted([\"armud\", \"alma\", \"gilas\"], key=lambda w: len(w)))",
-      "output": "Salam, dost!\nSalam, Leyla!\n6.5\n['alma', 'armud', 'gilas']"
+      "code": "def greet(name: str = \"dost\") -> str:\n    return f\"Salam, {name}!\"\n\ndef total(*nums: float) -> float:\n    return sum(nums)\n\nprint(greet())\nprint(greet(name=\"Laura\"))\nprint(total(1, 2, 3.5))\nprint(sorted([\"armud\", \"alma\", \"gilas\"], key=lambda w: len(w)))",
+      "output": "Salam, dost!\nSalam, Laura!\n6.5\n['alma', 'armud', 'gilas']"
     },
     {
       "id": "collections",
@@ -130,7 +130,7 @@ const handbook: Handbook = {
           "az": "`set`: `a & b` (kəsişmə), `a | b` (birləşmə), `in` yoxlaması çox sürətlidir."
         }
       ],
-      "code": "nums = [5, 2, 8]\nnums.append(1)\nnums.sort()\nprint(nums, nums[-1], nums[1:3])\n\npoint = (40.4, 49.9)\nages = {\"Aysel\": 24, \"Murad\": 31}\nages[\"Leyla\"] = 19\nprint(point[0], ages.get(\"Elvin\", \"yoxdur\"), len(ages))\n\na, b = {1, 2, 3}, {2, 3, 4}\nprint(a & b, 3 in a)",
+      "code": "nums = [5, 2, 8]\nnums.append(1)\nnums.sort()\nprint(nums, nums[-1], nums[1:3])\n\npoint = (40.4, 49.9)\nages = {\"Alice\": 24, \"Mason\": 31}\nages[\"Laura\"] = 19\nprint(point[0], ages.get(\"Ethan\", \"yoxdur\"), len(ages))\n\na, b = {1, 2, 3}, {2, 3, 4}\nprint(a & b, 3 in a)",
       "output": "[1, 2, 5, 8] 8 [2, 5]\n40.4 yoxdur 3\n{2, 3} True"
     },
     {
@@ -155,8 +155,8 @@ const handbook: Handbook = {
           "az": "`sum(x * x for x in range(10**6))` — generator ifadəsi, siyahı yaratmır."
         }
       ],
-      "code": "nums = range(1, 7)\nprint([x * x for x in nums if x % 2 == 0])\nwords = [\"alma\", \"gilas\"]\nprint({w: len(w) for w in words})\nnames, scores = [\"Aysel\", \"Murad\"], [95, 72]\nfor name, score in zip(names, scores):\n    print(name, score)\nprint(sum(x for x in range(101)))",
-      "output": "[4, 16, 36]\n{'alma': 4, 'gilas': 5}\nAysel 95\nMurad 72\n5050"
+      "code": "nums = range(1, 7)\nprint([x * x for x in nums if x % 2 == 0])\nwords = [\"alma\", \"gilas\"]\nprint({w: len(w) for w in words})\nnames, scores = [\"Alice\", \"Mason\"], [95, 72]\nfor name, score in zip(names, scores):\n    print(name, score)\nprint(sum(x for x in range(101)))",
+      "output": "[4, 16, 36]\n{'alma': 4, 'gilas': 5}\nAlice 95\nMason 72\n5050"
     },
     {
       "id": "classes",
@@ -180,8 +180,8 @@ const handbook: Handbook = {
           "az": "Varislik: `class Savings(Account):`, üst sinif `super().__init__(...)`."
         }
       ],
-      "code": "from dataclasses import dataclass\n\nclass Account:\n    def __init__(self, owner: str, balance: float = 0):\n        self.owner = owner\n        self._balance = balance\n\n    def deposit(self, amount: float) -> None:\n        if amount > 0:\n            self._balance += amount\n\n    @property\n    def balance(self) -> float:\n        return self._balance\n\n@dataclass\nclass User:\n    name: str\n    age: int\n\nacc = Account(\"Aysel\", 100)\nacc.deposit(50)\nprint(f\"{acc.owner}: {acc.balance}\")\nprint(User(\"Murad\", 31))",
-      "output": "Aysel: 150\nUser(name='Murad', age=31)"
+      "code": "from dataclasses import dataclass\n\nclass Account:\n    def __init__(self, owner: str, balance: float = 0):\n        self.owner = owner\n        self._balance = balance\n\n    def deposit(self, amount: float) -> None:\n        if amount > 0:\n            self._balance += amount\n\n    @property\n    def balance(self) -> float:\n        return self._balance\n\n@dataclass\nclass User:\n    name: str\n    age: int\n\nacc = Account(\"Alice\", 100)\nacc.deposit(50)\nprint(f\"{acc.owner}: {acc.balance}\")\nprint(User(\"Mason\", 31))",
+      "output": "Alice: 150\nUser(name='Mason', age=31)"
     },
     {
       "id": "errors",
@@ -230,7 +230,7 @@ const handbook: Handbook = {
           "az": "Öz faylınız da moduldur: `utils.py` → `import utils`."
         }
       ],
-      "code": "import json\nimport math\nfrom collections import Counter\nfrom statistics import mean\n\nprint(math.sqrt(16), round(math.pi, 3))\nprint(Counter(\"to be or not to be\".split()).most_common(2))\nprint(mean([95, 72, 40]))\ndata = json.loads('{\"name\": \"Aysel\", \"tags\": [\"py\", \"ai\"]}')\nprint(data[\"tags\"][1], json.dumps({\"ok\": True}))",
+      "code": "import json\nimport math\nfrom collections import Counter\nfrom statistics import mean\n\nprint(math.sqrt(16), round(math.pi, 3))\nprint(Counter(\"to be or not to be\".split()).most_common(2))\nprint(mean([95, 72, 40]))\ndata = json.loads('{\"name\": \"Alice\", \"tags\": [\"py\", \"ai\"]}')\nprint(data[\"tags\"][1], json.dumps({\"ok\": True}))",
       "output": "4.0 3.142\n[('to', 2), ('be', 2)]\n69\nai {\"ok\": true}"
     }
   ],

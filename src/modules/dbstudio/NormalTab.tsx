@@ -15,12 +15,12 @@ const STEPS: { title: L; text: L; tables: MiniTable[] }[] = [
   {
     title: l("Normallaşdırılmamış cədvəl", "Unnormalised table", "Normalleştirilmemiş tablo", "Ненормализованная таблица"),
     text: l("Bir hücrədə bir neçə dəyər var (\"Pen, Mug\"), müştərinin şəhəri hər sifarişdə təkrarlanır. Şəhəri dəyişsək, bütün sətirləri dəyişməliyik — unutsaq, məlumat ziddiyyətli olar.", "One cell holds several values (\"Pen, Mug\") and the customer's city repeats on every order. Changing the city means updating every row — forget one and the data contradicts itself."),
-    tables: [{ name: "orders", cols: ["order_id", "customer", "city", "products", "prices"], rows: [["1", "Aysel", "Baku", "Pen, Mug", "2, 8"], ["2", "Aysel", "Baku", "Lamp", "30"], ["3", "Murad", "Ganja", "Pen", "2"]] }],
+    tables: [{ name: "orders", cols: ["order_id", "customer", "city", "products", "prices"], rows: [["1", "Alice", "Baku", "Pen, Mug", "2, 8"], ["2", "Alice", "Baku", "Lamp", "30"], ["3", "Mason", "Ganja", "Pen", "2"]] }],
   },
   {
     title: l("1NF: hər hücrədə bir dəyər", "1NF: one value per cell", "1NF: hücre başına tek değer", "1НФ: одно значение в ячейке"),
     text: l("Hər hücrə atomar (bölünməz) olur və təkrarlanan qruplar yoxdur. Açar indi (order_id, product)-dir.", "Every cell is atomic and there are no repeating groups. The key is now (order_id, product)."),
-    tables: [{ name: "order_lines", key: ["order_id", "product"], cols: ["order_id", "product", "price", "customer", "city"], rows: [["1", "Pen", "2", "Aysel", "Baku"], ["1", "Mug", "8", "Aysel", "Baku"], ["2", "Lamp", "30", "Aysel", "Baku"], ["3", "Pen", "2", "Murad", "Ganja"]] }],
+    tables: [{ name: "order_lines", key: ["order_id", "product"], cols: ["order_id", "product", "price", "customer", "city"], rows: [["1", "Pen", "2", "Alice", "Baku"], ["1", "Mug", "8", "Alice", "Baku"], ["2", "Lamp", "30", "Alice", "Baku"], ["3", "Pen", "2", "Mason", "Ganja"]] }],
   },
   {
     title: l("2NF: qismən asılılıqları çıxarmaq", "2NF: remove partial dependencies", "2NF: kısmi bağımlılıkları kaldır", "2НФ: убрать частичные зависимости"),
@@ -28,7 +28,7 @@ const STEPS: { title: L; text: L; tables: MiniTable[] }[] = [
     tables: [
       { name: "order_lines", key: ["order_id", "product"], cols: ["order_id", "product"], rows: [["1", "Pen"], ["1", "Mug"], ["2", "Lamp"], ["3", "Pen"]] },
       { name: "products", key: ["product"], cols: ["product", "price"], rows: [["Pen", "2"], ["Mug", "8"], ["Lamp", "30"]] },
-      { name: "orders", key: ["order_id"], cols: ["order_id", "customer", "city"], rows: [["1", "Aysel", "Baku"], ["2", "Aysel", "Baku"], ["3", "Murad", "Ganja"]] },
+      { name: "orders", key: ["order_id"], cols: ["order_id", "customer", "city"], rows: [["1", "Alice", "Baku"], ["2", "Alice", "Baku"], ["3", "Mason", "Ganja"]] },
     ],
   },
   {
@@ -37,8 +37,8 @@ const STEPS: { title: L; text: L; tables: MiniTable[] }[] = [
     tables: [
       { name: "order_lines", key: ["order_id", "product"], cols: ["order_id", "product"], rows: [["1", "Pen"], ["1", "Mug"], ["2", "Lamp"], ["3", "Pen"]] },
       { name: "products", key: ["product"], cols: ["product", "price"], rows: [["Pen", "2"], ["Mug", "8"], ["Lamp", "30"]] },
-      { name: "orders", key: ["order_id"], cols: ["order_id", "customer"], rows: [["1", "Aysel"], ["2", "Aysel"], ["3", "Murad"]] },
-      { name: "customers", key: ["customer"], cols: ["customer", "city"], rows: [["Aysel", "Baku"], ["Murad", "Ganja"]] },
+      { name: "orders", key: ["order_id"], cols: ["order_id", "customer"], rows: [["1", "Alice"], ["2", "Alice"], ["3", "Mason"]] },
+      { name: "customers", key: ["customer"], cols: ["customer", "city"], rows: [["Alice", "Baku"], ["Mason", "Ganja"]] },
     ],
   },
 ];

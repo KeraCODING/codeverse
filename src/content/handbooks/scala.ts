@@ -27,8 +27,8 @@ const handbook: Handbook = {
           "az": "Scala 3-də fiqurlu mötərizələr əvəzinə girintidən istifadə etmək olar."
         }
       ],
-      "code": "@main def hello(): Unit =\n  val name = \"Aysel\"\n  println(\"Salam, Scala!\")\n  println(s\"Xoş gəldin, $name!\")\n  println(s\"2 + 3 = ${2 + 3}\")",
-      "output": "Salam, Scala!\nXoş gəldin, Aysel!\n2 + 3 = 5"
+      "code": "@main def hello(): Unit =\n  val name = \"Alice\"\n  println(\"Salam, Scala!\")\n  println(s\"Xoş gəldin, $name!\")\n  println(s\"2 + 3 = ${2 + 3}\")",
+      "output": "Salam, Scala!\nXoş gəldin, Alice!\n2 + 3 = 5"
     },
     {
       "id": "variables",
@@ -99,8 +99,8 @@ const handbook: Handbook = {
           "az": "Yüksək səviyyəli funksiya: `def twice(f: Int => Int, x: Int) = f(f(x))`."
         }
       ],
-      "code": "def greet(name: String = \"dost\"): String = s\"Salam, $name!\"\ndef twice(f: Int => Int, x: Int): Int = f(f(x))\n\n@main def funcs(): Unit =\n  println(greet())\n  println(greet(name = \"Leyla\"))\n  println(twice(_ * 3, 2))\n  val square = (x: Int) => x * x\n  println(square(7))",
-      "output": "Salam, dost!\nSalam, Leyla!\n18\n49"
+      "code": "def greet(name: String = \"dost\"): String = s\"Salam, $name!\"\ndef twice(f: Int => Int, x: Int): Int = f(f(x))\n\n@main def funcs(): Unit =\n  println(greet())\n  println(greet(name = \"Laura\"))\n  println(twice(_ * 3, 2))\n  val square = (x: Int) => x * x\n  println(square(7))",
+      "output": "Salam, dost!\nSalam, Laura!\n18\n49"
     },
     {
       "id": "collections",
@@ -118,10 +118,10 @@ const handbook: Handbook = {
           "az": "`map`, `filter`, `foldLeft`, `groupBy`, `sortBy`, `sum`."
         },
         {
-          "az": "`Map(\"Aysel\" -> 24)`, `ages.get(\"Aysel\")` — `Option` qaytarır."
+          "az": "`Map(\"Alice\" -> 24)`, `ages.get(\"Alice\")` — `Option` qaytarır."
         }
       ],
-      "code": "@main def colls(): Unit =\n  val nums = List(5, 2, 8) :+ 1\n  println(nums.sorted)\n  println(nums.filter(_ % 2 == 0).map(n => n * n))\n  println(nums.foldLeft(0)(_ + _))\n\n  val ages = Map(\"Aysel\" -> 24, \"Murad\" -> 31)\n  println(ages.get(\"Murad\"))\n  println(ages.getOrElse(\"Leyla\", 0))",
+      "code": "@main def colls(): Unit =\n  val nums = List(5, 2, 8) :+ 1\n  println(nums.sorted)\n  println(nums.filter(_ % 2 == 0).map(n => n * n))\n  println(nums.foldLeft(0)(_ + _))\n\n  val ages = Map(\"Alice\" -> 24, \"Mason\" -> 31)\n  println(ages.get(\"Mason\"))\n  println(ages.getOrElse(\"Laura\", 0))",
       "output": "List(1, 2, 5, 8)\nList(4, 64)\n16\nSome(31)\n0"
     },
     {
@@ -146,8 +146,8 @@ const handbook: Handbook = {
           "az": "`enum Shape: case Circle(r: Double); case Rect(w: Double, h: Double)`."
         }
       ],
-      "code": "case class User(name: String, age: Int)\n\nenum Shape:\n  case Circle(r: Double)\n  case Rect(w: Double, h: Double)\n\ndef area(s: Shape): Double = s match\n  case Shape.Circle(r) => 3 * r * r\n  case Shape.Rect(w, h) => w * h\n\n@main def types(): Unit =\n  val u = User(\"Murad\", 31)\n  println(u)\n  println(u.copy(age = 32))\n  println(List(Shape.Circle(1), Shape.Rect(2, 3)).map(area))",
-      "output": "User(Murad,31)\nUser(Murad,32)\nList(3.0, 6.0)"
+      "code": "case class User(name: String, age: Int)\n\nenum Shape:\n  case Circle(r: Double)\n  case Rect(w: Double, h: Double)\n\ndef area(s: Shape): Double = s match\n  case Shape.Circle(r) => 3 * r * r\n  case Shape.Rect(w, h) => w * h\n\n@main def types(): Unit =\n  val u = User(\"Mason\", 31)\n  println(u)\n  println(u.copy(age = 32))\n  println(List(Shape.Circle(1), Shape.Rect(2, 3)).map(area))",
+      "output": "User(Mason,31)\nUser(Mason,32)\nList(3.0, 6.0)"
     },
     {
       "id": "traits",
@@ -168,8 +168,8 @@ const handbook: Handbook = {
           "az": "`object` tək nüsxəli obyektdir (singleton) — köməkçi funksiyalar üçün."
         }
       ],
-      "code": "trait Greeter:\n  def name: String\n  def greet: String = s\"Salam, $name!\"\n\ntrait Logger:\n  def log(msg: String): Unit = println(s\"[log] $msg\")\n\nclass Person(val name: String) extends Greeter, Logger\n\nobject MathUtil:\n  def square(x: Int): Int = x * x\n\n@main def traits(): Unit =\n  val p = Person(\"Aysel\")\n  println(p.greet)\n  p.log(\"hazırdır\")\n  println(MathUtil.square(9))",
-      "output": "Salam, Aysel!\n[log] hazırdır\n81"
+      "code": "trait Greeter:\n  def name: String\n  def greet: String = s\"Salam, $name!\"\n\ntrait Logger:\n  def log(msg: String): Unit = println(s\"[log] $msg\")\n\nclass Person(val name: String) extends Greeter, Logger\n\nobject MathUtil:\n  def square(x: Int): Int = x * x\n\n@main def traits(): Unit =\n  val p = Person(\"Alice\")\n  println(p.greet)\n  p.log(\"hazırdır\")\n  println(MathUtil.square(9))",
+      "output": "Salam, Alice!\n[log] hazırdır\n81"
     },
     {
       "id": "option-errors",

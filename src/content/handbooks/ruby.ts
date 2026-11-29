@@ -27,8 +27,8 @@ const handbook: Handbook = {
           "az": "Şərh `#` ilə yazılır."
         }
       ],
-      "code": "puts \"Salam, Ruby!\"\nname = \"Aysel\"\nputs \"Xoş gəldin, #{name}!\"\n3.times { |i| print i, \" \" }\nputs",
-      "output": "Salam, Ruby!\nXoş gəldin, Aysel!\n0 1 2 "
+      "code": "puts \"Salam, Ruby!\"\nname = \"Alice\"\nputs \"Xoş gəldin, #{name}!\"\n3.times { |i| print i, \" \" }\nputs",
+      "output": "Salam, Ruby!\nXoş gəldin, Alice!\n0 1 2 "
     },
     {
       "id": "variables",
@@ -96,8 +96,8 @@ const handbook: Handbook = {
           "az": "`?` ilə bitən metodlar doğru/yalan qaytarır (`even?`), `!` ilə bitənlər obyekti dəyişir (`sort!`)."
         }
       ],
-      "code": "def greet(name = \"dost\")\n  \"Salam, #{name}!\"\nend\n\ndef area(width:, height:)\n  width * height\nend\n\nputs greet\nputs greet(\"Leyla\")\nputs area(width: 3, height: 4)\nputs 7.even?",
-      "output": "Salam, dost!\nSalam, Leyla!\n12\nfalse"
+      "code": "def greet(name = \"dost\")\n  \"Salam, #{name}!\"\nend\n\ndef area(width:, height:)\n  width * height\nend\n\nputs greet\nputs greet(\"Laura\")\nputs area(width: 3, height: 4)\nputs 7.even?",
+      "output": "Salam, dost!\nSalam, Laura!\n12\nfalse"
     },
     {
       "id": "blocks",
@@ -127,7 +127,7 @@ const handbook: Handbook = {
         "az": "Massivlər və hash-lər"
       },
       "simple": {
-        "az": "Massiv sıralı siyahıdır, hash isə açar-dəyər lüğətidir. Hash açarları adətən simvol olur: `{ name: \"Aysel\" }`."
+        "az": "Massiv sıralı siyahıdır, hash isə açar-dəyər lüğətidir. Hash açarları adətən simvol olur: `{ name: \"Alice\" }`."
       },
       "points": [
         {
@@ -140,8 +140,8 @@ const handbook: Handbook = {
           "az": "`h.each { |k, v| ... }` — hash-i gəzmək."
         }
       ],
-      "code": "cities = [\"Baku\", \"Ganja\"]\ncities << \"Shaki\"\nputs cities.length\n\ncounts = Hash.new(0)\n\"to be or not to be\".split.each { |w| counts[w] += 1 }\nputs counts.map { |w, n| \"#{w}=#{n}\" }.join(\" \")\n\nuser = { name: \"Murad\", age: 31 }\nputs user[:name]",
-      "output": "3\nto=2 be=2 or=1 not=1\nMurad"
+      "code": "cities = [\"Baku\", \"Ganja\"]\ncities << \"Shaki\"\nputs cities.length\n\ncounts = Hash.new(0)\n\"to be or not to be\".split.each { |w| counts[w] += 1 }\nputs counts.map { |w, n| \"#{w}=#{n}\" }.join(\" \")\n\nuser = { name: \"Mason\", age: 31 }\nputs user[:name]",
+      "output": "3\nto=2 be=2 or=1 not=1\nMason"
     },
     {
       "id": "classes",
@@ -162,8 +162,8 @@ const handbook: Handbook = {
           "az": "Varislik: `class Savings < Account`."
         }
       ],
-      "code": "class Account\n  attr_reader :owner, :balance\n\n  def initialize(owner, balance = 0)\n    @owner = owner\n    @balance = balance\n  end\n\n  def deposit(amount)\n    @balance += amount if amount.positive?\n    self\n  end\nend\n\nacc = Account.new(\"Aysel\", 100)\nacc.deposit(50).deposit(-5)\nputs \"#{acc.owner}: #{acc.balance}\"",
-      "output": "Aysel: 150"
+      "code": "class Account\n  attr_reader :owner, :balance\n\n  def initialize(owner, balance = 0)\n    @owner = owner\n    @balance = balance\n  end\n\n  def deposit(amount)\n    @balance += amount if amount.positive?\n    self\n  end\nend\n\nacc = Account.new(\"Alice\", 100)\nacc.deposit(50).deposit(-5)\nputs \"#{acc.owner}: #{acc.balance}\"",
+      "output": "Alice: 150"
     },
     {
       "id": "errors",

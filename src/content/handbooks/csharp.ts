@@ -27,8 +27,8 @@ const handbook: Handbook = {
           "az": "`$\"...{x}...\"` — mətn interpolyasiyası."
         }
       ],
-      "code": "Console.WriteLine(\"Salam, C#!\");\nvar name = \"Aysel\";\nConsole.WriteLine($\"Xoş gəldin, {name}!\");",
-      "output": "Salam, C#!\nXoş gəldin, Aysel!"
+      "code": "Console.WriteLine(\"Salam, C#!\");\nvar name = \"Alice\";\nConsole.WriteLine($\"Xoş gəldin, {name}!\");",
+      "output": "Salam, C#!\nXoş gəldin, Alice!"
     },
     {
       "id": "variables",
@@ -93,14 +93,14 @@ const handbook: Handbook = {
           "az": "Standart parametr: `void Greet(string name = \"dost\")`."
         },
         {
-          "az": "Adlı arqument: `Greet(name: \"Leyla\")`."
+          "az": "Adlı arqument: `Greet(name: \"Laura\")`."
         },
         {
           "az": "`out` və `ref` parametrləri dəyişəni metodun içində dəyişməyə imkan verir."
         }
       ],
-      "code": "static int Square(int x) => x * x;\nstatic string Greet(string name = \"dost\") => $\"Salam, {name}!\";\n\nConsole.WriteLine(Square(7));\nConsole.WriteLine(Greet());\nConsole.WriteLine(Greet(name: \"Leyla\"));\n\nif (int.TryParse(\"42\", out int n)) Console.WriteLine(n + 1);",
-      "output": "49\nSalam, dost!\nSalam, Leyla!\n43"
+      "code": "static int Square(int x) => x * x;\nstatic string Greet(string name = \"dost\") => $\"Salam, {name}!\";\n\nConsole.WriteLine(Square(7));\nConsole.WriteLine(Greet());\nConsole.WriteLine(Greet(name: \"Laura\"));\n\nif (int.TryParse(\"42\", out int n)) Console.WriteLine(n + 1);",
+      "output": "49\nSalam, dost!\nSalam, Laura!\n43"
     },
     {
       "id": "classes",
@@ -124,7 +124,7 @@ const handbook: Handbook = {
           "az": "Varislik `: BaseClass`, interfeys `: IInterface`."
         }
       ],
-      "code": "var acc = new Account(\"Aysel\", 100);\nacc.Deposit(50);\nConsole.WriteLine(acc.Balance);\nConsole.WriteLine(new Point(2, 3) == new Point(2, 3));\n\nclass Account\n{\n    public string Owner { get; }\n    public decimal Balance { get; private set; }\n    public Account(string owner, decimal start) { Owner = owner; Balance = start; }\n    public void Deposit(decimal amount) { if (amount > 0) Balance += amount; }\n}\n\nrecord Point(int X, int Y);",
+      "code": "var acc = new Account(\"Alice\", 100);\nacc.Deposit(50);\nConsole.WriteLine(acc.Balance);\nConsole.WriteLine(new Point(2, 3) == new Point(2, 3));\n\nclass Account\n{\n    public string Owner { get; }\n    public decimal Balance { get; private set; }\n    public Account(string owner, decimal start) { Owner = owner; Balance = start; }\n    public void Deposit(decimal amount) { if (amount > 0) Balance += amount; }\n}\n\nrecord Point(int X, int Y);",
       "output": "150\nTrue"
     },
     {

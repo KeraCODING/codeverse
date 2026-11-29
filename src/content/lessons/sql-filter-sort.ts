@@ -1,7 +1,7 @@
 import type { Lesson } from "../types";
 
 // Examples use the practice database:
-// users(id, name, city, age): (1, Aysel, Baku, 24), (2, Murad, Ganja, 31), (3, Leyla, Baku, 19), (4, Elvin, Shaki, NULL)
+// users(id, name, city, age): (1, Alice, Baku, 24), (2, Mason, Ganja, 31), (3, Laura, Baku, 19), (4, Ethan, Shaki, NULL)
 // orders(id, user_id, product, amount): (1, 1, Notebook, 12.5), (2, 1, Pen, 2), (3, 2, Backpack, 45), (4, 3, Notebook, 12.5)
 const lesson: Lesson = {
   id: "sql-filter-sort",
@@ -44,9 +44,9 @@ const lesson: Lesson = {
       lines: [
         { az: "Ad və yaş sütunları.", en: "The name and age columns." },
         { az: "`users` cədvəlindən.", en: "From the `users` table." },
-        { az: "Hər iki şərt doğru olmalıdır: Bakı və 20 yaş və ya daha çox. Leyla (19) düşmür.", en: "Both conditions must be true: Baku and 20 or older. Leyla (19) is left out." },
+        { az: "Hər iki şərt doğru olmalıdır: Bakı və 20 yaş və ya daha çox. Laura (19) düşmür.", en: "Both conditions must be true: Baku and 20 or older. Laura (19) is left out." },
       ],
-      output: "name  | age\nAysel | 24",
+      output: "name  | age\nAlice | 24",
     },
     {
       title: { az: "Orta nümunə: NULL, çeşidləmə və LIMIT", en: "Intermediate example: NULL, sorting and LIMIT" },
@@ -59,7 +59,7 @@ const lesson: Lesson = {
         { az: "Ən böyükdən başlayaraq.", en: "Oldest first." },
         { az: "Yalnız ilk iki sətir: ən yaşlı iki istifadəçi.", en: "Only the first two rows: the two oldest users." },
       ],
-      output: "name  | age\nMurad | 31\nAysel | 24",
+      output: "name  | age\nMason | 31\nAlice | 24",
     },
     {
       title: { az: "Real nümunə: LIKE və OR ilə sifarişlər", en: "Real-world example: orders with LIKE and OR" },
@@ -78,7 +78,7 @@ const lesson: Lesson = {
     {
       title: { az: "NULL-u `=` ilə yoxlamaq", en: "Checking NULL with `=`" },
       wrong: "SELECT name FROM users WHERE age = NULL; -- no rows",
-      right: "SELECT name FROM users WHERE age IS NULL; -- Elvin",
+      right: "SELECT name FROM users WHERE age IS NULL; -- Ethan",
       why: {
         az: "NULL \"naməlum\" deməkdir; heç nə ona bərabər deyil, hətta NULL da. `IS NULL` istifadə edin.",
         en: "NULL means \"unknown\"; nothing is equal to it, not even NULL. Use `IS NULL`.",
@@ -115,7 +115,7 @@ const lesson: Lesson = {
     ],
     solution: "SELECT name, age\nFROM users\nWHERE age > 20\nORDER BY age DESC;",
     lang: "sql",
-    check: { expected: "name  | age\nMurad | 31\nAysel | 24", starter: "SELECT name, age\nFROM users\n" },
+    check: { expected: "name  | age\nMason | 31\nAlice | 24", starter: "SELECT name, age\nFROM users\n" },
   },
   quiz: [
     {

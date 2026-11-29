@@ -238,10 +238,10 @@ export const READING: ReadingExercise[] = [
     level: "advanced",
     title: l("LEFT JOIN-u WHERE pozur", "WHERE breaks the LEFT JOIN", "WHERE, LEFT JOIN'i bozar", "WHERE ломает LEFT JOIN"),
     code: "SELECT u.name\nFROM users u\nLEFT JOIN orders o ON o.user_id = u.id\nWHERE o.amount > 10\nORDER BY u.name;",
-    verified: "name\nAysel\nLeyla\nMurad",
+    verified: "name\nAlice\nLaura\nMason",
     questions: [
-      { kind: "choice", prompt: l("Neçə sətir qayıdır?", "How many rows come back?"), options: ["3", "4", "5"], answer: 0, explain: l("Elvin-in sifarişi yoxdur — o.amount NULL-dur, WHERE onu atır. Nəticə INNER JOIN kimi olur.", "Elvin has no orders — o.amount is NULL, so WHERE drops him. It behaves like an INNER JOIN.") },
-      { kind: "choice", prompt: l("Elvin-i saxlamaq üçün?", "To keep Elvin?"), options: [l("Şərti ON-a köçürmək", "Move the condition into ON"), l("RIGHT JOIN", "RIGHT JOIN"), l("ORDER BY silmək", "Remove ORDER BY")], answer: 0, explain: l("ON ... AND o.amount > 10 — sol cədvəlin bütün sətirləri qalır.", "ON ... AND o.amount > 10 — every left-table row stays.") },
+      { kind: "choice", prompt: l("Neçə sətir qayıdır?", "How many rows come back?"), options: ["3", "4", "5"], answer: 0, explain: l("Ethan-in sifarişi yoxdur — o.amount NULL-dur, WHERE onu atır. Nəticə INNER JOIN kimi olur.", "Ethan has no orders — o.amount is NULL, so WHERE drops him. It behaves like an INNER JOIN.") },
+      { kind: "choice", prompt: l("Ethan-i saxlamaq üçün?", "To keep Ethan?"), options: [l("Şərti ON-a köçürmək", "Move the condition into ON"), l("RIGHT JOIN", "RIGHT JOIN"), l("ORDER BY silmək", "Remove ORDER BY")], answer: 0, explain: l("ON ... AND o.amount > 10 — sol cədvəlin bütün sətirləri qalır.", "ON ... AND o.amount > 10 — every left-table row stays.") },
     ],
   },
   // ------------------------------------------------------------------ professional

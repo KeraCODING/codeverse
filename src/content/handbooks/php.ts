@@ -27,8 +27,8 @@ const handbook: Handbook = {
           "az": "İkiqat dırnaq içində dəyişənlər əvəz olunur: `\"Salam, $name\"`; təkqatda olunmur."
         }
       ],
-      "code": "<?php\n$name = \"Aysel\";\necho \"Salam, PHP!\\n\";\necho \"Xoş gəldin, $name!\\n\";",
-      "output": "Salam, PHP!\nXoş gəldin, Aysel!"
+      "code": "<?php\n$name = \"Alice\";\necho \"Salam, PHP!\\n\";\necho \"Xoş gəldin, $name!\\n\";",
+      "output": "Salam, PHP!\nXoş gəldin, Alice!"
     },
     {
       "id": "variables",
@@ -99,8 +99,8 @@ const handbook: Handbook = {
           "az": "`declare(strict_types=1);` tipləri ciddi yoxlayır."
         }
       ],
-      "code": "<?php\ndeclare(strict_types=1);\n\nfunction greet(string $name = \"dost\"): string {\n    return \"Salam, $name!\";\n}\n\n$double = fn(int $x): int => $x * 2;\n\necho greet() . \"\\n\";\necho greet(name: \"Leyla\") . \"\\n\";\necho $double(21) . \"\\n\";",
-      "output": "Salam, dost!\nSalam, Leyla!\n42"
+      "code": "<?php\ndeclare(strict_types=1);\n\nfunction greet(string $name = \"dost\"): string {\n    return \"Salam, $name!\";\n}\n\n$double = fn(int $x): int => $x * 2;\n\necho greet() . \"\\n\";\necho greet(name: \"Laura\") . \"\\n\";\necho $double(21) . \"\\n\";",
+      "output": "Salam, dost!\nSalam, Laura!\n42"
     },
     {
       "id": "arrays",
@@ -112,7 +112,7 @@ const handbook: Handbook = {
       },
       "points": [
         {
-          "az": "Siyahı: `$a = [1, 2, 3];`, lüğət: `$u = [\"name\" => \"Aysel\"];`."
+          "az": "Siyahı: `$a = [1, 2, 3];`, lüğət: `$u = [\"name\" => \"Alice\"];`."
         },
         {
           "az": "`$a[] = 4;` sona element əlavə edir."
@@ -121,8 +121,8 @@ const handbook: Handbook = {
           "az": "`count`, `in_array`, `array_map`, `array_filter`, `sort`, `implode`."
         }
       ],
-      "code": "<?php\n$nums = [5, 2, 8];\n$nums[] = 1;\nsort($nums);\necho implode(\", \", $nums) . \"\\n\";\n\n$evens = array_filter($nums, fn($n) => $n % 2 === 0);\necho implode(\" \", array_map(fn($n) => $n * $n, $evens)) . \"\\n\";\n\n$user = [\"name\" => \"Murad\", \"age\" => 31];\nforeach ($user as $key => $value) {\n    echo \"$key=$value\\n\";\n}",
-      "output": "1, 2, 5, 8\n4 64\nname=Murad\nage=31"
+      "code": "<?php\n$nums = [5, 2, 8];\n$nums[] = 1;\nsort($nums);\necho implode(\", \", $nums) . \"\\n\";\n\n$evens = array_filter($nums, fn($n) => $n % 2 === 0);\necho implode(\" \", array_map(fn($n) => $n * $n, $evens)) . \"\\n\";\n\n$user = [\"name\" => \"Mason\", \"age\" => 31];\nforeach ($user as $key => $value) {\n    echo \"$key=$value\\n\";\n}",
+      "output": "1, 2, 5, 8\n4 64\nname=Mason\nage=31"
     },
     {
       "id": "classes",
@@ -146,8 +146,8 @@ const handbook: Handbook = {
           "az": "Varislik `extends`, interfeys `implements`."
         }
       ],
-      "code": "<?php\nclass Account {\n    public function __construct(\n        public readonly string $owner,\n        private float $balance = 0,\n    ) {}\n\n    public function deposit(float $amount): void {\n        if ($amount > 0) $this->balance += $amount;\n    }\n\n    public function balance(): float { return $this->balance; }\n}\n\n$a = new Account(\"Aysel\", 100);\n$a->deposit(50);\necho \"{$a->owner}: {$a->balance()}\\n\";",
-      "output": "Aysel: 150"
+      "code": "<?php\nclass Account {\n    public function __construct(\n        public readonly string $owner,\n        private float $balance = 0,\n    ) {}\n\n    public function deposit(float $amount): void {\n        if ($amount > 0) $this->balance += $amount;\n    }\n\n    public function balance(): float { return $this->balance; }\n}\n\n$a = new Account(\"Alice\", 100);\n$a->deposit(50);\necho \"{$a->owner}: {$a->balance()}\\n\";",
+      "output": "Alice: 150"
     },
     {
       "id": "errors",
@@ -193,8 +193,8 @@ const handbook: Handbook = {
           "az": "Yerli server: `php -S localhost:8000`."
         }
       ],
-      "code": "<?php\n// Saxta forma məlumatı (realda brauzerdən gəlir)\n$_POST = [\"name\" => \"<script>alert(1)</script>Aysel\"];\n\n$name = trim($_POST[\"name\"] ?? \"\");\nif ($name === \"\") {\n    echo \"Ad boşdur\\n\";\n} else {\n    echo \"Salam, \" . htmlspecialchars($name) . \"!\\n\";\n}",
-      "output": "Salam, &lt;script&gt;alert(1)&lt;/script&gt;Aysel!"
+      "code": "<?php\n// Saxta forma məlumatı (realda brauzerdən gəlir)\n$_POST = [\"name\" => \"<script>alert(1)</script>Alice\"];\n\n$name = trim($_POST[\"name\"] ?? \"\");\nif ($name === \"\") {\n    echo \"Ad boşdur\\n\";\n} else {\n    echo \"Salam, \" . htmlspecialchars($name) . \"!\\n\";\n}",
+      "output": "Salam, &lt;script&gt;alert(1)&lt;/script&gt;Alice!"
     }
   ],
   "reviewedAt": "2026-11-29"

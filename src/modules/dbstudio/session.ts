@@ -21,11 +21,11 @@ CREATE TABLE products (id INTEGER PRIMARY KEY, title TEXT NOT NULL, price REAL N
 CREATE TABLE orders (id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id), created_at TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'new');
 CREATE TABLE order_items (order_id INTEGER NOT NULL REFERENCES orders(id), product_id INTEGER NOT NULL REFERENCES products(id), qty INTEGER NOT NULL CHECK (qty > 0), PRIMARY KEY (order_id, product_id));
 CREATE TABLE accounts (id INTEGER PRIMARY KEY, owner TEXT NOT NULL, balance INTEGER NOT NULL CHECK (balance >= 0));
-INSERT INTO users VALUES (1,'Aysel','aysel@mail.az','Baku',24),(2,'Murad','murad@mail.az','Ganja',31),(3,'Leyla','leyla@mail.az','Baku',19),(4,'Elvin','elvin@mail.az','Shaki',NULL),(5,'Nigar','nigar@mail.az','Baku',27);
+INSERT INTO users VALUES (1,'Alice','alice@mail.az','Baku',24),(2,'Mason','mason@mail.az','Ganja',31),(3,'Laura','laura@mail.az','Baku',19),(4,'Ethan','ethan@mail.az','Shaki',NULL),(5,'Nancy','nancy@mail.az','Baku',27);
 INSERT INTO products VALUES (1,'Notebook',12.5,40),(2,'Pen',2,300),(3,'Backpack',45,12),(4,'Lamp',30,0),(5,'Mug',8,55);
 INSERT INTO orders VALUES (1,1,'2026-11-01','paid'),(2,1,'2026-11-03','shipped'),(3,2,'2026-11-05','paid'),(4,3,'2026-11-10','new'),(5,5,'2026-11-12','paid');
 INSERT INTO order_items VALUES (1,1,2),(1,2,5),(2,5,1),(3,3,1),(4,1,1),(4,5,2),(5,2,10),(5,4,1);
-INSERT INTO accounts VALUES (1,'Aysel',100),(2,'Murad',50);
+INSERT INTO accounts VALUES (1,'Alice',100),(2,'Mason',50);
 CREATE TABLE events (id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL, kind TEXT NOT NULL, amount INTEGER NOT NULL);
 WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < 5000)
 INSERT INTO events (user_id, kind, amount) SELECT (i * 7919) % 500 + 1, CASE i % 4 WHEN 0 THEN 'view' WHEN 1 THEN 'click' WHEN 2 THEN 'cart' ELSE 'buy' END, (i * 37) % 200 FROM n;

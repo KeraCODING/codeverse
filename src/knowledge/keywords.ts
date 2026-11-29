@@ -87,7 +87,7 @@ export const TERMS: TermEntry[] = [
   e("sql-and", "AND", "sql", "operator", "Hər iki şərt doğru olmalıdır. `OR` — biri kifayətdir.", "Both conditions must be true. `OR` — either is enough.", { sql: "WHERE city = 'Baku' AND age >= 18" }, ["sql-select"], ["OR"]),
   e("sql-join", "JOIN", "sql", "keyword", "İki cədvəli əlaqəli sütun üzrə birləşdirir (`ON` ilə).", "Combines two tables on a related column (with `ON`).", { sql: "SELECT o.id, u.name\nFROM orders o\nJOIN users u ON u.id = o.user_id;" }),
   e("sql-group", "GROUP BY", "sql", "keyword", "Eyni dəyərli sətirləri qruplaşdırır; `COUNT`, `SUM` kimi funksiyalarla istifadə olunur.", "Groups rows with equal values; used with functions like `COUNT` and `SUM`.", { sql: "SELECT city, COUNT(*) FROM users GROUP BY city;" }, [], ["COUNT", "SUM", "AVG"]),
-  e("sql-insert", "INSERT INTO", "sql", "keyword", "Cədvələ yeni sətir əlavə edir.", "Adds a new row to a table.", { sql: "INSERT INTO users (name, city) VALUES ('Nigar', 'Baku');" }),
+  e("sql-insert", "INSERT INTO", "sql", "keyword", "Cədvələ yeni sətir əlavə edir.", "Adds a new row to a table.", { sql: "INSERT INTO users (name, city) VALUES ('Nancy', 'Baku');" }),
   e("sql-update", "UPDATE", "sql", "keyword", "Mövcud sətirləri dəyişir. `WHERE` olmadan bütün sətirlər dəyişir!", "Changes existing rows. Without `WHERE` every row changes!", { sql: "UPDATE users SET city = 'Baku' WHERE id = 2;" }),
   e("sql-delete", "DELETE", "sql", "keyword", "Sətirləri silir. `WHERE` olmadan cədvəldəki bütün sətirlər silinir!", "Deletes rows. Without `WHERE` every row in the table is deleted!", { sql: "DELETE FROM users WHERE id = 4;" }),
 

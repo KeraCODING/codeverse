@@ -34,7 +34,7 @@ export const ERROR_PATTERNS: ErrorPattern[] = [
       { az: "`{1}` adının yazılışını təyin olunduğu yerlə müqayisə edin.", en: "Compare the spelling of `{1}` with where it is defined." },
       { az: "Təyini istifadədən əvvələ köçürün və ya lazımi `import`-u əlavə edin.", en: "Move the definition above its use or add the missing `import`." },
     ],
-    example: { lang: "python", wrong: 'name = "Aysel"\nprint(Name)', right: 'name = "Aysel"\nprint(name)' },
+    example: { lang: "python", wrong: 'name = "Alice"\nprint(Name)', right: 'name = "Alice"\nprint(name)' },
     lessons: ["python-variables"],
   }),
   p({

@@ -46,14 +46,14 @@ const handbook: Handbook = {
           "az": "`String` dəyişməzdir; mətnləri `equals` ilə müqayisə edin, `==` ilə yox."
         },
         {
-          "az": "`var` (Java 10+) tipi avtomatik çıxarır: `var name = \"Aysel\";`."
+          "az": "`var` (Java 10+) tipi avtomatik çıxarır: `var name = \"Alice\";`."
         },
         {
           "az": "`final` dəyişənə yenidən dəyər vermək olmaz."
         }
       ],
-      "code": "public class Main {\n    public static void main(String[] args) {\n        int age = 24;\n        double price = 12.5;\n        boolean active = true;\n        var name = \"Aysel\";\n        final int MAX = 100;\n        System.out.println(name + \" \" + age + \" \" + price + \" \" + active + \" \" + MAX);\n    }\n}",
-      "output": "Aysel 24 12.5 true 100"
+      "code": "public class Main {\n    public static void main(String[] args) {\n        int age = 24;\n        double price = 12.5;\n        boolean active = true;\n        var name = \"Alice\";\n        final int MAX = 100;\n        System.out.println(name + \" \" + age + \" \" + price + \" \" + active + \" \" + MAX);\n    }\n}",
+      "output": "Alice 24 12.5 true 100"
     },
     {
       "id": "control",
@@ -96,8 +96,8 @@ const handbook: Handbook = {
           "az": "Eyni adlı, fərqli parametrli metodlar ola bilər (overloading)."
         }
       ],
-      "code": "public class Main {\n    static int add(int a, int b) { return a + b; }\n    static double add(double a, double b) { return a + b; }\n    static String greet(String name) { return \"Salam, \" + name + \"!\"; }\n\n    public static void main(String[] args) {\n        System.out.println(add(2, 3));\n        System.out.println(add(1.5, 2.0));\n        System.out.println(greet(\"Murad\"));\n    }\n}",
-      "output": "5\n3.5\nSalam, Murad!"
+      "code": "public class Main {\n    static int add(int a, int b) { return a + b; }\n    static double add(double a, double b) { return a + b; }\n    static String greet(String name) { return \"Salam, \" + name + \"!\"; }\n\n    public static void main(String[] args) {\n        System.out.println(add(2, 3));\n        System.out.println(add(1.5, 2.0));\n        System.out.println(greet(\"Mason\"));\n    }\n}",
+      "output": "5\n3.5\nSalam, Mason!"
     },
     {
       "id": "classes",

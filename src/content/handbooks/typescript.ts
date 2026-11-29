@@ -30,8 +30,8 @@ const handbook: Handbook = {
           "az": "`tsconfig.json`-da `\"strict\": true` — ən faydalı yoxlamaları yandırır."
         }
       ],
-      "code": "const name: string = \"Aysel\";\nlet age: number = 24;\nage += 1;\nconst active: boolean = true;\nconsole.log(`${name} ${age} ${active}`);",
-      "output": "Aysel 25 true"
+      "code": "const name: string = \"Alice\";\nlet age: number = 24;\nage += 1;\nconst active: boolean = true;\nconsole.log(`${name} ${age} ${active}`);",
+      "output": "Alice 25 true"
     },
     {
       "id": "basic-types",
@@ -55,8 +55,8 @@ const handbook: Handbook = {
           "az": "`unknown` dəyəri istifadədən əvvəl `typeof` ilə yoxlanmalıdır."
         }
       ],
-      "code": "const scores: number[] = [95, 72, 40];\nconst pair: [string, number] = [\"Murad\", 31];\nlet direction: \"left\" | \"right\" = \"left\";\ndirection = \"right\";\n\nfunction describe(value: unknown): string {\n  if (typeof value === \"number\") return `ədəd: ${value.toFixed(1)}`;\n  if (typeof value === \"string\") return `mətn: ${value.toUpperCase()}`;\n  return \"naməlum\";\n}\n\nconsole.log(scores.length, pair[0], direction);\nconsole.log(describe(3), describe(\"ts\"), describe(null));",
-      "output": "3 Murad right\nədəd: 3.0 mətn: TS naməlum"
+      "code": "const scores: number[] = [95, 72, 40];\nconst pair: [string, number] = [\"Mason\", 31];\nlet direction: \"left\" | \"right\" = \"left\";\ndirection = \"right\";\n\nfunction describe(value: unknown): string {\n  if (typeof value === \"number\") return `ədəd: ${value.toFixed(1)}`;\n  if (typeof value === \"string\") return `mətn: ${value.toUpperCase()}`;\n  return \"naməlum\";\n}\n\nconsole.log(scores.length, pair[0], direction);\nconsole.log(describe(3), describe(\"ts\"), describe(null));",
+      "output": "3 Mason right\nədəd: 3.0 mətn: TS naməlum"
     },
     {
       "id": "interfaces",
@@ -80,8 +80,8 @@ const handbook: Handbook = {
           "az": "Genişləndirmə: `interface Admin extends User { role: string }`."
         }
       ],
-      "code": "interface User {\n  readonly id: number;\n  name: string;\n  age?: number;\n}\n\ninterface Admin extends User {\n  role: \"owner\" | \"editor\";\n}\n\nfunction label(u: User): string {\n  return u.age === undefined ? u.name : `${u.name} (${u.age})`;\n}\n\nconst a: Admin = { id: 1, name: \"Aysel\", role: \"owner\" };\nconst b: User = { id: 2, name: \"Murad\", age: 31 };\nconsole.log(label(a), \"|\", label(b), \"|\", a.role);",
-      "output": "Aysel | Murad (31) | owner"
+      "code": "interface User {\n  readonly id: number;\n  name: string;\n  age?: number;\n}\n\ninterface Admin extends User {\n  role: \"owner\" | \"editor\";\n}\n\nfunction label(u: User): string {\n  return u.age === undefined ? u.name : `${u.name} (${u.age})`;\n}\n\nconst a: Admin = { id: 1, name: \"Alice\", role: \"owner\" };\nconst b: User = { id: 2, name: \"Mason\", age: 31 };\nconsole.log(label(a), \"|\", label(b), \"|\", a.role);",
+      "output": "Alice | Mason (31) | owner"
     },
     {
       "id": "unions",
@@ -127,8 +127,8 @@ const handbook: Handbook = {
           "az": "`void` — funksiya heç nə qaytarmır."
         }
       ],
-      "code": "type Op = (a: number, b: number) => number;\n\nconst add: Op = (a, b) => a + b;\nconst mul: Op = (a, b) => a * b;\n\nfunction apply(op: Op, x: number, y: number): number {\n  return op(x, y);\n}\n\nfunction greet(name = \"dost\", punct?: string): string {\n  return `Salam, ${name}${punct ?? \"!\"}`;\n}\n\nconsole.log(apply(add, 2, 3), apply(mul, 4, 5));\nconsole.log(greet(), greet(\"Leyla\", \"?\"));",
-      "output": "5 20\nSalam, dost! Salam, Leyla?"
+      "code": "type Op = (a: number, b: number) => number;\n\nconst add: Op = (a, b) => a + b;\nconst mul: Op = (a, b) => a * b;\n\nfunction apply(op: Op, x: number, y: number): number {\n  return op(x, y);\n}\n\nfunction greet(name = \"dost\", punct?: string): string {\n  return `Salam, ${name}${punct ?? \"!\"}`;\n}\n\nconsole.log(apply(add, 2, 3), apply(mul, 4, 5));\nconsole.log(greet(), greet(\"Laura\", \"?\"));",
+      "output": "5 20\nSalam, dost! Salam, Laura?"
     },
     {
       "id": "generics",
@@ -177,8 +177,8 @@ const handbook: Handbook = {
           "az": "`class Account implements Printable` — interfeysə uyğunluq yoxlanır."
         }
       ],
-      "code": "interface Printable {\n  print(): string;\n}\n\nclass Account implements Printable {\n  constructor(readonly owner: string, private balance: number = 0) {}\n\n  deposit(amount: number): this {\n    if (amount > 0) this.balance += amount;\n    return this;\n  }\n\n  print(): string {\n    return `${this.owner}: ${this.balance}`;\n  }\n}\n\nconst acc = new Account(\"Aysel\", 100);\nconsole.log(acc.deposit(50).print());",
-      "output": "Aysel: 150"
+      "code": "interface Printable {\n  print(): string;\n}\n\nclass Account implements Printable {\n  constructor(readonly owner: string, private balance: number = 0) {}\n\n  deposit(amount: number): this {\n    if (amount > 0) this.balance += amount;\n    return this;\n  }\n\n  print(): string {\n    return `${this.owner}: ${this.balance}`;\n  }\n}\n\nconst acc = new Account(\"Alice\", 100);\nconsole.log(acc.deposit(50).print());",
+      "output": "Alice: 150"
     },
     {
       "id": "utility-types",
@@ -202,8 +202,8 @@ const handbook: Handbook = {
           "az": "`keyof T` — xassə adlarının union-u; `typeof obj` — dəyərdən tip."
         }
       ],
-      "code": "interface User {\n  id: number;\n  name: string;\n  city: string;\n}\n\nfunction update(user: User, patch: Partial<User>): User {\n  return { ...user, ...patch };\n}\n\ntype PublicUser = Pick<User, \"name\" | \"city\">;\nconst scores: Record<string, number> = { Aysel: 95, Murad: 72 };\n\nconst u: User = { id: 1, name: \"Aysel\", city: \"Baku\" };\nconst moved = update(u, { city: \"Ganja\" });\nconst card: PublicUser = { name: moved.name, city: moved.city };\nconsole.log(card, Object.keys(scores).length);",
-      "output": "{ name: 'Aysel', city: 'Ganja' } 2"
+      "code": "interface User {\n  id: number;\n  name: string;\n  city: string;\n}\n\nfunction update(user: User, patch: Partial<User>): User {\n  return { ...user, ...patch };\n}\n\ntype PublicUser = Pick<User, \"name\" | \"city\">;\nconst scores: Record<string, number> = { Alice: 95, Mason: 72 };\n\nconst u: User = { id: 1, name: \"Alice\", city: \"Baku\" };\nconst moved = update(u, { city: \"Ganja\" });\nconst card: PublicUser = { name: moved.name, city: moved.city };\nconsole.log(card, Object.keys(scores).length);",
+      "output": "{ name: 'Alice', city: 'Ganja' } 2"
     }
   ],
   "reviewedAt": "2026-11-29"

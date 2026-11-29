@@ -33,9 +33,9 @@ interface Todo {
 
 export class MockApi {
   users: User[] = [
-    { id: 1, name: "Aysel", email: "aysel@mail.az", city: "Baku" },
-    { id: 2, name: "Murad", email: "murad@mail.az", city: "Ganja" },
-    { id: 3, name: "Leyla", email: "leyla@mail.az", city: "Baku" },
+    { id: 1, name: "Alice", email: "alice@mail.az", city: "Baku" },
+    { id: 2, name: "Mason", email: "mason@mail.az", city: "Ganja" },
+    { id: 3, name: "Laura", email: "laura@mail.az", city: "Baku" },
   ];
   todos: Todo[] = [
     { id: 1, userId: 1, title: "Learn fetch", done: true },

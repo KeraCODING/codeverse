@@ -56,7 +56,7 @@ const handbook: Handbook = {
         }
       ],
       "code": "SELECT name, age\nFROM users\nWHERE city IN ('Baku', 'Ganja') AND age IS NOT NULL\nORDER BY age DESC\nLIMIT 2;",
-      "output": "name  | age\nMurad | 31\nAysel | 24"
+      "output": "name  | age\nMason | 31\nAlice | 24"
     },
     {
       "id": "aggregate",
@@ -106,7 +106,7 @@ const handbook: Handbook = {
         }
       ],
       "code": "SELECT u.name, COUNT(o.id) AS orders, COALESCE(SUM(o.amount), 0) AS total\nFROM users u\nLEFT JOIN orders o ON o.user_id = u.id\nGROUP BY u.id\nORDER BY total DESC;",
-      "output": "name  | orders | total\nMurad | 1      | 45\nAysel | 2      | 14.5\nLeyla | 1      | 12.5\nElvin | 0      | 0"
+      "output": "name  | orders | total\nMason | 1      | 45\nAlice | 2      | 14.5\nLaura | 1      | 12.5\nEthan | 0      | 0"
     },
     {
       "id": "modify",
@@ -118,7 +118,7 @@ const handbook: Handbook = {
       },
       "points": [
         {
-          "az": "`INSERT INTO users (name, city, age) VALUES ('Nigar', 'Baku', 27);`."
+          "az": "`INSERT INTO users (name, city, age) VALUES ('Nancy', 'Baku', 27);`."
         },
         {
           "az": "`UPDATE users SET age = age + 1 WHERE id = 1;`."
@@ -130,8 +130,8 @@ const handbook: Handbook = {
           "az": "Əvvəlcə eyni `WHERE` ilə `SELECT` edib nəyin dəyişəcəyini yoxlayın."
         }
       ],
-      "code": "INSERT INTO users (name, city, age) VALUES ('Nigar', 'Baku', 27);\nUPDATE users SET age = age + 1 WHERE name = 'Aysel';\nDELETE FROM orders WHERE amount < 5;\nSELECT (SELECT COUNT(*) FROM users) AS users,\n       (SELECT age FROM users WHERE name = 'Aysel') AS aysel_age,\n       (SELECT COUNT(*) FROM orders) AS orders;",
-      "output": "users | aysel_age | orders\n5     | 25        | 3",
+      "code": "INSERT INTO users (name, city, age) VALUES ('Nancy', 'Baku', 27);\nUPDATE users SET age = age + 1 WHERE name = 'Alice';\nDELETE FROM orders WHERE amount < 5;\nSELECT (SELECT COUNT(*) FROM users) AS users,\n       (SELECT age FROM users WHERE name = 'Alice') AS alice_age,\n       (SELECT COUNT(*) FROM orders) AS orders;",
+      "output": "users | alice_age | orders\n5     | 25        | 3",
       "tip": {
         "az": "Code Lab-da baza hər işə salınmada yenidən yaradılır, ona görə burada istədiyiniz qədər sınaya bilərsiniz."
       }
@@ -184,7 +184,7 @@ const handbook: Handbook = {
         }
       ],
       "code": "WITH totals AS (\n  SELECT user_id, SUM(amount) AS spent\n  FROM orders\n  GROUP BY user_id\n)\nSELECT u.name, t.spent,\n       CASE WHEN t.spent >= 14 THEN 'VIP' ELSE 'adi' END AS level\nFROM totals t\nJOIN users u ON u.id = t.user_id\nORDER BY t.spent DESC;",
-      "output": "name  | spent | level\nMurad | 45    | VIP\nAysel | 14.5  | VIP\nLeyla | 12.5  | adi"
+      "output": "name  | spent | level\nMason | 45    | VIP\nAlice | 14.5  | VIP\nLaura | 12.5  | adi"
     },
     {
       "id": "indexes-transactions",

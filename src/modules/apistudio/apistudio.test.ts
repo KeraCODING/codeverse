@@ -10,7 +10,7 @@ describe("API studio", () => {
     const api = new MockApi();
     expect(api.handle(req("GET", "mock://api/users")).status).toBe(200);
     expect((api.handle(req("GET", "mock://api/users?city=baku")).body as unknown[]).length).toBe(2);
-    const created = api.handle(req("POST", "mock://api/users", { name: "Nigar", email: "n@mail.az" }));
+    const created = api.handle(req("POST", "mock://api/users", { name: "Nancy", email: "n@mail.az" }));
     expect(created.status).toBe(201);
     expect(created.headers?.location).toBe("/users/4");
     expect(api.handle(req("POST", "mock://api/users", { name: "X", email: "n@mail.az" })).status).toBe(409);
@@ -34,9 +34,9 @@ describe("API studio", () => {
   it("answers a GraphQL subset", () => {
     const api = new MockApi();
     const r = api.graphql("query ($id: Int) { user(id: $id) { name todos { title } } }", { id: 1 }) as { data: { user: { name: string; todos: unknown[] } } };
-    expect(r.data.user.name).toBe("Aysel");
+    expect(r.data.user.name).toBe("Alice");
     expect(r.data.user.todos).toHaveLength(2);
-    const m = api.graphql('mutation { addUser(name: "Kamal", email: "k@mail.az") { id name } }', {}) as { data: { addUser: { id: number } } };
+    const m = api.graphql('mutation { addUser(name: "Kevin", email: "k@mail.az") { id name } }', {}) as { data: { addUser: { id: number } } };
     expect(m.data.addUser.id).toBe(4);
     expect((api.graphql("{ users { nope } }", {}) as { errors: { message: string }[] }).errors[0].message).toContain("nope");
     expect(parseGraphQL("{ a: users { id } }").fields[0]).toMatchObject({ name: "users", alias: "a" });

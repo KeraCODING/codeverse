@@ -121,8 +121,8 @@ const handbook: Handbook = {
           "az": "Heç nə qaytarmayan funksiya `void` olur."
         }
       ],
-      "code": "#include <stdio.h>\n\nint square(int x) {\n    return x * x;\n}\n\nvoid greet(const char *name) {\n    printf(\"Salam, %s!\\n\", name);\n}\n\nint main(void) {\n    printf(\"%d\\n\", square(7));\n    greet(\"Aysel\");\n    return 0;\n}",
-      "output": "49\nSalam, Aysel!"
+      "code": "#include <stdio.h>\n\nint square(int x) {\n    return x * x;\n}\n\nvoid greet(const char *name) {\n    printf(\"Salam, %s!\\n\", name);\n}\n\nint main(void) {\n    printf(\"%d\\n\", square(7));\n    greet(\"Alice\");\n    return 0;\n}",
+      "output": "49\nSalam, Alice!"
     },
     {
       "id": "arrays-strings",

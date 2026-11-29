@@ -40,7 +40,7 @@ const handbook: Handbook = {
       },
       "points": [
         {
-          "az": "`name=\"Aysel\"`, istifadə: `\"$name\"` — dəyişənləri həmişə dırnağa alın."
+          "az": "`name=\"Alice\"`, istifadə: `\"$name\"` — dəyişənləri həmişə dırnağa alın."
         },
         {
           "az": "Əmrin nəticəsini dəyişənə yazmaq: `today=$(date +%F)`."
@@ -52,8 +52,8 @@ const handbook: Handbook = {
           "az": "Skriptin arqumentləri: `$1`, `$2`, hamısı `\"$@\"`, sayı `$#`."
         }
       ],
-      "code": "#!/bin/bash\nname=\"Aysel\"\nage=24\nnext=$(( age + 1 ))\nfiles=$(printf \"a\\nb\\nc\" | wc -l)\necho \"$name gələn il $next yaşında olacaq\"\necho \"sətir sayı: $files\"",
-      "output": "Aysel gələn il 25 yaşında olacaq\nsətir sayı: 2"
+      "code": "#!/bin/bash\nname=\"Alice\"\nage=24\nnext=$(( age + 1 ))\nfiles=$(printf \"a\\nb\\nc\" | wc -l)\necho \"$name gələn il $next yaşında olacaq\"\necho \"sətir sayı: $files\"",
+      "output": "Alice gələn il 25 yaşında olacaq\nsətir sayı: 2"
     },
     {
       "id": "conditions",
@@ -112,7 +112,7 @@ const handbook: Handbook = {
       },
       "points": [
         {
-          "az": "`greet() { echo \"Salam, $1\"; }` — elan, `greet Aysel` — çağırış."
+          "az": "`greet() { echo \"Salam, $1\"; }` — elan, `greet Alice` — çağırış."
         },
         {
           "az": "`local` dəyişəni funksiya ilə məhdudlaşdırır."
@@ -121,8 +121,8 @@ const handbook: Handbook = {
           "az": "Nəticəni götürmək: `result=$(square 7)`."
         }
       ],
-      "code": "#!/bin/bash\nsquare() {\n  local n=$1\n  echo $(( n * n ))\n}\n\ngreet() {\n  echo \"Salam, ${1:-dost}!\"\n}\n\nresult=$(square 7)\necho \"$result\"\ngreet\ngreet Leyla",
-      "output": "49\nSalam, dost!\nSalam, Leyla!"
+      "code": "#!/bin/bash\nsquare() {\n  local n=$1\n  echo $(( n * n ))\n}\n\ngreet() {\n  echo \"Salam, ${1:-dost}!\"\n}\n\nresult=$(square 7)\necho \"$result\"\ngreet\ngreet Laura",
+      "output": "49\nSalam, dost!\nSalam, Laura!"
     },
     {
       "id": "pipes",
@@ -165,11 +165,11 @@ const handbook: Handbook = {
           "az": "Əlavə etmək: `arr+=(d)`."
         },
         {
-          "az": "Assosiativ massiv (lüğət): `declare -A age; age[Aysel]=24`."
+          "az": "Assosiativ massiv (lüğət): `declare -A age; age[Alice]=24`."
         }
       ],
-      "code": "#!/bin/bash\ncities=(Baku Ganja)\ncities+=(Shaki)\necho \"${#cities[@]} şəhər: ${cities[*]}\"\n\ndeclare -A age\nage[Aysel]=24\nage[Murad]=31\necho \"Murad: ${age[Murad]}\"",
-      "output": "3 şəhər: Baku Ganja Shaki\nMurad: 31"
+      "code": "#!/bin/bash\ncities=(Baku Ganja)\ncities+=(Shaki)\necho \"${#cities[@]} şəhər: ${cities[*]}\"\n\ndeclare -A age\nage[Alice]=24\nage[Mason]=31\necho \"Mason: ${age[Mason]}\"",
+      "output": "3 şəhər: Baku Ganja Shaki\nMason: 31"
     },
     {
       "id": "errors",

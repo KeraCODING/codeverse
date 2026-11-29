@@ -37,7 +37,7 @@ Accept: application/json
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{"id": 42, "name": "Aysel"}`,
+{"id": 42, "name": "Alice"}`,
   },
   steps: [
     step(
@@ -88,7 +88,7 @@ Content-Type: application/json
         panel("net", TT.network, []),
         panel("server", TT.server, [
           { label: L_ROUTE, value: "GET /api/users/:id" },
-          { label: L_LOOKUP, value: "id = 42 → Aysel", tone: "accent" },
+          { label: L_LOOKUP, value: "id = 42 → Alice", tone: "accent" },
         ]),
       ],
     ),
@@ -120,7 +120,7 @@ Content-Type: application/json
         "After the empty line comes the body: the user's data as JSON. The response travels back and the browser processes it.",
       ),
       [
-        panel("client", TT.client, [{ label: L_STATUS, value: "200 OK" }, { label: L_BODY, value: '{"id": 42, "name": "Aysel"}', tone: "success" }]),
+        panel("client", TT.client, [{ label: L_STATUS, value: "200 OK" }, { label: L_BODY, value: '{"id": 42, "name": "Alice"}', tone: "success" }]),
         panel("net", TT.network, [{ id: "msg", label: "200 OK + JSON", value: "←", tone: "accent" }]),
         panel("server", TT.server, [
           { label: L_STATUS, value: "200 OK" },
@@ -136,7 +136,7 @@ Content-Type: application/json
         "Other status codes: `404 Not Found` means the resource does not exist, `500 Internal Server Error` means the server failed. HTTP is stateless: every request is independent and the server does not remember earlier requests by itself.",
       ),
       [
-        panel("client", TT.client, [{ label: L_STATUS, value: "200 OK" }, { label: L_BODY, value: '{"id": 42, "name": "Aysel"}' }]),
+        panel("client", TT.client, [{ label: L_STATUS, value: "200 OK" }, { label: L_BODY, value: '{"id": 42, "name": "Alice"}' }]),
         panel("net", TT.network, []),
         panel("server", TT.server, [
           { label: "404", value: "Not Found", tone: "warning" },
@@ -251,8 +251,8 @@ const USERS_T = P("Cədvəl: users", "Table: users", "Tablo: users", "Табли
 const ORDERS_T = P("Cədvəl: orders", "Table: orders", "Tablo: orders", "Таблица: orders");
 type Tones = Partial<Record<string, VItem["tone"]>>;
 const users = (t: Tones = {}): VItem[] => [
-  { id: "u1", label: "id 1", value: "Aysel", tone: t.u1 },
-  { id: "u2", label: "id 2", value: "Murad", tone: t.u2 },
+  { id: "u1", label: "id 1", value: "Alice", tone: t.u1 },
+  { id: "u2", label: "id 2", value: "Mason", tone: t.u2 },
 ];
 const orders = (t: Tones = {}): VItem[] => [
   { id: "o101", label: "id 101", value: "user_id 1 · 25", tone: t.o101 },
@@ -306,8 +306,8 @@ ORDER BY orders.id;`,
     step(
       4,
       C(
-        "Bu, birə-çox (one-to-many) əlaqəsidir: Ayselin iki sifarişi var, hər sifariş isə yalnız bir istifadəçiyə aiddir. Xarici açar həmişə \"çox\" tərəfdə — `orders` cədvəlində saxlanılır.",
-        "This is a one-to-many relationship: Aysel has two orders, while each order belongs to exactly one user. The foreign key always lives on the \"many\" side, in `orders`.",
+        "Bu, birə-çox (one-to-many) əlaqəsidir: Alice-in iki sifarişi var, hər sifariş isə yalnız bir istifadəçiyə aiddir. Xarici açar həmişə \"çox\" tərəfdə — `orders` cədvəlində saxlanılır.",
+        "This is a one-to-many relationship: Alice has two orders, while each order belongs to exactly one user. The foreign key always lives on the \"many\" side, in `orders`.",
       ),
       [panel("users", USERS_T, users({ u1: "accent" })), panel("orders", ORDERS_T, orders({ o101: "accent", o102: "accent" }))],
       { arrows: FK_ARROWS },
@@ -328,7 +328,7 @@ ORDER BY orders.id;`,
         "`JOIN` pairs every order with its user using the condition `orders.user_id = users.id`. The result has one row per order, and `ORDER BY` fixes their order.",
       ),
       [panel("users", USERS_T, users({ u1: "accent", u2: "accent" })), panel("orders", ORDERS_T, orders({ o101: "accent", o102: "accent", o103: "accent" }))],
-      { arrows: FK_ARROWS, output: ["Aysel | 25", "Aysel | 40", "Murad | 15"] },
+      { arrows: FK_ARROWS, output: ["Alice | 25", "Alice | 40", "Mason | 15"] },
     ),
   ],
 };

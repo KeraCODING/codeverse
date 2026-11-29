@@ -55,8 +55,8 @@ const handbook: Handbook = {
           "az": "Fiqurlu mötərizə ilə ilkinləşdirmə (`int n{5};`) dəqiqliyi itirən çevirmələri qadağan edir."
         }
       ],
-      "code": "#include <iostream>\n#include <string>\n\nint main() {\n    std::string name = \"Murad\";\n    int age{31};\n    auto height = 1.82;\n    bool active = true;\n    std::cout << name << \" \" << age << \" \" << height << \" \" << active << \"\\n\";\n}",
-      "output": "Murad 31 1.82 1"
+      "code": "#include <iostream>\n#include <string>\n\nint main() {\n    std::string name = \"Mason\";\n    int age{31};\n    auto height = 1.82;\n    bool active = true;\n    std::cout << name << \" \" << age << \" \" << height << \" \" << active << \"\\n\";\n}",
+      "output": "Mason 31 1.82 1"
     },
     {
       "id": "control",
@@ -102,8 +102,8 @@ const handbook: Handbook = {
           "az": "Standart parametr: `void greet(std::string n = \"dost\")`."
         }
       ],
-      "code": "#include <iostream>\n#include <string>\n\nvoid inc(int& x) { x++; }\n\nstd::string greet(const std::string& name = \"dost\") {\n    return \"Salam, \" + name + \"!\";\n}\n\nint main() {\n    int n = 5;\n    inc(n);\n    std::cout << n << \" \" << greet() << \" \" << greet(\"Leyla\") << \"\\n\";\n}",
-      "output": "6 Salam, dost! Salam, Leyla!"
+      "code": "#include <iostream>\n#include <string>\n\nvoid inc(int& x) { x++; }\n\nstd::string greet(const std::string& name = \"dost\") {\n    return \"Salam, \" + name + \"!\";\n}\n\nint main() {\n    int n = 5;\n    inc(n);\n    std::cout << n << \" \" << greet() << \" \" << greet(\"Laura\") << \"\\n\";\n}",
+      "output": "6 Salam, dost! Salam, Laura!"
     },
     {
       "id": "containers",
@@ -149,7 +149,7 @@ const handbook: Handbook = {
           "az": "Varislik: `class Savings : public Account`."
         }
       ],
-      "code": "#include <iostream>\n#include <string>\n\nclass Account {\npublic:\n    Account(std::string owner, double balance) : owner_(owner), balance_(balance) {}\n    void deposit(double amount) { if (amount > 0) balance_ += amount; }\n    double balance() const { return balance_; }\nprivate:\n    std::string owner_;\n    double balance_;\n};\n\nint main() {\n    Account a(\"Aysel\", 100);\n    a.deposit(50);\n    std::cout << a.balance() << \"\\n\";\n}",
+      "code": "#include <iostream>\n#include <string>\n\nclass Account {\npublic:\n    Account(std::string owner, double balance) : owner_(owner), balance_(balance) {}\n    void deposit(double amount) { if (amount > 0) balance_ += amount; }\n    double balance() const { return balance_; }\nprivate:\n    std::string owner_;\n    double balance_;\n};\n\nint main() {\n    Account a(\"Alice\", 100);\n    a.deposit(50);\n    std::cout << a.balance() << \"\\n\";\n}",
       "output": "150"
     },
     {

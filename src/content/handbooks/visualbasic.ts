@@ -27,8 +27,8 @@ const handbook: Handbook = {
           "az": "Şərh `'` (təkqat dırnaq) ilə yazılır."
         }
       ],
-      "code": "Module Program\n    Sub Main()\n        Dim name As String = \"Aysel\"\n        Console.WriteLine(\"Salam, Visual Basic!\")\n        Console.WriteLine($\"Xoş gəldin, {name}!\")\n        Console.WriteLine(\"2 + 3 = \" & (2 + 3))\n    End Sub\nEnd Module",
-      "output": "Salam, Visual Basic!\nXoş gəldin, Aysel!\n2 + 3 = 5"
+      "code": "Module Program\n    Sub Main()\n        Dim name As String = \"Alice\"\n        Console.WriteLine(\"Salam, Visual Basic!\")\n        Console.WriteLine($\"Xoş gəldin, {name}!\")\n        Console.WriteLine(\"2 + 3 = \" & (2 + 3))\n    End Sub\nEnd Module",
+      "output": "Salam, Visual Basic!\nXoş gəldin, Alice!\n2 + 3 = 5"
     },
     {
       "id": "variables",
@@ -99,14 +99,14 @@ const handbook: Handbook = {
           "az": "`Optional name As String = \"dost\"`."
         },
         {
-          "az": "Adlı arqument: `Greet(name:=\"Leyla\")`."
+          "az": "Adlı arqument: `Greet(name:=\"Laura\")`."
         },
         {
           "az": "Lambda: `Function(x) x * 2`."
         }
       ],
-      "code": "Module Program\n    Function Greet(Optional name As String = \"dost\") As String\n        Return $\"Salam, {name}!\"\n    End Function\n\n    Sub Swap(ByRef a As Integer, ByRef b As Integer)\n        Dim t = a : a = b : b = t\n    End Sub\n\n    Sub Main()\n        Console.WriteLine(Greet())\n        Console.WriteLine(Greet(name:=\"Leyla\"))\n        Dim x = 1, y = 2\n        Swap(x, y)\n        Console.WriteLine($\"{x} {y}\")\n        Dim square = Function(n As Integer) n * n\n        Console.WriteLine(square(7))\n    End Sub\nEnd Module",
-      "output": "Salam, dost!\nSalam, Leyla!\n2 1\n49"
+      "code": "Module Program\n    Function Greet(Optional name As String = \"dost\") As String\n        Return $\"Salam, {name}!\"\n    End Function\n\n    Sub Swap(ByRef a As Integer, ByRef b As Integer)\n        Dim t = a : a = b : b = t\n    End Sub\n\n    Sub Main()\n        Console.WriteLine(Greet())\n        Console.WriteLine(Greet(name:=\"Laura\"))\n        Dim x = 1, y = 2\n        Swap(x, y)\n        Console.WriteLine($\"{x} {y}\")\n        Dim square = Function(n As Integer) n * n\n        Console.WriteLine(square(7))\n    End Sub\nEnd Module",
+      "output": "Salam, dost!\nSalam, Laura!\n2 1\n49"
     },
     {
       "id": "collections",
@@ -124,14 +124,14 @@ const handbook: Handbook = {
           "az": "`Dim list As New List(Of String)` → `list.Add(\"Baku\")`, `list.Count`."
         },
         {
-          "az": "`Dim ages As New Dictionary(Of String, Integer)` → `ages(\"Aysel\") = 24`."
+          "az": "`Dim ages As New Dictionary(Of String, Integer)` → `ages(\"Alice\") = 24`."
         },
         {
           "az": "Elementə müraciət mötərizə ilədir: `nums(0)`, kvadrat mötərizə deyil."
         }
       ],
-      "code": "Imports System.Collections.Generic\n\nModule Program\n    Sub Main()\n        Dim cities As New List(Of String) From {\"Baku\", \"Ganja\"}\n        cities.Add(\"Shaki\")\n        Console.WriteLine($\"{cities.Count} şəhər: {String.Join(\", \", cities)}\")\n\n        Dim ages As New Dictionary(Of String, Integer)\n        ages(\"Aysel\") = 24\n        ages(\"Murad\") = 31\n        Console.WriteLine($\"Murad: {ages(\"Murad\")}\")\n        Console.WriteLine(ages.ContainsKey(\"Leyla\"))\n    End Sub\nEnd Module",
-      "output": "3 şəhər: Baku, Ganja, Shaki\nMurad: 31\nFalse"
+      "code": "Imports System.Collections.Generic\n\nModule Program\n    Sub Main()\n        Dim cities As New List(Of String) From {\"Baku\", \"Ganja\"}\n        cities.Add(\"Shaki\")\n        Console.WriteLine($\"{cities.Count} şəhər: {String.Join(\", \", cities)}\")\n\n        Dim ages As New Dictionary(Of String, Integer)\n        ages(\"Alice\") = 24\n        ages(\"Mason\") = 31\n        Console.WriteLine($\"Mason: {ages(\"Mason\")}\")\n        Console.WriteLine(ages.ContainsKey(\"Laura\"))\n    End Sub\nEnd Module",
+      "output": "3 şəhər: Baku, Ganja, Shaki\nMason: 31\nFalse"
     },
     {
       "id": "classes",
@@ -155,8 +155,8 @@ const handbook: Handbook = {
           "az": "`Me` cari obyektdir (C#-dakı `this`)."
         }
       ],
-      "code": "Public Class Account\n    Public ReadOnly Property Owner As String\n    Private _balance As Decimal\n\n    Public Sub New(owner As String, Optional balance As Decimal = 0D)\n        Me.Owner = owner\n        _balance = balance\n    End Sub\n\n    Public Sub Deposit(amount As Decimal)\n        If amount > 0 Then _balance += amount\n    End Sub\n\n    Public ReadOnly Property Balance As Decimal\n        Get\n            Return _balance\n        End Get\n    End Property\nEnd Class\n\nModule Program\n    Sub Main()\n        Dim acc As New Account(\"Aysel\", 100D)\n        acc.Deposit(50D)\n        Console.WriteLine($\"{acc.Owner}: {acc.Balance}\")\n    End Sub\nEnd Module",
-      "output": "Aysel: 150"
+      "code": "Public Class Account\n    Public ReadOnly Property Owner As String\n    Private _balance As Decimal\n\n    Public Sub New(owner As String, Optional balance As Decimal = 0D)\n        Me.Owner = owner\n        _balance = balance\n    End Sub\n\n    Public Sub Deposit(amount As Decimal)\n        If amount > 0 Then _balance += amount\n    End Sub\n\n    Public ReadOnly Property Balance As Decimal\n        Get\n            Return _balance\n        End Get\n    End Property\nEnd Class\n\nModule Program\n    Sub Main()\n        Dim acc As New Account(\"Alice\", 100D)\n        acc.Deposit(50D)\n        Console.WriteLine($\"{acc.Owner}: {acc.Balance}\")\n    End Sub\nEnd Module",
+      "output": "Alice: 150"
     },
     {
       "id": "linq",

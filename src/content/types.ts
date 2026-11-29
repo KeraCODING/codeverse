@@ -1,3 +1,4 @@
+import { tmLookup } from "./tm";
 // Educational content schema. Content lives in data modules under src/content and is
 // rendered by generic components, so new languages / lessons are added without UI changes.
 import { LOCALES, type Locale } from "../core/settings/schema";
@@ -148,7 +149,10 @@ export const PASS_SCORE = 70;
 /** Picks text in the preferred locale, falling back through the chain. */
 export function pick(text: L | null | undefined, chain: readonly Locale[]): string {
   if (!text) return "";
-  for (const l of chain) if (text[l]) return text[l]!;
+  for (const l of chain) {
+    const v = text[l] ?? (l !== "az" ? tmLookup(l, text.az) : undefined);
+    if (v) return v;
+  }
   return "";
 }
 

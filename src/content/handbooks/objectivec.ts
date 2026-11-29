@@ -27,7 +27,7 @@ const handbook: Handbook = {
           "az": "`NSLog(@\"Yaş: %d\", age)` — `%@` obyekt, `%d` tam ədəd üçündür."
         }
       ],
-      "code": "#import <Foundation/Foundation.h>\n\nint main(void) {\n    @autoreleasepool {\n        NSString *name = @\"Aysel\";\n        NSLog(@\"Salam, Objective-C!\");\n        NSLog(@\"Xoş gəldin, %@!\", name);\n    }\n    return 0;\n}"
+      "code": "#import <Foundation/Foundation.h>\n\nint main(void) {\n    @autoreleasepool {\n        NSString *name = @\"Alice\";\n        NSLog(@\"Salam, Objective-C!\");\n        NSLog(@\"Xoş gəldin, %@!\", name);\n    }\n    return 0;\n}"
     },
     {
       "id": "messages",
@@ -75,7 +75,7 @@ const handbook: Handbook = {
           "az": "`self` — cari obyekt, `super` — üst sinif."
         }
       ],
-      "code": "@interface Account : NSObject\n@property (nonatomic, copy) NSString *owner;\n@property (nonatomic) double balance;\n- (void)deposit:(double)amount;\n@end\n\n@implementation Account\n- (void)deposit:(double)amount {\n    if (amount > 0) self.balance += amount;\n}\n@end\n\n// istifadə:\nAccount *acc = [Account new];\nacc.owner = @\"Aysel\";\n[acc deposit:150];\nNSLog(@\"%@: %.1f\", acc.owner, acc.balance); // Aysel: 150.0"
+      "code": "@interface Account : NSObject\n@property (nonatomic, copy) NSString *owner;\n@property (nonatomic) double balance;\n- (void)deposit:(double)amount;\n@end\n\n@implementation Account\n- (void)deposit:(double)amount {\n    if (amount > 0) self.balance += amount;\n}\n@end\n\n// istifadə:\nAccount *acc = [Account new];\nacc.owner = @\"Alice\";\n[acc deposit:150];\nNSLog(@\"%@: %.1f\", acc.owner, acc.balance); // Alice: 150.0"
     },
     {
       "id": "init",
@@ -96,7 +96,7 @@ const handbook: Handbook = {
           "az": "Rahatlıq üçün sinif metodu: `+ (instancetype)accountWithOwner:`."
         }
       ],
-      "code": "@implementation Account\n- (instancetype)initWithOwner:(NSString *)owner balance:(double)balance {\n    self = [super init];\n    if (self) {\n        _owner = [owner copy];\n        _balance = balance;\n    }\n    return self;\n}\n@end\n\nAccount *acc = [[Account alloc] initWithOwner:@\"Murad\" balance:100];"
+      "code": "@implementation Account\n- (instancetype)initWithOwner:(NSString *)owner balance:(double)balance {\n    self = [super init];\n    if (self) {\n        _owner = [owner copy];\n        _balance = balance;\n    }\n    return self;\n}\n@end\n\nAccount *acc = [[Account alloc] initWithOwner:@\"Mason\" balance:100];"
     },
     {
       "id": "collections",
@@ -111,7 +111,7 @@ const handbook: Handbook = {
           "az": "Massiv: `NSArray *a = @[@1, @2, @3];` — `a[0]`, `a.count`."
         },
         {
-          "az": "Lüğət: `NSDictionary *d = @{@\"Aysel\": @24};` — `d[@\"Aysel\"]`."
+          "az": "Lüğət: `NSDictionary *d = @{@\"Alice\": @24};` — `d[@\"Alice\"]`."
         },
         {
           "az": "`NSMutableArray`: `addObject:`, `removeObjectAtIndex:`."
@@ -120,7 +120,7 @@ const handbook: Handbook = {
           "az": "Gəzmək: `for (NSString *s in array) { ... }` (fast enumeration)."
         }
       ],
-      "code": "NSMutableArray *cities = [@[@\"Baku\", @\"Ganja\"] mutableCopy];\n[cities addObject:@\"Shaki\"];\nfor (NSString *c in cities) {\n    NSLog(@\"Şəhər: %@\", c);\n}\nNSDictionary *ages = @{@\"Aysel\": @24, @\"Murad\": @31};\nNSInteger murad = [ages[@\"Murad\"] integerValue];\nNSLog(@\"%lu şəhər, Murad %ld yaşında\", (unsigned long)cities.count, (long)murad);"
+      "code": "NSMutableArray *cities = [@[@\"Baku\", @\"Ganja\"] mutableCopy];\n[cities addObject:@\"Shaki\"];\nfor (NSString *c in cities) {\n    NSLog(@\"Şəhər: %@\", c);\n}\nNSDictionary *ages = @{@\"Alice\": @24, @\"Mason\": @31};\nNSInteger mason = [ages[@\"Mason\"] integerValue];\nNSLog(@\"%lu şəhər, Mason %ld yaşında\", (unsigned long)cities.count, (long)mason);"
     },
     {
       "id": "blocks",

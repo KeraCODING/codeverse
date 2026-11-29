@@ -63,7 +63,7 @@ const GIT: GitTopic[] = [
     ),
     examples: [
       ex(
-        code("git --version", "git config --global user.name \"Aysel Mammadova\"", "git config --global user.email \"aysel@example.com\"", "git config --global init.defaultBranch main"),
+        code("git --version", "git config --global user.name \"Alice Mammadova\"", "git config --global user.email \"alice@example.com\"", "git config --global init.defaultBranch main"),
         l(
           "Quraşdırılmış versiyanı yoxlayır və bir dəfəlik qlobal ayarları edir: ad və e-poçt hər commit-ə yazılır, yeni repozitoriyaların əsas branch-ı isə `main` adlanacaq.",
           "Checks the installed version and makes one-time global settings: the name and email are written into every commit, and new repositories will start with a branch called `main`.",
@@ -739,7 +739,7 @@ const GITHUB: GitTopic[] = [
         ),
       ),
       ex(
-        code("# Hi, I'm Aysel 👋", "", "- Learning TypeScript and React", "- Currently building: a recipe app", "- Contact: aysel@example.com"),
+        code("# Hi, I'm Alice 👋", "", "- Learning TypeScript and React", "- Currently building: a recipe app", "- Contact: alice@example.com"),
         l("Profil README-si (`USERNAME/USERNAME` repozitoriyasında `README.md`) üçün sadə nümunə.", "A simple profile README (`README.md` in the `USERNAME/USERNAME` repository)."),
       ),
     ],
@@ -1354,10 +1354,10 @@ const GITHUB: GitTopic[] = [
     ),
     examples: [
       ex(
-        code("# .github/CODEOWNERS", "*            @team-lead", "/docs/       @aysel", "*.css        @design-team"),
+        code("# .github/CODEOWNERS", "*            @team-lead", "/docs/       @alice", "*.css        @design-team"),
         l(
-          "Hər fayl üçün `@team-lead`, `docs/` üçün `@aysel`, CSS faylları üçün dizayn komandası avtomatik reviewer olur (sonuncu uyğun qayda qalib gəlir).",
-          "`@team-lead` reviews everything, `@aysel` reviews `docs/` and the design team reviews CSS files (the last matching rule wins).",
+          "Hər fayl üçün `@team-lead`, `docs/` üçün `@alice`, CSS faylları üçün dizayn komandası avtomatik reviewer olur (sonuncu uyğun qayda qalib gəlir).",
+          "`@team-lead` reviews everything, `@alice` reviews `docs/` and the design team reviews CSS files (the last matching rule wins).",
         ),
       ),
     ],

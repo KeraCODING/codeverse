@@ -3,10 +3,10 @@
 export const SAMPLE_DB_SQL = `
 CREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT NOT NULL, city TEXT, age INTEGER);
 INSERT INTO users (id, name, city, age) VALUES
-  (1, 'Aysel', 'Baku', 24),
-  (2, 'Murad', 'Ganja', 31),
-  (3, 'Leyla', 'Baku', 19),
-  (4, 'Elvin', 'Shaki', NULL);
+  (1, 'Alice', 'Baku', 24),
+  (2, 'Mason', 'Ganja', 31),
+  (3, 'Laura', 'Baku', 19),
+  (4, 'Ethan', 'Shaki', NULL);
 CREATE TABLE orders (id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id), product TEXT NOT NULL, amount REAL NOT NULL);
 INSERT INTO orders (id, user_id, product, amount) VALUES
   (1, 1, 'Notebook', 12.5),

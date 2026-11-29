@@ -350,10 +350,10 @@ export function txScenario(anomaly: Anomaly, level: Isolation): { steps: TxStep[
       happened: allowed,
       steps: [
         { who: "A", sql: "BEGIN;" },
-        { who: "A", sql: "UPDATE accounts SET balance = 0 WHERE owner = 'Aysel';" },
-        { who: "B", sql: "SELECT balance FROM accounts WHERE owner = 'Aysel';", result: allowed ? "0   ← uncommitted value!" : "100" },
+        { who: "A", sql: "UPDATE accounts SET balance = 0 WHERE owner = 'Alice';" },
+        { who: "B", sql: "SELECT balance FROM accounts WHERE owner = 'Alice';", result: allowed ? "0   ← uncommitted value!" : "100" },
         { who: "A", sql: "ROLLBACK;" },
-        { who: "B", sql: "SELECT balance FROM accounts WHERE owner = 'Aysel';", result: "100" },
+        { who: "B", sql: "SELECT balance FROM accounts WHERE owner = 'Alice';", result: "100" },
       ],
     };
   if (anomaly === "non-repeatable-read")
@@ -361,9 +361,9 @@ export function txScenario(anomaly: Anomaly, level: Isolation): { steps: TxStep[
       happened: allowed,
       steps: [
         { who: "B", sql: "BEGIN;" },
-        { who: "B", sql: "SELECT balance FROM accounts WHERE owner = 'Aysel';", result: "100" },
-        { who: "A", sql: "UPDATE accounts SET balance = 70 WHERE owner = 'Aysel'; COMMIT;" },
-        { who: "B", sql: "SELECT balance FROM accounts WHERE owner = 'Aysel';", result: allowed ? "70   ← changed inside one transaction" : "100" },
+        { who: "B", sql: "SELECT balance FROM accounts WHERE owner = 'Alice';", result: "100" },
+        { who: "A", sql: "UPDATE accounts SET balance = 70 WHERE owner = 'Alice'; COMMIT;" },
+        { who: "B", sql: "SELECT balance FROM accounts WHERE owner = 'Alice';", result: allowed ? "70   ← changed inside one transaction" : "100" },
         { who: "B", sql: "COMMIT;" },
       ],
     };
@@ -372,7 +372,7 @@ export function txScenario(anomaly: Anomaly, level: Isolation): { steps: TxStep[
     steps: [
       { who: "B", sql: "BEGIN;" },
       { who: "B", sql: "SELECT COUNT(*) FROM accounts WHERE balance > 40;", result: "2" },
-      { who: "A", sql: "INSERT INTO accounts VALUES (3, 'Leyla', 90); COMMIT;" },
+      { who: "A", sql: "INSERT INTO accounts VALUES (3, 'Laura', 90); COMMIT;" },
       { who: "B", sql: "SELECT COUNT(*) FROM accounts WHERE balance > 40;", result: allowed ? "3   ← a phantom row appeared" : "2" },
       { who: "B", sql: "COMMIT;" },
     ],

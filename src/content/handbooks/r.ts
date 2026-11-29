@@ -27,8 +27,8 @@ const handbook: Handbook = {
           "az": "Şərh `#` ilə yazılır."
         }
       ],
-      "code": "name <- \"Aysel\"\ncat(\"Salam, R!\\n\")\ncat(\"Xoş gəldin,\", name, \"\\n\")\nprint(1:5 * 2)",
-      "output": "Salam, R!\nXoş gəldin, Aysel \n[1]  2  4  6  8 10"
+      "code": "name <- \"Alice\"\ncat(\"Salam, R!\\n\")\ncat(\"Xoş gəldin,\", name, \"\\n\")\nprint(1:5 * 2)",
+      "output": "Salam, R!\nXoş gəldin, Alice \n[1]  2  4  6  8 10"
     },
     {
       "id": "vectors",
@@ -96,8 +96,8 @@ const handbook: Handbook = {
           "az": "`sapply(vektor, funksiya)` funksiyanı hər elementə tətbiq edir."
         }
       ],
-      "code": "greet <- function(name = \"dost\") {\n  paste0(\"Salam, \", name, \"!\")\n}\nsquare <- function(x) x^2\n\nprint(greet())\nprint(greet(name = \"Leyla\"))\nprint(sapply(1:4, square))",
-      "output": "[1] \"Salam, dost!\"\n[1] \"Salam, Leyla!\"\n[1]  1  4  9 16"
+      "code": "greet <- function(name = \"dost\") {\n  paste0(\"Salam, \", name, \"!\")\n}\nsquare <- function(x) x^2\n\nprint(greet())\nprint(greet(name = \"Laura\"))\nprint(sapply(1:4, square))",
+      "output": "[1] \"Salam, dost!\"\n[1] \"Salam, Laura!\"\n[1]  1  4  9 16"
     },
     {
       "id": "lists",
@@ -109,7 +109,7 @@ const handbook: Handbook = {
       },
       "points": [
         {
-          "az": "`list(name = \"Aysel\", scores = c(90, 85))`."
+          "az": "`list(name = \"Alice\", scores = c(90, 85))`."
         },
         {
           "az": "`u$name` və ya `u[[\"name\"]]` — elementi götürmək."
@@ -118,8 +118,8 @@ const handbook: Handbook = {
           "az": "`names(u)` adları qaytarır; `str(u)` strukturu göstərir."
         }
       ],
-      "code": "user <- list(name = \"Murad\", age = 31, scores = c(90, 85, 77))\nuser$city <- \"Ganja\"\ncat(user$name, user$city, \"\\n\")\ncat(\"Orta bal:\", mean(user$scores), \"\\n\")\nprint(names(user))",
-      "output": "Murad Ganja \nOrta bal: 84 \n[1] \"name\"   \"age\"    \"scores\" \"city\"  "
+      "code": "user <- list(name = \"Mason\", age = 31, scores = c(90, 85, 77))\nuser$city <- \"Ganja\"\ncat(user$name, user$city, \"\\n\")\ncat(\"Orta bal:\", mean(user$scores), \"\\n\")\nprint(names(user))",
+      "output": "Mason Ganja \nOrta bal: 84 \n[1] \"name\"   \"age\"    \"scores\" \"city\"  "
     },
     {
       "id": "dataframes",
@@ -143,8 +143,8 @@ const handbook: Handbook = {
           "az": "Qruplaşdırma: `aggregate(age ~ city, data = df, FUN = mean)`."
         }
       ],
-      "code": "df <- data.frame(\n  name = c(\"Aysel\", \"Murad\", \"Leyla\"),\n  city = c(\"Baku\", \"Ganja\", \"Baku\"),\n  age  = c(24, 31, 19)\n)\nprint(df[df$age > 20, c(\"name\", \"age\")])\nprint(aggregate(age ~ city, data = df, FUN = mean))",
-      "output": "   name age\n1 Aysel  24\n2 Murad  31\n   city  age\n1  Baku 21.5\n2 Ganja 31.0"
+      "code": "df <- data.frame(\n  name = c(\"Alice\", \"Mason\", \"Laura\"),\n  city = c(\"Baku\", \"Ganja\", \"Baku\"),\n  age  = c(24, 31, 19)\n)\nprint(df[df$age > 20, c(\"name\", \"age\")])\nprint(aggregate(age ~ city, data = df, FUN = mean))",
+      "output": "   name age\n1 Alice  24\n2 Mason  31\n   city  age\n1  Baku 21.5\n2 Ganja 31.0"
     },
     {
       "id": "stats",

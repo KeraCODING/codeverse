@@ -30,8 +30,8 @@ const handbook: Handbook = {
           "az": "Mətn: `'təkqat'` simvol massivi, `\"ikiqat\"` string obyektidir."
         }
       ],
-      "code": "name = \"Aysel\";\ndisp(\"Salam, MATLAB!\")\nfprintf(\"Xoş gəldin, %s!\\n\", name)\nfprintf(\"2 + 3 = %d\\n\", 2 + 3)",
-      "output": "Salam, MATLAB!\nXoş gəldin, Aysel!\n2 + 3 = 5"
+      "code": "name = \"Alice\";\ndisp(\"Salam, MATLAB!\")\nfprintf(\"Xoş gəldin, %s!\\n\", name)\nfprintf(\"2 + 3 = %d\\n\", 2 + 3)",
+      "output": "Salam, MATLAB!\nXoş gəldin, Alice!\n2 + 3 = 5"
     },
     {
       "id": "matrices",
@@ -195,7 +195,7 @@ const handbook: Handbook = {
       },
       "points": [
         {
-          "az": "`s.name = \"Aysel\"; s.age = 24;` — struct."
+          "az": "`s.name = \"Alice\"; s.age = 24;` — struct."
         },
         {
           "az": "`T = table(names, ages)`, `T.age`, `T(T.age > 20, :)`."
@@ -207,8 +207,8 @@ const handbook: Handbook = {
           "az": "`try ... catch err ... disp(err.message) end`."
         }
       ],
-      "code": "T = table([\"Aysel\"; \"Murad\"; \"Leyla\"], [24; 31; 19], 'VariableNames', {'name', 'age'});\nadults = T(T.age > 20, :);\nfprintf(\"%s\n\", strjoin(adults.name', \", \"))\nfprintf(\"Orta yaş: %.1f\\n\", mean(T.age))\ntry\n    error(\"Fayl tapılmadı\");\ncatch err\n    fprintf(\"Xəta: %s\\n\", err.message)\nend",
-      "output": "Aysel, Murad\nOrta yaş: 24.7\nXəta: Fayl tapılmadı"
+      "code": "T = table([\"Alice\"; \"Mason\"; \"Laura\"], [24; 31; 19], 'VariableNames', {'name', 'age'});\nadults = T(T.age > 20, :);\nfprintf(\"%s\n\", strjoin(adults.name', \", \"))\nfprintf(\"Orta yaş: %.1f\\n\", mean(T.age))\ntry\n    error(\"Fayl tapılmadı\");\ncatch err\n    fprintf(\"Xəta: %s\\n\", err.message)\nend",
+      "output": "Alice, Mason\nOrta yaş: 24.7\nXəta: Fayl tapılmadı"
     }
   ],
   "reviewedAt": "2026-11-29"

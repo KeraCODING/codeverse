@@ -41,11 +41,11 @@ describe("database studio", () => {
   });
 
   it("runs Mongo-style queries", () => {
-    const db = new MiniMongo({ users: [{ name: "Aysel", age: 24, city: "Baku" }, { name: "Murad", age: 31, city: "Ganja" }, { name: "Leyla", age: 19, city: "Baku" }] });
-    expect((db.run("db.users.find({ age: { $gt: 20 } }, { name: 1, _id: 0 }).sort({ age: -1 })") as unknown[])).toEqual([{ name: "Murad" }, { name: "Aysel" }]);
+    const db = new MiniMongo({ users: [{ name: "Alice", age: 24, city: "Baku" }, { name: "Mason", age: 31, city: "Ganja" }, { name: "Laura", age: 19, city: "Baku" }] });
+    expect((db.run("db.users.find({ age: { $gt: 20 } }, { name: 1, _id: 0 }).sort({ age: -1 })") as unknown[])).toEqual([{ name: "Mason" }, { name: "Alice" }]);
     expect(db.run("db.users.countDocuments({ city: 'Baku' })")).toBe(2);
-    db.run("db.users.updateOne({ name: 'Leyla' }, { $inc: { age: 1 }, $set: { vip: true } })");
-    expect((db.run("db.users.findOne({ name: 'Leyla' })") as { age: number; vip: boolean }).age).toBe(20);
+    db.run("db.users.updateOne({ name: 'Laura' }, { $inc: { age: 1 }, $set: { vip: true } })");
+    expect((db.run("db.users.findOne({ name: 'Laura' })") as { age: number; vip: boolean }).age).toBe(20);
     expect(db.run("db.users.find({ $or: [{ city: 'Ganja' }, { age: { $lt: 21 } }] }).limit(5)")).toHaveLength(2);
     db.run("db.logs.insertOne({ level: 'warn', msg: 'disk 90%', })");
     expect(db.run("show collections")).toEqual(["users", "logs"]);
@@ -63,7 +63,7 @@ describe("database studio", () => {
     expect(r.run("GET session")).toBe("(nil)");
     expect(r.run("RPUSH queue a b c")).toBe("(integer) 3");
     expect(r.run("LPOP queue")).toBe('"a"');
-    expect(r.run("HSET user:1 name Aysel city Baku")).toBe("(integer) 2");
+    expect(r.run("HSET user:1 name Alice city Baku")).toBe("(integer) 2");
     expect(r.run("HGET user:1 city")).toBe('"Baku"');
     expect(() => r.run("INCR user:1")).toThrow(/WRONGTYPE|integer/);
     expect(() => r.run("FOO")).toThrow(/unknown command/);

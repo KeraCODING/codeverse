@@ -30,8 +30,8 @@ const handbook: Handbook = {
           "az": "REPL-də `?` yazıb istənilən funksiyanın sənədini görmək olar."
         }
       ],
-      "code": "name = \"Aysel\"\nprintln(\"Salam, Julia!\")\nprintln(\"Xoş gəldin, $name!\")\nprintln(\"2 + 3 = $(2 + 3)\")",
-      "output": "Salam, Julia!\nXoş gəldin, Aysel!\n2 + 3 = 5"
+      "code": "name = \"Alice\"\nprintln(\"Salam, Julia!\")\nprintln(\"Xoş gəldin, $name!\")\nprintln(\"2 + 3 = $(2 + 3)\")",
+      "output": "Salam, Julia!\nXoş gəldin, Alice!\n2 + 3 = 5"
     },
     {
       "id": "variables",
@@ -105,8 +105,8 @@ const handbook: Handbook = {
           "az": "Yayımlama (broadcasting): `square.([1, 2, 3])` və ya `[1, 2, 3] .^ 2`."
         }
       ],
-      "code": "square(x) = x^2\n\nfunction greet(name = \"dost\"; punct = \"!\")\n    return \"Salam, $name$punct\"\nend\n\nprintln(greet())\nprintln(greet(\"Leyla\"; punct = \"?\"))\nprintln(square.([1, 2, 3]))\nprintln(map(x -> x * 10, 1:3))",
-      "output": "Salam, dost!\nSalam, Leyla?\n[1, 4, 9]\n[10, 20, 30]"
+      "code": "square(x) = x^2\n\nfunction greet(name = \"dost\"; punct = \"!\")\n    return \"Salam, $name$punct\"\nend\n\nprintln(greet())\nprintln(greet(\"Laura\"; punct = \"?\"))\nprintln(square.([1, 2, 3]))\nprintln(map(x -> x * 10, 1:3))",
+      "output": "Salam, dost!\nSalam, Laura?\n[1, 4, 9]\n[10, 20, 30]"
     },
     {
       "id": "arrays",

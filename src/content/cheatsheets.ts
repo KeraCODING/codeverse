@@ -392,7 +392,7 @@ const SQL: CheatSheet = {
       title: T("Məlumatın dəyişdirilməsi", "Changing data", "Veri değiştirme", "Изменение данных"),
       entries: [
         e("INSERT INTO users (name, age) VALUES ('Ali', 20);", "Yeni sətir əlavə edir.", "Inserts a new row."),
-        e("INSERT INTO users (name, age) VALUES\n  ('Aysel', 22),\n  ('Murad', 25);", "Bir əmrlə bir neçə sətir əlavə edir.", "Inserts several rows in one statement."),
+        e("INSERT INTO users (name, age) VALUES\n  ('Alice', 22),\n  ('Mason', 25);", "Bir əmrlə bir neçə sətir əlavə edir.", "Inserts several rows in one statement."),
         e("UPDATE users SET age = age + 1 WHERE id = 7;", "Sətirləri yeniləyir; `WHERE` olmasa bütün cədvəl dəyişər.", "Updates rows; without `WHERE` the whole table changes."),
         e("DELETE FROM users WHERE id = 7;", "Sətirləri silir; `WHERE` yazmağı unutmayın.", "Deletes rows; do not forget `WHERE`."),
         e("INSERT INTO users (email, name) VALUES ('a@b.c', 'Ali')\nON CONFLICT(email) DO UPDATE SET name = excluded.name;", "Varsa yenilə, yoxdursa əlavə et (upsert), SQLite 3.24+.", "Insert or update when the key exists (upsert), SQLite 3.24+."),

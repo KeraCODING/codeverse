@@ -27,8 +27,8 @@ const handbook: Handbook = {
           "az": "Funksiya `fun` açar sözü ilə yazılır."
         }
       ],
-      "code": "fun main() {\n    val name = \"Aysel\"\n    println(\"Salam, Kotlin!\")\n    println(\"Xoş gəldin, $name!\")\n    println(\"2 + 3 = ${2 + 3}\")\n}",
-      "output": "Salam, Kotlin!\nXoş gəldin, Aysel!\n2 + 3 = 5"
+      "code": "fun main() {\n    val name = \"Alice\"\n    println(\"Salam, Kotlin!\")\n    println(\"Xoş gəldin, $name!\")\n    println(\"2 + 3 = ${2 + 3}\")\n}",
+      "output": "Salam, Kotlin!\nXoş gəldin, Alice!\n2 + 3 = 5"
     },
     {
       "id": "variables",
@@ -77,8 +77,8 @@ const handbook: Handbook = {
           "az": "`nick!!` null-dursa istisna atır — çalışın istifadə etməyin."
         }
       ],
-      "code": "fun main() {\n    val nick: String? = null\n    val name: String? = \"Leyla\"\n    println(nick?.length)\n    println(name?.length)\n    println(\"Salam, ${nick ?: \"qonaq\"}!\")\n    if (name != null) println(name.uppercase())\n}",
-      "output": "null\n5\nSalam, qonaq!\nLEYLA"
+      "code": "fun main() {\n    val nick: String? = null\n    val name: String? = \"Laura\"\n    println(nick?.length)\n    println(name?.length)\n    println(\"Salam, ${nick ?: \"qonaq\"}!\")\n    if (name != null) println(name.uppercase())\n}",
+      "output": "null\n5\nSalam, qonaq!\nLAURA"
     },
     {
       "id": "control",
@@ -115,7 +115,7 @@ const handbook: Handbook = {
           "az": "`fun add(a: Int, b: Int): Int = a + b` — bir ifadəli funksiya."
         },
         {
-          "az": "Standart dəyər və adlı arqument: `greet(name = \"Leyla\")`."
+          "az": "Standart dəyər və adlı arqument: `greet(name = \"Laura\")`."
         },
         {
           "az": "Lambda: `listOf(1, 2).map { it * 2 }`."
@@ -124,8 +124,8 @@ const handbook: Handbook = {
           "az": "Genişləndirmə funksiyası: `fun String.shout() = uppercase() + \"!\"` — mövcud sinfə metod əlavə edir."
         }
       ],
-      "code": "fun greet(name: String = \"dost\", punct: String = \"!\") = \"Salam, $name$punct\"\n\nfun String.shout() = uppercase() + \"!\"\n\nfun main() {\n    println(greet())\n    println(greet(name = \"Leyla\", punct = \"?\"))\n    println(\"kotlin\".shout())\n    val square = { x: Int -> x * x }\n    println(square(7))\n}",
-      "output": "Salam, dost!\nSalam, Leyla?\nKOTLIN!\n49"
+      "code": "fun greet(name: String = \"dost\", punct: String = \"!\") = \"Salam, $name$punct\"\n\nfun String.shout() = uppercase() + \"!\"\n\nfun main() {\n    println(greet())\n    println(greet(name = \"Laura\", punct = \"?\"))\n    println(\"kotlin\".shout())\n    val square = { x: Int -> x * x }\n    println(square(7))\n}",
+      "output": "Salam, dost!\nSalam, Laura?\nKOTLIN!\n49"
     },
     {
       "id": "collections",
@@ -140,7 +140,7 @@ const handbook: Handbook = {
           "az": "`val nums = mutableListOf(5, 2, 8)`, `nums.add(1)`."
         },
         {
-          "az": "`val ages = mapOf(\"Aysel\" to 24)`, `ages[\"Aysel\"]` — `Int?` qaytarır."
+          "az": "`val ages = mapOf(\"Alice\" to 24)`, `ages[\"Alice\"]` — `Int?` qaytarır."
         },
         {
           "az": "`list.filter { it > 2 }.map { it * 10 }`."
@@ -174,8 +174,8 @@ const handbook: Handbook = {
           "az": "`sealed class` məhdud sayda alt tip üçündür (`when` ilə əla işləyir)."
         }
       ],
-      "code": "data class User(val name: String, val age: Int)\n\nclass Account(val owner: String, private var balance: Double = 0.0) {\n    fun deposit(amount: Double) {\n        require(amount > 0) { \"məbləğ müsbət olmalıdır\" }\n        balance += amount\n    }\n    fun balance() = balance\n}\n\nfun main() {\n    val u = User(\"Murad\", 31)\n    println(u)\n    println(u.copy(age = 32))\n    val acc = Account(\"Aysel\", 100.0)\n    acc.deposit(50.0)\n    println(\"${acc.owner}: ${acc.balance()}\")\n}",
-      "output": "User(name=Murad, age=31)\nUser(name=Murad, age=32)\nAysel: 150.0"
+      "code": "data class User(val name: String, val age: Int)\n\nclass Account(val owner: String, private var balance: Double = 0.0) {\n    fun deposit(amount: Double) {\n        require(amount > 0) { \"məbləğ müsbət olmalıdır\" }\n        balance += amount\n    }\n    fun balance() = balance\n}\n\nfun main() {\n    val u = User(\"Mason\", 31)\n    println(u)\n    println(u.copy(age = 32))\n    val acc = Account(\"Alice\", 100.0)\n    acc.deposit(50.0)\n    println(\"${acc.owner}: ${acc.balance()}\")\n}",
+      "output": "User(name=Mason, age=31)\nUser(name=Mason, age=32)\nAlice: 150.0"
     },
     {
       "id": "coroutines",

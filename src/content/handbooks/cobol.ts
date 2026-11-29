@@ -55,8 +55,8 @@ const handbook: Handbook = {
           "az": "`MOVE` dəyəri dəyişənə köçürür."
         }
       ],
-      "code": "IDENTIFICATION DIVISION.\nPROGRAM-ID. VARS.\nDATA DIVISION.\nWORKING-STORAGE SECTION.\n01 WS-NAME    PIC X(10) VALUE \"Aysel\".\n01 WS-AGE     PIC 99    VALUE 24.\n01 WS-PRICE   PIC 9(4)V99 VALUE 12.50.\n01 WS-OUT     PIC Z(3)9.99.\nPROCEDURE DIVISION.\n    MOVE WS-PRICE TO WS-OUT.\n    DISPLAY \"Ad: \" WS-NAME \"Yas: \" WS-AGE.\n    DISPLAY \"Qiymet:\" WS-OUT.\n    STOP RUN.",
-      "output": "Ad: Aysel     Yas: 24\nQiymet:  12.50"
+      "code": "IDENTIFICATION DIVISION.\nPROGRAM-ID. VARS.\nDATA DIVISION.\nWORKING-STORAGE SECTION.\n01 WS-NAME    PIC X(10) VALUE \"Alice\".\n01 WS-AGE     PIC 99    VALUE 24.\n01 WS-PRICE   PIC 9(4)V99 VALUE 12.50.\n01 WS-OUT     PIC Z(3)9.99.\nPROCEDURE DIVISION.\n    MOVE WS-PRICE TO WS-OUT.\n    DISPLAY \"Ad: \" WS-NAME \"Yas: \" WS-AGE.\n    DISPLAY \"Qiymet:\" WS-OUT.\n    STOP RUN.",
+      "output": "Ad: Alice     Yas: 24\nQiymet:  12.50"
     },
     {
       "id": "arithmetic",
@@ -168,8 +168,8 @@ const handbook: Handbook = {
           "az": "`INSPECT WS-TEXT TALLYING WS-N FOR ALL \"a\".`"
         }
       ],
-      "code": "IDENTIFICATION DIVISION.\nPROGRAM-ID. STRS.\nDATA DIVISION.\nWORKING-STORAGE SECTION.\n01 WS-FIRST  PIC X(10) VALUE \"Aysel\".\n01 WS-LAST   PIC X(10) VALUE \"Mammadova\".\n01 WS-FULL   PIC X(25).\n01 WS-N      PIC 99 VALUE 0.\nPROCEDURE DIVISION.\n    STRING WS-FIRST DELIMITED BY SPACE\n           \" \" DELIMITED BY SIZE\n           WS-LAST DELIMITED BY SPACE\n           INTO WS-FULL.\n    DISPLAY FUNCTION TRIM(WS-FULL).\n    DISPLAY FUNCTION UPPER-CASE(WS-FIRST).\n    INSPECT WS-LAST TALLYING WS-N FOR ALL \"a\".\n    DISPLAY \"a sayi: \" WS-N.\n    STOP RUN.",
-      "output": "Aysel Mammadova\nAYSEL     \na sayi: 03"
+      "code": "IDENTIFICATION DIVISION.\nPROGRAM-ID. STRS.\nDATA DIVISION.\nWORKING-STORAGE SECTION.\n01 WS-FIRST  PIC X(10) VALUE \"Alice\".\n01 WS-LAST   PIC X(10) VALUE \"Mammadova\".\n01 WS-FULL   PIC X(25).\n01 WS-N      PIC 99 VALUE 0.\nPROCEDURE DIVISION.\n    STRING WS-FIRST DELIMITED BY SPACE\n           \" \" DELIMITED BY SIZE\n           WS-LAST DELIMITED BY SPACE\n           INTO WS-FULL.\n    DISPLAY FUNCTION TRIM(WS-FULL).\n    DISPLAY FUNCTION UPPER-CASE(WS-FIRST).\n    INSPECT WS-LAST TALLYING WS-N FOR ALL \"a\".\n    DISPLAY \"a sayi: \" WS-N.\n    STOP RUN.",
+      "output": "Alice Mammadova\nALICE     \na sayi: 03"
     },
     {
       "id": "files",
@@ -193,8 +193,8 @@ const handbook: Handbook = {
           "az": "Real sistemlərdə indeksli (VSAM) fayllar və DB2 verilənlər bazası da istifadə olunur."
         }
       ],
-      "code": "IDENTIFICATION DIVISION.\nPROGRAM-ID. FILES.\nENVIRONMENT DIVISION.\nINPUT-OUTPUT SECTION.\nFILE-CONTROL.\n    SELECT CUST-FILE ASSIGN TO \"cust.dat\"\n        ORGANIZATION IS LINE SEQUENTIAL.\nDATA DIVISION.\nFILE SECTION.\nFD CUST-FILE.\n01 CUST-REC.\n   05 C-NAME PIC X(6).\n   05 C-BAL  PIC 9(4).\nWORKING-STORAGE SECTION.\n01 WS-EOF PIC X VALUE \"N\".\n   88 EOF VALUE \"Y\".\nPROCEDURE DIVISION.\n    OPEN OUTPUT CUST-FILE.\n    MOVE \"Aysel \" TO C-NAME. MOVE 150 TO C-BAL. WRITE CUST-REC.\n    MOVE \"Murad \" TO C-NAME. MOVE 20  TO C-BAL. WRITE CUST-REC.\n    CLOSE CUST-FILE.\n    OPEN INPUT CUST-FILE.\n    PERFORM UNTIL EOF\n        READ CUST-FILE\n            AT END SET EOF TO TRUE\n            NOT AT END\n                IF C-BAL < 100\n                    DISPLAY C-NAME \"- az balans\"\n                ELSE\n                    DISPLAY C-NAME \"- ok\"\n                END-IF\n        END-READ\n    END-PERFORM.\n    CLOSE CUST-FILE.\n    STOP RUN.",
-      "output": "Aysel - ok\nMurad - az balans"
+      "code": "IDENTIFICATION DIVISION.\nPROGRAM-ID. FILES.\nENVIRONMENT DIVISION.\nINPUT-OUTPUT SECTION.\nFILE-CONTROL.\n    SELECT CUST-FILE ASSIGN TO \"cust.dat\"\n        ORGANIZATION IS LINE SEQUENTIAL.\nDATA DIVISION.\nFILE SECTION.\nFD CUST-FILE.\n01 CUST-REC.\n   05 C-NAME PIC X(6).\n   05 C-BAL  PIC 9(4).\nWORKING-STORAGE SECTION.\n01 WS-EOF PIC X VALUE \"N\".\n   88 EOF VALUE \"Y\".\nPROCEDURE DIVISION.\n    OPEN OUTPUT CUST-FILE.\n    MOVE \"Alice \" TO C-NAME. MOVE 150 TO C-BAL. WRITE CUST-REC.\n    MOVE \"Mason \" TO C-NAME. MOVE 20  TO C-BAL. WRITE CUST-REC.\n    CLOSE CUST-FILE.\n    OPEN INPUT CUST-FILE.\n    PERFORM UNTIL EOF\n        READ CUST-FILE\n            AT END SET EOF TO TRUE\n            NOT AT END\n                IF C-BAL < 100\n                    DISPLAY C-NAME \"- az balans\"\n                ELSE\n                    DISPLAY C-NAME \"- ok\"\n                END-IF\n        END-READ\n    END-PERFORM.\n    CLOSE CUST-FILE.\n    STOP RUN.",
+      "output": "Alice - ok\nMason - az balans"
     }
   ],
   "reviewedAt": "2026-11-29"

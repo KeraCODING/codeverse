@@ -27,8 +27,8 @@ const handbook: Handbook = {
           "az": "İkiqat dırnaq içində dəyişənlər əvəz olunur."
         }
       ],
-      "code": "use strict;\nuse warnings;\nuse feature 'say';\n\nmy $name = \"Aysel\";\nsay \"Salam, Perl!\";\nsay \"Xoş gəldin, $name!\";",
-      "output": "Salam, Perl!\nXoş gəldin, Aysel!"
+      "code": "use strict;\nuse warnings;\nuse feature 'say';\n\nmy $name = \"Alice\";\nsay \"Salam, Perl!\";\nsay \"Xoş gəldin, $name!\";",
+      "output": "Salam, Perl!\nXoş gəldin, Alice!"
     },
     {
       "id": "variables",
@@ -40,10 +40,10 @@ const handbook: Handbook = {
       },
       "points": [
         {
-          "az": "`my $x = 5;`, `my @list = (1, 2, 3);`, `my %age = (Aysel => 24);`."
+          "az": "`my $x = 5;`, `my @list = (1, 2, 3);`, `my %age = (Alice => 24);`."
         },
         {
-          "az": "Massiv elementi `$list[0]`, hash elementi `$age{Aysel}` — tək dəyər olduğu üçün `$` ilə."
+          "az": "Massiv elementi `$list[0]`, hash elementi `$age{Alice}` — tək dəyər olduğu üçün `$` ilə."
         },
         {
           "az": "`scalar(@list)` massivin uzunluğudur."
@@ -52,7 +52,7 @@ const handbook: Handbook = {
           "az": "`my` dəyişəni cari bloka bağlayır."
         }
       ],
-      "code": "use strict;\nuse warnings;\nuse feature 'say';\n\nmy $city = \"Baku\";\nmy @nums = (4, 8, 15);\nmy %age = (Aysel => 24, Murad => 31);\npush @nums, 16;\nsay \"$city \", scalar(@nums), \" $nums[1] $age{Murad}\";",
+      "code": "use strict;\nuse warnings;\nuse feature 'say';\n\nmy $city = \"Baku\";\nmy @nums = (4, 8, 15);\nmy %age = (Alice => 24, Mason => 31);\npush @nums, 16;\nsay \"$city \", scalar(@nums), \" $nums[1] $age{Mason}\";",
       "output": "Baku 4 8 31"
     },
     {

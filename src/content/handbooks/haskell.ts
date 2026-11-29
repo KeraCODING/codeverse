@@ -27,8 +27,8 @@ const handbook: Handbook = {
           "az": "Şərh `--` ilə yazılır."
         }
       ],
-      "code": "main :: IO ()\nmain = do\n  let name = \"Aysel\"\n  putStrLn \"Salam, Haskell!\"\n  putStrLn (\"Xoş gəldin, \" ++ name ++ \"!\")\n  print (2 + 3 * 4)",
-      "output": "Salam, Haskell!\nXoş gəldin, Aysel!\n14"
+      "code": "main :: IO ()\nmain = do\n  let name = \"Alice\"\n  putStrLn \"Salam, Haskell!\"\n  putStrLn (\"Xoş gəldin, \" ++ name ++ \"!\")\n  print (2 + 3 * 4)",
+      "output": "Salam, Haskell!\nXoş gəldin, Alice!\n14"
     },
     {
       "id": "types",
@@ -174,7 +174,7 @@ const handbook: Handbook = {
           "az": "`lookup` lüğətdə axtarır və `Maybe` qaytarır."
         }
       ],
-      "code": "safeDiv :: Int -> Int -> Either String Int\nsafeDiv _ 0 = Left \"sıfıra bölmək olmaz\"\nsafeDiv a b = Right (a `div` b)\n\nmain :: IO ()\nmain = do\n  print (safeDiv 10 2)\n  print (lookup \"Murad\" [(\"Aysel\", 24), (\"Murad\", 31)])\n  case safeDiv 1 0 of\n    Left err -> putStrLn (\"Xəta: \" ++ err)\n    Right v  -> print v",
+      "code": "safeDiv :: Int -> Int -> Either String Int\nsafeDiv _ 0 = Left \"sıfıra bölmək olmaz\"\nsafeDiv a b = Right (a `div` b)\n\nmain :: IO ()\nmain = do\n  print (safeDiv 10 2)\n  print (lookup \"Mason\" [(\"Alice\", 24), (\"Mason\", 31)])\n  case safeDiv 1 0 of\n    Left err -> putStrLn (\"Xəta: \" ++ err)\n    Right v  -> print v",
       "output": "Right 5\nJust 31\nXəta: sıfıra bölmək olmaz"
     },
     {

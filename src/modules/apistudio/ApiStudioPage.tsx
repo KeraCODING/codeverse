@@ -65,7 +65,7 @@ const STARTER: Collection[] = [
     requests: [
       newReq({ id: "p1", name: "List users", url: "{{base}}/users", doc: "Returns every user. Supports ?city=Baku." }),
       newReq({ id: "p2", name: "Filter by city", url: "{{base}}/users", params: [{ key: "city", value: "Baku", on: true }] }),
-      newReq({ id: "p3", name: "Create user", method: "POST", url: "{{base}}/users", bodyType: "json", body: '{\n  "name": "Nigar",\n  "email": "nigar@mail.az",\n  "city": "Baku"\n}', doc: "201 Created + Location header. 422 when name/email is missing, 409 when the email exists." }),
+      newReq({ id: "p3", name: "Create user", method: "POST", url: "{{base}}/users", bodyType: "json", body: '{\n  "name": "Nancy",\n  "email": "nancy@mail.az",\n  "city": "Baku"\n}', doc: "201 Created + Location header. 422 when name/email is missing, 409 when the email exists." }),
       newReq({ id: "p4", name: "Update (PATCH)", method: "PATCH", url: "{{base}}/users/2", bodyType: "json", body: '{ "city": "Baku" }' }),
       newReq({ id: "p5", name: "Delete user", method: "DELETE", url: "{{base}}/users/3" }),
       newReq({ id: "p6", name: "Login", method: "POST", url: "{{base}}/login", bodyType: "json", body: '{ "username": "admin", "password": "secret" }', doc: "Returns a token for GET /me." }),
@@ -296,7 +296,7 @@ export default function ApiStudioPage() {
                         <textarea className="lab-textarea" rows={8} value={req.gqlVars} onChange={(e) => setReq({ ...req, gqlVars: e.target.value })} spellCheck={false} aria-label="GraphQL variables" />
                       </div>
                     ) : req.bodyType !== "none" ? (
-                      <textarea className="lab-textarea mt" rows={8} value={req.body} onChange={(e) => setReq({ ...req, body: e.target.value })} spellCheck={false} aria-label={t("apistudio.tab.body")} placeholder={req.bodyType === "form" ? "name=Aysel&city=Baku" : ""} />
+                      <textarea className="lab-textarea mt" rows={8} value={req.body} onChange={(e) => setReq({ ...req, body: e.target.value })} spellCheck={false} aria-label={t("apistudio.tab.body")} placeholder={req.bodyType === "form" ? "name=Alice&city=Baku" : ""} />
                     ) : null}
                   </div>
                 )}

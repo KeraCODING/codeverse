@@ -21,7 +21,7 @@ const memory: VTopic = {
     src: `let age = 25;
 let copy = age;
 copy = 30;
-let user = { name: "Aysel", age: 25 };
+let user = { name: "Alice", age: 25 };
 let scores = [90, 75];`,
   },
   steps: [
@@ -57,7 +57,7 @@ let scores = [90, 75];`,
       ),
       [
         stackP([{ label: "age", value: "25" }, { label: "copy", value: "30" }, { id: "user", label: "user", value: "→ #1", tone: "accent" }]),
-        heapP([{ id: "h1", label: "#1", value: '{ name: "Aysel", age: 25 }', tone: "success" }]),
+        heapP([{ id: "h1", label: "#1", value: '{ name: "Alice", age: 25 }', tone: "success" }]),
       ],
       { arrows: [{ from: "user", to: "h1" }] },
     ),
@@ -75,7 +75,7 @@ let scores = [90, 75];`,
           { id: "scores", label: "scores", value: "→ #2", tone: "accent" },
         ]),
         heapP([
-          { id: "h1", label: "#1", value: '{ name: "Aysel", age: 25 }' },
+          { id: "h1", label: "#1", value: '{ name: "Alice", age: 25 }' },
           { id: "h2", label: "#2", value: "[90, 75]", tone: "success" },
         ]),
       ],
@@ -95,7 +95,7 @@ let scores = [90, 75];`,
           { id: "scores", label: "scores", value: "→ #2" },
         ]),
         heapP([
-          { id: "h1", label: "#1", value: '{ name: "Aysel", age: 25 }' },
+          { id: "h1", label: "#1", value: '{ name: "Alice", age: 25 }' },
           { id: "h2", label: "#2", value: "[90, 75]" },
         ]),
       ],
