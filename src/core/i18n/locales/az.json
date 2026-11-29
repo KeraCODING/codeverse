@@ -857,5 +857,21 @@
   "search.type.task": "Tapşırıq",
   "search.type.project": "Layihə bələdçisi",
   "hero.q.lessons": "Bütün dərslər",
-  "hero.q.lessonsSub": "Tam siyahı və axtarış"
+  "hero.q.lessonsSub": "Tam siyahı və axtarış",
+  "handbook.title": "Dərslik",
+  "handbook.heading": "{lang} dərsliyi",
+  "handbook.contents": "Mündəricat",
+  "handbook.keyPoints": "Əsas məqamlar",
+  "handbook.example": "Nümunə",
+  "handbook.markRead": "Oxudum",
+  "handbook.read": "Oxunub",
+  "handbook.next": "Növbəti",
+  "handbook.open": "Dərsliyi aç",
+  "handbook.progress": "{total} fəsildən {read} oxunub",
+  "handbook.progressLabel": "Dərslik üzrə irəliləyiş",
+  "handbook.chapterCount": "{n} fəsil",
+  "handbook.onlyHandbook": "Bu dil üçün interaktiv dərslər hələ yoxdur, amma tam dərslik var — aşağıda.",
+  "handbook.summary": "Bundan əlavə {n} dil üçün dərslik: {chapters} fəsil, oxunub: {read}.",
+  "handbook.sourceNote": "Dərslik rəsmi sənədlərə əsasən yazılıb; dəqiq qaydalar üçün rəsmi sənədə baxın:",
+  "search.type.handbook": "Dərslik fəsli"
 }

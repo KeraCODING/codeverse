@@ -6,6 +6,7 @@ import { LANGUAGES } from "../../content/catalog/languages";
 import type { Level, LessonMeta } from "../../content/types";
 import { useContent } from "../../content/useContent";
 import { normalize } from "../../knowledge/normalize";
+import { HANDBOOKS, chapterKey } from "../../content/handbookIndex";
 import { Icon } from "../../ui/Icon";
 
 const LEVELS: Level[] = ["absolute", "beginner", "intermediate", "advanced", "professional"];
@@ -21,7 +22,11 @@ export default function LessonsPage() {
   const [level, setLevel] = useState<Level | "all">("all");
   const [status, setStatus] = useState<Status>("all");
 
-  const langs = useMemo(() => LANGUAGES.filter((l) => LESSON_INDEX.some((x) => x.language === l.id)), []);
+  // Every language that has lessons or a handbook, in catalog order.
+  const langs = useMemo(() => LANGUAGES.filter((l) => LESSON_INDEX.some((x) => x.language === l.id) || HANDBOOKS[l.id]), []);
+  const chapterDone = (lang: string, id: string) => records.get(chapterKey(lang, id))?.state === "completed";
+  const totalChapters = Object.values(HANDBOOKS).reduce((n, h) => n + h.chapters.length, 0);
+  const readChapters = Object.values(HANDBOOKS).reduce((n, h) => n + h.chapters.filter((c) => chapterDone(h.language, c.id)).length, 0);
   const stateOf = (l: LessonMeta) => records.get(l.id)?.state;
   const statusOf = (l: LessonMeta): Exclude<Status, "all"> => {
     const s = stateOf(l);
@@ -39,6 +44,17 @@ export default function LessonsPage() {
   });
 
   const done = LESSON_INDEX.filter((l) => stateOf(l) === "completed").length;
+  // Handbook chapters are fundamentals: they show under "all levels" and "beginner".
+  const chaptersShown = (langId: string) => {
+    const hb = HANDBOOKS[langId];
+    if (!hb || (level !== "all" && level !== "beginner") || status === "inProgress") return [];
+    return hb.chapters.filter((c) => {
+      const d = chapterDone(langId, c.id);
+      if (status === "completed" && !d) return false;
+      if (status === "new" && d) return false;
+      return !q || normalize(Object.values(c.title).join(" ") + " " + (langs.find((x) => x.id === langId)?.name ?? "")).includes(q);
+    });
+  };
   const filtered = query || lang !== "all" || level !== "all" || status !== "all";
   const reset = () => {
     setQuery("");
@@ -52,6 +68,7 @@ export default function LessonsPage() {
       <header className="page-head">
         <h1 id="page-title">{t("module.lessons.title")}</h1>
         <p className="muted">{t("lessons.intro", { n: LESSON_INDEX.length, langs: langs.length, done })}</p>
+        <p className="muted">{t("handbook.summary", { n: Object.keys(HANDBOOKS).length, chapters: totalChapters, read: readChapters })}</p>
         <div className="bar" role="progressbar" aria-valuemin={0} aria-valuemax={LESSON_INDEX.length} aria-valuenow={done} aria-label={t("lessons.overall")}>
           <span style={{ width: `${Math.round((done / LESSON_INDEX.length) * 100)}%` }} />
         </div>
@@ -87,7 +104,7 @@ export default function LessonsPage() {
         </div>
       </div>
 
-      {shown.length === 0 ? (
+      {shown.length === 0 && langs.every((l) => chaptersShown(l.id).length === 0) ? (
         <div className="card">
           <p>{t("lessons.none")}</p>
           <div className="row wrap">
@@ -97,18 +114,21 @@ export default function LessonsPage() {
         </div>
       ) : (
         langs
-          .filter((l) => shown.some((x) => x.language === l.id))
+          .filter((l) => (lang === "all" || l.id === lang) && (shown.some((x) => x.language === l.id) || chaptersShown(l.id).length > 0))
           .map((l) => {
             const all = LESSON_INDEX.filter((x) => x.language === l.id);
             const list = shown.filter((x) => x.language === l.id).sort((a, b) => a.order - b.order);
-            const finished = all.filter((x) => stateOf(x) === "completed").length;
+            const chapters = chaptersShown(l.id);
+            const hb = HANDBOOKS[l.id];
+            const totalItems = all.length + (hb?.chapters.length ?? 0);
+            const finished = all.filter((x) => stateOf(x) === "completed").length + (hb?.chapters.filter((c) => chapterDone(l.id, c.id)).length ?? 0);
             return (
               <article key={l.id} className="card lesson-group">
                 <header className="row between wrap">
                   <h2><a href={`#/languages/${l.id}`}>{l.name}</a></h2>
                   <span className="path-meter small">
-                    {finished}/{all.length}
-                    <span className="bar"><span style={{ width: `${Math.round((finished / all.length) * 100)}%` }} /></span>
+                    {finished}/{totalItems}
+                    <span className="bar"><span style={{ width: `${Math.round((finished / totalItems) * 100)}%` }} /></span>
                   </span>
                 </header>
                 <ol className="lesson-rows">
@@ -127,6 +147,29 @@ export default function LessonsPage() {
                     );
                   })}
                 </ol>
+                {chapters.length > 0 && (
+                  <>
+                    <h3 className="hb-sub">
+                      <Icon name="book" size={16} /> {t("handbook.title")} <span className="small">· {t("handbook.chapterCount", { n: hb!.chapters.length })}</span>
+                    </h3>
+                    <ol className="lesson-rows">
+                      {chapters.map((c) => {
+                        const d = chapterDone(l.id, c.id);
+                        const n = hb!.chapters.indexOf(c) + 1;
+                        return (
+                          <li key={c.id}>
+                            <a href={`#/languages/${l.id}/handbook/${c.id}`} className="lesson-row">
+                              <span className={`lesson-dot ${d ? "completed" : ""}`} aria-hidden="true">{d ? <Icon name="check" size={14} /> : n}</span>
+                              <span className="lesson-row-title">{tx(c.title)}</span>
+                              <span className={`badge state-${d ? "completed" : "new"}`}>{d ? t("handbook.read") : t("progress.state.new")}</span>
+                              <Icon name="arrow" size={16} />
+                            </a>
+                          </li>
+                        );
+                      })}
+                    </ol>
+                  </>
+                )}
               </article>
             );
           })

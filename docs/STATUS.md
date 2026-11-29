@@ -1,6 +1,18 @@
 # CODEVERSE — Development Status
 
-Last updated: 2026-11-28 · Version 0.3.0
+Last updated: 2026-11-29 · Version 0.4.0
+
+## 0.4.0 — A handbook for every language (2026-11-29)
+
+| Item | Evidence |
+|---|---|
+| **Every one of the 33 languages in the catalog now has a handbook** (az): 33 handbooks, **266 chapters**. Each chapter has an "In simple words" box, key points as a list, a code example, its output and (where useful) a tip | test: every catalog language has lessons or a handbook; every handbook ≥ 8 chapters with simple text, ≥ 3 points and code |
+| Handbook page `#/languages/<id>/handbook[/<chapter>]`: table of contents, progress bar, "Mark as read" per chapter (saved in progress), "Next" button, link to the official docs | browser |
+| Language pages show the handbook card with the full chapter list; the **All lessons** page lists lessons *and* handbook chapters for every language, with filters and progress | browser |
+| Universal search and Ctrl+K find every handbook chapter (new type "Handbook chapter"), deep-linking to the chapter | browser: `pattern` → C#, Dart, Haskell, Lua chapters |
+| Syntax highlighting for 25 more languages (keywords and comment styles: `#`, `--`, `%`, `!`, `;`, `'`, `*>`) | tests |
+| Examples executed where a toolchain exists: JS/TS/Python/SQL in tests (new test, every chapter); C, C++, Java, Go, Rust, PHP, Ruby, Perl, Bash, Lua, R, Haskell, Elixir, Fortran, COBOL, Assembly (NASM) compiled and run with real toolchains; Solidity compiled with solc 0.8.28. Swift, Kotlin, Dart, Scala, PowerShell, Objective-C, Julia, VB.NET, MATLAB and C# were reviewed by hand | verification scripts |
+| `npm test`: **301 passed** | |
 
 ## 0.3.0 — All lessons, search everything, simple explanations, more content (2026-11-28)
 

@@ -857,5 +857,21 @@
   "search.type.task": "Task",
   "search.type.project": "Project guide",
   "hero.q.lessons": "All lessons",
-  "hero.q.lessonsSub": "Full list and search"
+  "hero.q.lessonsSub": "Full list and search",
+  "handbook.title": "Handbook",
+  "handbook.heading": "{lang} handbook",
+  "handbook.contents": "Contents",
+  "handbook.keyPoints": "Key points",
+  "handbook.example": "Example",
+  "handbook.markRead": "Mark as read",
+  "handbook.read": "Read",
+  "handbook.next": "Next",
+  "handbook.open": "Open handbook",
+  "handbook.progress": "{read} of {total} chapters read",
+  "handbook.progressLabel": "Handbook progress",
+  "handbook.chapterCount": "{n} chapters",
+  "handbook.onlyHandbook": "There are no interactive lessons for this language yet, but there is a full handbook below.",
+  "handbook.summary": "Plus handbooks for {n} languages: {chapters} chapters, read: {read}.",
+  "handbook.sourceNote": "Written from the official documentation; for the exact rules see:",
+  "search.type.handbook": "Handbook chapter"
 }

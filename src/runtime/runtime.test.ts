@@ -204,6 +204,22 @@ describe("lesson examples print what the lesson says", () => {
   });
 });
 
+describe("handbook examples print what the handbook says", () => {
+  it("every runnable handbook chapter (JavaScript, TypeScript, Python, SQL) produces its documented output", async () => {
+    const { HANDBOOKS } = await import("../content/handbookIndex");
+    let checked = 0;
+    for (const hb of Object.values(HANDBOOKS)) {
+      if (!["javascript", "typescript", "python", "sql"].includes(hb.codeLang)) continue;
+      for (const c of hb.chapters) {
+        if (c.output === undefined) continue;
+        checked++;
+        expect(normalizeOutput(safeRun({ lang: hb.codeLang as PracticeTask["lang"] }, c.code)), `${hb.language}/${c.id}`).toBe(normalizeOutput(c.output));
+      }
+    }
+    expect(checked).toBeGreaterThan(25);
+  });
+});
+
 describe("TypeScript runner", () => {
   it("removes types but keeps every line in place", () => {
     const src = "interface A {\n  x: number;\n}\nconst a: A = { x: 1 };\nlet s: string = \"hi\";\nconsole.log(a.x, s);";

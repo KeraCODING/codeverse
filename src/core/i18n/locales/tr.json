@@ -857,5 +857,21 @@
   "search.type.task": "Görev",
   "search.type.project": "Proje rehberi",
   "hero.q.lessons": "Tüm dersler",
-  "hero.q.lessonsSub": "Tam liste ve arama"
+  "hero.q.lessonsSub": "Tam liste ve arama",
+  "handbook.title": "Ders kitabı",
+  "handbook.heading": "{lang} ders kitabı",
+  "handbook.contents": "İçindekiler",
+  "handbook.keyPoints": "Önemli noktalar",
+  "handbook.example": "Örnek",
+  "handbook.markRead": "Okudum",
+  "handbook.read": "Okundu",
+  "handbook.next": "Sonraki",
+  "handbook.open": "Ders kitabını aç",
+  "handbook.progress": "{total} bölümden {read} okundu",
+  "handbook.progressLabel": "Ders kitabı ilerlemesi",
+  "handbook.chapterCount": "{n} bölüm",
+  "handbook.onlyHandbook": "Bu dil için henüz etkileşimli ders yok, ancak aşağıda tam bir ders kitabı var.",
+  "handbook.summary": "Ayrıca {n} dil için ders kitabı: {chapters} bölüm, okunan: {read}.",
+  "handbook.sourceNote": "Resmî belgelere dayanarak yazıldı; kesin kurallar için bakın:",
+  "search.type.handbook": "Ders kitabı bölümü"
 }

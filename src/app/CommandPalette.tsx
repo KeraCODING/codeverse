@@ -11,7 +11,7 @@ import type { DocType, SearchHit } from "../knowledge/search";
 
 const TYPE_ICON: Record<DocType, IconName> = {
   language: "code", lesson: "book", term: "spark", technology: "box", field: "layers", error: "alert", comparison: "columns",
-  cheatsheet: "doc", git: "branch", security: "shield", visual: "eye", task: "play", project: "folder",
+  cheatsheet: "doc", handbook: "book", git: "branch", security: "shield", visual: "eye", task: "play", project: "folder",
 };
 
 interface Item {

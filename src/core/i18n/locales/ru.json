@@ -857,5 +857,21 @@
   "search.type.task": "Задача",
   "search.type.project": "Руководство по проекту",
   "hero.q.lessons": "Все уроки",
-  "hero.q.lessonsSub": "Полный список и поиск"
+  "hero.q.lessonsSub": "Полный список и поиск",
+  "handbook.title": "Учебник",
+  "handbook.heading": "Учебник по {lang}",
+  "handbook.contents": "Содержание",
+  "handbook.keyPoints": "Главное",
+  "handbook.example": "Пример",
+  "handbook.markRead": "Прочитано",
+  "handbook.read": "Прочитано",
+  "handbook.next": "Далее",
+  "handbook.open": "Открыть учебник",
+  "handbook.progress": "Прочитано {read} из {total} глав",
+  "handbook.progressLabel": "Прогресс по учебнику",
+  "handbook.chapterCount": "{n} глав",
+  "handbook.onlyHandbook": "Интерактивных уроков по этому языку пока нет, но ниже есть полный учебник.",
+  "handbook.summary": "А также учебники по {n} языкам: {chapters} глав, прочитано: {read}.",
+  "handbook.sourceNote": "Написано по официальной документации; точные правила см.:",
+  "search.type.handbook": "Глава учебника"
 }

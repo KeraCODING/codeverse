@@ -203,3 +203,26 @@ kbd {
 .lesson-dot.inProgress { border-color: var(--accent); color: var(--accent); }
 .lesson-dot.completed { background: var(--success); border-color: var(--success); color: var(--on-accent); }
 @media (max-width: 720px) { .lesson-row .badge { display: none; } }
+
+/* Handbooks */
+.hb-toc ol { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
+.hb-toc-item {
+  width: 100%; display: flex; align-items: center; gap: 10px; text-align: left; font: inherit; color: var(--text);
+  background: none; border: 1px solid transparent; border-radius: var(--radius); padding: 8px 10px; cursor: pointer;
+  transition: background-color var(--dur), border-color var(--dur);
+}
+.hb-toc-item:hover { background: var(--bg-2); border-color: var(--border); }
+.hb-toc-title { flex: 1; min-width: 0; }
+.hb-chapter { scroll-margin-top: 16px; display: flex; flex-direction: column; gap: 12px; }
+.hb-chapter h2 { display: flex; align-items: center; gap: 10px; }
+.hb-chapter h3 { margin: 4px 0 0; font-size: 1em; color: var(--text-2); }
+.hb-num {
+  flex: none; width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; font-size: 0.85em;
+  background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent);
+}
+.hb-points { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 6px; line-height: 1.6; }
+.hb-points li::marker { color: var(--accent); }
+.hb-output pre { margin: 0; }
+.hb-tip { display: flex; gap: 8px; align-items: flex-start; margin: 0; padding: 10px 12px; border-radius: var(--radius); background: var(--bg-2); border: 1px solid var(--border); }
+.hb-tip svg { flex: none; margin-top: 3px; color: var(--warning); }
+.hb-sub { display: flex; align-items: center; gap: 6px; margin: 14px 0 0; font-size: 0.95em; color: var(--text-2); }
