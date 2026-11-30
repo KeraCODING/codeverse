@@ -12,7 +12,8 @@ Last updated: 2026-11-30 · Version 0.5.0
 | **Team workspace:** teams, owner/admin/member/viewer permissions, boards, comments, discussions, shared docs and code, export/import with merge. Real-time sync would need a server, accounts, CRDTs and a database — explained in the app | tests |
 | **Global UI:** favorites (Alt+S), notifications (Alt+N), shortcuts (?), sidebar filter (/), profile, recent activity on the dashboard. Daily goal removed; study time is shown without targets | browser |
 | Roadmaps written for all 27 development fields | test |
-| Russian content falls back to English, Turkish to Azerbaijani | test |
+| **Full Turkish and Russian content:** a translation memory covers every lesson, module, catalog entry, cheat sheet, Git academy and security lesson (5,757 strings each). The 33 handbooks are now also available in English, Turkish and Russian. Loaded lazily per language | test |
+| Sample person names use American names everywhere (Alice, Mason, Laura, Mike, Nancy, …) | grep |
 | `npm test`: **379 passed** | |
 
 ## 0.4.0 — A handbook for every language (2026-11-29)
