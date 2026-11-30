@@ -96,8 +96,8 @@ const lesson: Lesson = {
     },
     {
       title: { az: "`const` obyekti tamamilə dəyişməz sanmaq", en: "Thinking a `const` object is fully immutable" },
-      wrong: '// "const means the object cannot change"\nconst user = { name: "Ali" };',
-      right: 'const user = { name: "Ali" };\nuser.name = "Alice"; // allowed\n// user = {};        // TypeError',
+      wrong: '// "const means the object cannot change"\nconst user = { name: "Mike" };',
+      right: 'const user = { name: "Mike" };\nuser.name = "Alice"; // allowed\n// user = {};        // TypeError',
       why: {
         az: "`const` yalnız adın başqa dəyərə bağlanmasını qadağan edir. Obyektin daxili xassələri dəyişdirilə bilər.",
         en: "`const` only prevents binding the name to another value. The object's properties can still be changed.",

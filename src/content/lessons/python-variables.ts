@@ -84,8 +84,8 @@ const lesson: Lesson = {
     },
     {
       title: { az: "Rəqəmlə başlayan ad", en: "A name that starts with a digit" },
-      wrong: '1st_place = "Ali"',
-      right: 'first_place = "Ali"',
+      wrong: '1st_place = "Mike"',
+      right: 'first_place = "Mike"',
       why: {
         az: "Dəyişən adı rəqəmlə başlaya bilməz — `SyntaxError` alınır. Adlarda hərf, rəqəm və `_` ola bilər, amma birinci simvol hərf və ya `_` olmalıdır.",
         en: "A variable name cannot start with a digit — you get a `SyntaxError`. Names may contain letters, digits and `_`, but must start with a letter or `_`.",
