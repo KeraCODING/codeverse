@@ -25,7 +25,7 @@ const lesson: Lesson = {
     },
   },
   syntax: {
-    code: 'name = "aysel"\nprint(name.upper(), name[0], len(name))',
+    code: 'name = "alice"\nprint(name.upper(), name[0], len(name))',
     lang: "python",
     parts: [
       { token: "name.upper()", role: { az: "Metod: bütün hərfləri böyük edən yeni mətn qaytarır.", en: "A method: returns a new string in capitals." } },
@@ -37,19 +37,19 @@ const lesson: Lesson = {
     {
       title: { az: "Sadə nümunə: indeks və uzunluq", en: "Simple example: index and length" },
       lang: "python",
-      code: 'name = "aysel"\nprint(name.capitalize())\nprint(len(name))\nprint(name[0], name[-1])',
+      code: 'name = "alice"\nprint(name.capitalize())\nprint(len(name))\nprint(name[0], name[-1])',
       lines: [
         { az: "Kiçik hərflə yazılmış ad.", en: "A name in lower case." },
-        { az: "`capitalize()` birinci hərfi böyük edir: `Aysel`. `name` özü dəyişmir.", en: "`capitalize()` makes the first letter a capital: `Aysel`. `name` itself is unchanged." },
+        { az: "`capitalize()` birinci hərfi böyük edir: `Alice`. `name` özü dəyişmir.", en: "`capitalize()` makes the first letter a capital: `Alice`. `name` itself is unchanged." },
         { az: "5 hərf var.", en: "There are 5 letters." },
         { az: "`[0]` birinci, `[-1]` sonuncu simvoldur.", en: "`[0]` is the first character and `[-1]` the last." },
       ],
-      output: "Aysel\n5\na l",
+      output: "Alice\n5\na e",
     },
     {
       title: { az: "Orta nümunə: formadan gələn e-poçtu təmizləmək", en: "Intermediate example: cleaning an email from a form" },
       lang: "python",
-      code: 'email = "  Murad@Mail.com "\nclean = email.strip().lower()\nprint(clean)\nprint(clean.endswith(".com"))\nuser, domain = clean.split("@")\nprint(user, domain)',
+      code: 'email = "  Mason@Mail.com "\nclean = email.strip().lower()\nprint(clean)\nprint(clean.endswith(".com"))\nuser, domain = clean.split("@")\nprint(user, domain)',
       lines: [
         { az: "İstifadəçi boşluqlarla və böyük hərflərlə yazıb.", en: "The user typed spaces and capital letters." },
         { az: "`strip()` kənar boşluqları silir, `lower()` kiçik hərfə çevirir; metodlar zəncir kimi ardıcıl çağırılır.", en: "`strip()` removes outer spaces and `lower()` makes it lower case; methods are chained one after another." },
@@ -58,7 +58,7 @@ const lesson: Lesson = {
         { az: "`split(\"@\")` mətni `@` işarəsindən iki hissəyə bölür; hissələr iki dəyişənə ayrılır.", en: "`split(\"@\")` breaks the text at `@` into two parts, unpacked into two variables." },
         { az: "İstifadəçi adı və domen çıxır.", en: "Prints the user name and the domain." },
       ],
-      output: "murad@mail.com\nTrue\nmurad mail.com",
+      output: "mason@mail.com\nTrue\nmason mail.com",
     },
     {
       title: { az: "Real nümunə: qəbz formatlamaq", en: "Real-world example: formatting a receipt" },
@@ -86,8 +86,8 @@ const lesson: Lesson = {
     },
     {
       title: { az: "Metodun nəticəsini itirmək", en: "Throwing away a method's result" },
-      wrong: 'name = " leyla "\nname.strip()\nprint(name)  # " leyla "',
-      right: 'name = " leyla "\nname = name.strip()\nprint(name)  # "leyla"',
+      wrong: 'name = " laura "\nname.strip()\nprint(name)  # " laura "',
+      right: 'name = " laura "\nname = name.strip()\nprint(name)  # "laura"',
       why: {
         az: "`strip()` yeni mətn qaytarır, köhnəni dəyişmir. Nəticəni dəyişənə yazmasanız itir.",
         en: "`strip()` returns a new string; it doesn't change the old one. If you don't store the result, it is lost.",

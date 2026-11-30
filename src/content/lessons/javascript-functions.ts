@@ -52,13 +52,13 @@ const lesson: Lesson = {
     {
       title: { az: "Orta nümunə: ox funksiyası və standart parametr", en: "Intermediate example: arrow function and default parameter" },
       lang: "javascript",
-      code: 'const greet = (name = "guest") => `Hello, ${name}!`;\nconsole.log(greet("Aysel"));\nconsole.log(greet());',
+      code: 'const greet = (name = "guest") => `Hello, ${name}!`;\nconsole.log(greet("Alice"));\nconsole.log(greet());',
       lines: [
         { az: "Ox funksiyası (`=>`) `const` dəyişəninə yazılır. `name = \"guest\"` — arqument verilməsə istifadə olunan standart dəyər. Gövdə tək ifadədirsə `return` yazmadan nəticə qaytarılır.", en: "An arrow function (`=>`) stored in a `const`. `name = \"guest\"` is the default used when no argument is passed. A single-expression body is returned without writing `return`." },
-        { az: "Arqument verilir: `Hello, Aysel!`.", en: "An argument is passed: `Hello, Aysel!`." },
+        { az: "Arqument verilir: `Hello, Alice!`.", en: "An argument is passed: `Hello, Alice!`." },
         { az: "Arqument yoxdur, standart dəyər işləyir: `Hello, guest!`.", en: "No argument, so the default is used: `Hello, guest!`." },
       ],
-      output: "Hello, Aysel!\nHello, guest!",
+      output: "Hello, Alice!\nHello, guest!",
     },
     {
       title: { az: "Real nümunə: endirimli qiymət", en: "Real-world example: discounted price" },

@@ -1,3 +1,4 @@
+import { tmLookup } from "./tm";
 // Educational content schema. Content lives in data modules under src/content and is
 // rendered by generic components, so new languages / lessons are added without UI changes.
 import { LOCALES, type Locale } from "../core/settings/schema";
@@ -6,7 +7,34 @@ import { LOCALES, type Locale } from "../core/settings/schema";
 export type L = Partial<Record<Locale, string>>;
 
 export type Level = "absolute" | "beginner" | "intermediate" | "advanced" | "professional";
-export type CodeLang = "python" | "javascript" | "typescript" | "sql" | "java" | "csharp" | "cpp" | "go" | "plain";
+export type CodeLang =
+  | "python" | "javascript" | "typescript" | "sql" | "java" | "csharp" | "cpp" | "go" | "plain"
+  | "c" | "rust" | "php" | "ruby" | "swift" | "kotlin" | "dart" | "scala" | "lua" | "bash" | "powershell"
+  | "r" | "julia" | "haskell" | "elixir" | "perl" | "html" | "css" | "solidity" | "matlab" | "fortran"
+  | "cobol" | "vb" | "asm" | "objc";
+
+/** One chapter of a language handbook ("dərslik"): explanation, key points as a list, and code. */
+export interface HandbookChapter {
+  id: string;
+  title: L;
+  /** Plain-words explanation with an everyday comparison. */
+  simple: L;
+  /** The chapter's key points, shown as a list. */
+  points: L[];
+  code: string;
+  /** What the code prints, when it prints something. */
+  output?: string;
+  tip?: L;
+}
+
+export interface Handbook {
+  language: string;
+  codeLang: CodeLang;
+  /** One paragraph: who this handbook is for and what it covers. */
+  intro: L;
+  chapters: HandbookChapter[];
+  reviewedAt: string;
+}
 
 export interface Source {
   title: string;
@@ -121,13 +149,18 @@ export const PASS_SCORE = 70;
 /** Picks text in the preferred locale, falling back through the chain. */
 export function pick(text: L | null | undefined, chain: readonly Locale[]): string {
   if (!text) return "";
-  for (const l of chain) if (text[l]) return text[l]!;
+  for (const l of chain) {
+    const v = text[l] ?? (l !== "az" ? tmLookup(l, text.az) : undefined);
+    if (v) return v;
+  }
   return "";
 }
 
 /** Locale chain for reading content: preferred, then Azerbaijani (primary), then English. */
 export function contentChain(preferred: Locale): Locale[] {
-  return [...new Set<Locale>([preferred, "az", "en"])];
+  // Turkish readers understand Azerbaijani best; Russian readers get English first.
+  const rest: Locale[] = preferred === "ru" ? ["en", "az"] : ["az", "en"];
+  return [...new Set<Locale>([preferred, ...rest])];
 }
 
 /** Every L value inside an object (deep). Used for translation-completeness tracking. */

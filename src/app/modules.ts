@@ -6,7 +6,7 @@ export type ModuleStatus = "done" | "inProgress" | "notStarted";
 export interface ModuleDef {
   id: string;
   icon: IconName;
-  group: "overview" | "learn" | "tools" | "workspace" | "system";
+  group: "overview" | "learn" | "labs" | "practice" | "tools" | "workspace" | "system";
   phase: number;
   status: ModuleStatus;
   /** Present only for implemented modules. Each is a separate lazy chunk. */
@@ -31,6 +31,27 @@ export const MODULES: ModuleDef[] = [
   { id: "cheatsheets", icon: "doc", group: "learn", phase: 5, status: "done", load: () => import("../modules/cheatsheets/CheatSheetsPage") },
   { id: "security", icon: "shield", group: "learn", phase: 8, status: "done", load: () => import("../modules/security/SecurityPage") },
 
+  // ---- visual labs ----
+  { id: "algoviz", icon: "chart", group: "labs", phase: 9, status: "done", load: () => import("../modules/algoviz/AlgoVizPage") },
+  { id: "animations", icon: "play", group: "labs", phase: 9, status: "done", load: () => import("../modules/animations/AnimationsPage") },
+  { id: "compiler", icon: "code", group: "labs", phase: 9, status: "done", load: () => import("../modules/compiler/CompilerPage") },
+  { id: "browser", icon: "globe", group: "labs", phase: 9, status: "done", load: () => import("../modules/browser/BrowserPage") },
+  { id: "knowledge", icon: "graph", group: "labs", phase: 9, status: "done", load: () => import("../modules/knowledge/KnowledgePage") },
+  { id: "galaxy", icon: "spark", group: "labs", phase: 9, status: "done", load: () => import("../modules/knowledge/GalaxyPage") },
+  { id: "archviz", icon: "folder", group: "labs", phase: 9, status: "done", load: () => import("../modules/archviz/ArchVizPage") },
+  { id: "archbuilder", icon: "box", group: "labs", phase: 9, status: "done", load: () => import("../modules/archbuilder/ArchBuilderPage") },
+  { id: "mathphys", icon: "bolt", group: "labs", phase: 9, status: "done", load: () => import("../modules/mathphys/MathPhysPage") },
+  // LABS_PLACEHOLDER
+  // ---- practice & simulation ----
+  { id: "codereading", icon: "eye", group: "practice", phase: 9, status: "done", load: () => import("../modules/training/CodeReadingPage") },
+  { id: "breakcode", icon: "alert", group: "practice", phase: 9, status: "done", load: () => import("../modules/training/BreakCodePage") },
+  { id: "whatif", icon: "columns", group: "practice", phase: 9, status: "done", load: () => import("../modules/training/WhatIfPage") },
+  { id: "dbstudio", icon: "layers", group: "practice", phase: 9, status: "done", load: () => import("../modules/dbstudio/DbStudioPage") },
+  { id: "apistudio", icon: "bolt", group: "practice", phase: 9, status: "done", load: () => import("../modules/apistudio/ApiStudioPage") },
+  { id: "company", icon: "users", group: "practice", phase: 9, status: "done", load: () => import("../modules/company/CompanyPage") },
+  { id: "incidents", icon: "alert", group: "practice", phase: 9, status: "done", load: () => import("../modules/incidents/IncidentsPage") },
+  // PRACTICE_PLACEHOLDER
+
   { id: "explain", icon: "spark", group: "tools", phase: 3, status: "done", load: () => import("../modules/explain/ExplainPage") },
   { id: "search", icon: "search", group: "tools", phase: 3, status: "done", load: () => import("../modules/search/SearchPage") },
   { id: "errors", icon: "alert", group: "tools", phase: 3, status: "done", load: () => import("../modules/errors/ErrorsPage") },
@@ -40,7 +61,7 @@ export const MODULES: ModuleDef[] = [
   { id: "gitviz", icon: "graph", group: "tools", phase: 6, status: "done", load: () => import("../modules/gitviz/GitVizPage") },
 
   { id: "projects", icon: "folder", group: "workspace", phase: 6, status: "done", load: () => import("../modules/projects/ProjectsPage") },
-  { id: "workspace", icon: "users", group: "workspace", phase: 7, status: "notStarted" },
+  { id: "workspace", icon: "users", group: "workspace", phase: 7, status: "done", load: () => import("../modules/team/TeamPage") },
   { id: "notes", icon: "note", group: "workspace", phase: 5, status: "done", load: () => import("../modules/notes/NotesPage") },
   { id: "library", icon: "bookmark", group: "workspace", phase: 5, status: "done", load: () => import("../modules/library/LibraryPage") },
 
@@ -48,6 +69,6 @@ export const MODULES: ModuleDef[] = [
   { id: "diagnostics", icon: "gauge", group: "system", phase: 1, status: "done", load: () => import("../modules/diagnostics/DiagnosticsPage") },
 ];
 
-export const GROUPS = ["overview", "learn", "tools", "workspace", "system"] as const;
+export const GROUPS = ["overview", "learn", "labs", "practice", "tools", "workspace", "system"] as const;
 
 export const findModule = (id: string) => MODULES.find((m) => m.id === id);

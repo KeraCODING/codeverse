@@ -1,6 +1,32 @@
-# CODEVERSE — Development Status
+# GhostCoder — Development Status
 
-Last updated: 2026-11-28 · Version 0.3.0
+Last updated: 2026-11-30 · Version 0.5.0
+
+## 0.5.0 — GhostCoder: labs, simulators, team workspace (2026-11-30)
+
+| Item | Evidence |
+|---|---|
+| Renamed to **GhostCoder** (window, installer, brand, texts, new icon). Internal identifier and storage keys unchanged, so existing data is kept | build |
+| **Labs:** Algorithm visualizer (25 algorithms, step player), Animation engine, Inside the compiler (lexer → parser → IR → optimiser → bytecode → VM), Inside the browser (10 stages, sandboxed iframes), Knowledge graph, Technology galaxy, Architecture visualizer (local folder analysis in a worker), Live architecture builder (templates, design review, request tracing, JSON/SVG/PNG), Physics of programming (number systems, logic, matrices, probability, geometry, integrators, numerical methods, exercises) | tests + browser |
+| **Practice:** Code reading (24), Break the code (17 bugs, tests run in sandboxes), What happens if (traced Python), Database studio (query plans, ERD designer, DDL for 4 dialects, indexes, transactions, normalisation, NoSQL, DB world), API studio (collections, environments, auth, GraphQL, WebSocket, docs export; real HTTP via the Tauri HTTP plugin), Software company simulator (3 projects × 4 roles, sprints, events, evaluation), Production incident simulator (6 scenarios, simulated terminal, metrics, postmortem) | tests + browser |
+| **Team workspace:** teams, owner/admin/member/viewer permissions, boards, comments, discussions, shared docs and code, export/import with merge. Real-time sync would need a server, accounts, CRDTs and a database — explained in the app | tests |
+| **Global UI:** favorites (Alt+S), notifications (Alt+N), shortcuts (?), sidebar filter (/), profile, recent activity on the dashboard. Daily goal removed; study time is shown without targets | browser |
+| Roadmaps written for all 27 development fields | test |
+| **Full Turkish and Russian content:** a translation memory covers every lesson, module, catalog entry, cheat sheet, Git academy and security lesson (5,757 strings each). The 33 handbooks are now also available in English, Turkish and Russian. Loaded lazily per language | test |
+| Sample person names use American names everywhere (Alice, Mason, Laura, Mike, Nancy, …) | grep |
+| `npm test`: **379 passed** | |
+
+## 0.4.0 — A handbook for every language (2026-11-29)
+
+| Item | Evidence |
+|---|---|
+| **Every one of the 33 languages in the catalog now has a handbook** (az): 33 handbooks, **266 chapters**. Each chapter has an "In simple words" box, key points as a list, a code example, its output and (where useful) a tip | test: every catalog language has lessons or a handbook; every handbook ≥ 8 chapters with simple text, ≥ 3 points and code |
+| Handbook page `#/languages/<id>/handbook[/<chapter>]`: table of contents, progress bar, "Mark as read" per chapter (saved in progress), "Next" button, link to the official docs | browser |
+| Language pages show the handbook card with the full chapter list; the **All lessons** page lists lessons *and* handbook chapters for every language, with filters and progress | browser |
+| Universal search and Ctrl+K find every handbook chapter (new type "Handbook chapter"), deep-linking to the chapter | browser: `pattern` → C#, Dart, Haskell, Lua chapters |
+| Syntax highlighting for 25 more languages (keywords and comment styles: `#`, `--`, `%`, `!`, `;`, `'`, `*>`) | tests |
+| Examples executed where a toolchain exists: JS/TS/Python/SQL in tests (new test, every chapter); C, C++, Java, Go, Rust, PHP, Ruby, Perl, Bash, Lua, R, Haskell, Elixir, Fortran, COBOL, Assembly (NASM) compiled and run with real toolchains; Solidity compiled with solc 0.8.28. Swift, Kotlin, Dart, Scala, PowerShell, Objective-C, Julia, VB.NET, MATLAB and C# were reviewed by hand | verification scripts |
+| `npm test`: **301 passed** | |
 
 ## 0.3.0 — All lessons, search everything, simple explanations, more content (2026-11-28)
 
@@ -87,8 +113,8 @@ The Rust release profile was already size-optimised (LTO, `opt-level = "s"`, str
 
 ## Installer (0.2.0)
 * NSIS only (the English-only MSI was dropped). Installs per user into
-  `%LOCALAPPDATA%\CODEVERSE` without administrator rights; Start-menu folder "CODEVERSE" and a
-  desktop shortcut; uninstall entry under Apps (publisher "CODEVERSE", category Education).
+  `%LOCALAPPDATA%\GhostCoder` without administrator rights; Start-menu folder "GhostCoder" and a
+  desktop shortcut; uninstall entry under Apps (publisher "GhostCoder", category Education).
 * Installer languages: Turkish, English, Russian with a language selector (NSIS has no
   Azerbaijani language file; the OS language is chosen automatically). The app itself starts in
   Azerbaijani.

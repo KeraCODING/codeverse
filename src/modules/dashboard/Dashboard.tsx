@@ -9,7 +9,10 @@ import { useContent } from "../../content/useContent";
 import { useStudyDays } from "../../core/study/useStudy";
 import { Icon, type IconName } from "../../ui/Icon";
 import { openPalette } from "../../app/paletteBus";
-import { dayKey, goalStreak, lastDays } from "../../core/study/studyTime";
+import { dayKey, lastDays } from "../../core/study/studyTime";
+import { toggleFavorite, useFavorites, useRecent } from "../../core/activity/activity";
+import { useProfile } from "../../app/TopBar";
+import { GROUPS } from "../../app/modules";
 
 const QUICK: { href: string; icon: IconName; title: string; sub: string }[] = [
   { href: "#/lessons", icon: "book", title: "hero.q.lessons", sub: "hero.q.lessonsSub" },
@@ -27,18 +30,18 @@ function greetingKey(h: number) {
 /** Welcome panel: greeting, "continue" call to action and the four numbers that matter. */
 function Hero({ completed, resumeHref, resumeTitle }: { completed: number; resumeHref: string; resumeTitle: string | null }) {
   const { t } = useI18n();
-  const { settings } = useSettings();
   const { records } = useProgress();
+  const [profile] = useProfile();
   const days = useStudyDays();
   const now = Date.now();
   const todayMin = Math.floor((days?.get(dayKey(now)) ?? 0) / 60);
-  const streak = days ? goalStreak(days, settings.dailyGoalMinutes * 60, now) : 0;
+  const weekMin = days ? Math.floor(lastDays(days, 7, now).reduce((s, d) => s + d.seconds, 0) / 60) : 0;
   const solved = [...records.values()].filter((r) => r.lessonId.startsWith("practice:") && r.state === "completed").length;
   return (
     <section className="hero" aria-labelledby="hero-title">
       <div>
-        <h2 id="hero-title" className="hero-title">{t(greetingKey(new Date().getHours()))}</h2>
-        <p className="muted">{t("app.philosophy")}</p>
+        <h2 id="hero-title" className="hero-title">{profile.name ? `${profile.avatar || "👻"} ${t("hero.hello", { name: profile.name })}` : t(greetingKey(new Date().getHours()))}</h2>
+        <p className="muted">{profile.goal || t("app.philosophy")}</p>
         <div className="hero-actions">
           <a className="btn primary" href={resumeHref}>
             <Icon name="arrow" /> {resumeTitle ? t("hero.continue", { lesson: resumeTitle }) : t("hero.start")}
@@ -52,7 +55,7 @@ function Hero({ completed, resumeHref, resumeTitle }: { completed: number; resum
         <div className="hero-stat"><b>{completed}/{LESSON_INDEX.length}</b><span>{t("hero.stat.lessons")}</span></div>
         <div className="hero-stat"><b>{solved}</b><span>{t("hero.stat.solved")}</span></div>
         <div className="hero-stat"><b>{days ? todayMin : "—"}</b><span>{t("hero.stat.today")}</span></div>
-        <div className="hero-stat"><b>{days ? streak : "—"}</b><span>{t("hero.stat.streak")}</span></div>
+        <div className="hero-stat"><b>{days ? weekMin : "—"}</b><span>{t("hero.stat.week")}</span></div>
       </div>
     </section>
   );
@@ -115,7 +118,9 @@ export default function Dashboard() {
       </nav>
 
       <div className="grid stagger">
-        <GoalCard goalMinutes={settings.dailyGoalMinutes} />
+        <StudyCard />
+        <ContinueCard />
+        <FavoritesCard />
 
         <article className="card">
           <h2>{t("dashboard.today.title")}</h2>
@@ -175,56 +180,51 @@ export default function Dashboard() {
         </article>
 
         <article className="card">
-          <h2>{t("dashboard.build.title")}</h2>
+          <h2>{t("dashboard.modules")}</h2>
           <p className="muted small">{t("dashboard.build.summary", { done: builtCount, total: MODULES.length })}</p>
-          <ul className="chips">
-            {ready.map((m) => (
-              <li key={m.id}>
-                <a href={`#/${m.id}`}>{t(`module.${m.id}.title`)}</a>
-              </li>
-            ))}
-          </ul>
+          {GROUPS.filter((g) => ready.some((m) => m.group === g)).map((g) => (
+            <div key={g} className="dash-group">
+              <div className="small muted">{t(`nav.group.${g}`)}</div>
+              <ul className="chips">
+                {ready.filter((m) => m.group === g).map((m) => (
+                  <li key={m.id}>
+                    <a href={`#/${m.id}`}>{t(`module.${m.id}.title`)}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </article>
       </div>
     </section>
   );
 }
 
-/** Daily goal with real study time: today's minutes, progress bar, streak and the last 7 days. */
-function GoalCard({ goalMinutes }: { goalMinutes: number }) {
+/** Real study time (no targets): today, the last 7 days and a small week chart. */
+function StudyCard() {
   const { t } = useI18n();
   const days = useStudyDays();
   const now = Date.now();
-  const goalSec = goalMinutes * 60;
-  const todaySec = days?.get(dayKey(now)) ?? 0;
-  const todayMin = Math.floor(todaySec / 60);
-  const pct = Math.min(100, Math.round((todaySec / goalSec) * 100));
+  const todayMin = Math.floor((days?.get(dayKey(now)) ?? 0) / 60);
   const week = days ? lastDays(days, 7, now) : [];
-  const streak = days ? goalStreak(days, goalSec, now) : 0;
+  const weekMin = Math.floor(week.reduce((s, d) => s + d.seconds, 0) / 60);
   // Own short names: browsers (incl. WebView2) lack Azerbaijani short weekdays and fall back to English.
   const weekdays = t("dashboard.goal.weekdays").split(",");
-  const peak = Math.max(goalSec, ...week.map((d) => d.seconds));
-
+  const peak = Math.max(60, ...week.map((d) => d.seconds));
   return (
     <article className="card">
-      <h2>{t("dashboard.goal.title")}</h2>
+      <h2>{t("dashboard.study.title")}</h2>
       {days ? (
         <>
-          <p className="stat">{t("dashboard.goal.today", { n: todayMin, goal: goalMinutes })}</p>
-          <div className="bar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} aria-label={t("dashboard.goal.title")}>
-            <span style={{ width: `${pct}%` }} />
-          </div>
-          <p className="small">
-            {todaySec >= goalSec ? `✓ ${t("dashboard.goal.reached")}` : t("dashboard.goal.left", { n: Math.max(1, goalMinutes - todayMin) })}
-            {streak > 0 && ` · ${t("dashboard.goal.streak", { n: streak })}`}
-          </p>
-          <div className="study-week" aria-label={t("dashboard.goal.week")}>
+          <p className="stat">{t("dashboard.study.today", { n: todayMin })}</p>
+          <p className="small muted">{t("dashboard.study.week", { n: weekMin })}</p>
+          <div className="study-week" aria-label={t("dashboard.study.week", { n: weekMin })}>
             {week.map((d) => {
               const label = weekdays[(new Date(`${d.key}T12:00:00`).getDay() + 6) % 7] ?? "";
               const mins = Math.floor(d.seconds / 60);
               return (
                 <div key={d.key} className="study-day" title={`${label}: ${t("dashboard.goal.minutes", { n: mins })}`}>
-                  <span className={`study-col${d.seconds >= goalSec ? " met" : ""}`} style={{ height: `${Math.max(4, Math.round((d.seconds / peak) * 100))}%` }} />
+                  <span className="study-col met" style={{ height: `${Math.max(4, Math.round((d.seconds / peak) * 100))}%` }} />
                   <span className="small">{label}</span>
                 </div>
               );
@@ -233,15 +233,45 @@ function GoalCard({ goalMinutes }: { goalMinutes: number }) {
           <p className="muted small">{t("dashboard.goal.note")}</p>
         </>
       ) : (
-        <>
-          <p className="stat">{t("dashboard.goal.minutes", { n: goalMinutes })}</p>
-          <p className="muted small">{t("dashboard.goal.off")}</p>
-        </>
+        <p className="muted small">{t("dashboard.goal.off")}</p>
       )}
-      <a className="link" href="#/settings">
-        {t("dashboard.goal.change")}
-      </a>
     </article>
   );
 }
 
+function ContinueCard() {
+  const { t } = useI18n();
+  const recent = useRecent();
+  return (
+    <article className="card">
+      <h2>{t("dashboard.continueWhere")}</h2>
+      {recent.length === 0 ? <p className="muted small">{t("dashboard.noRecent")}</p> : (
+        <ul className="list dash-links">
+          {recent.slice(0, 6).map((r) => (
+            <li key={r.href}><a href={r.href}>{r.title}</a></li>
+          ))}
+        </ul>
+      )}
+    </article>
+  );
+}
+
+function FavoritesCard() {
+  const { t } = useI18n();
+  const favs = useFavorites();
+  return (
+    <article className="card">
+      <h2>★ {t("dashboard.favorites")}</h2>
+      {favs.length === 0 ? <p className="muted small">{t("dashboard.favoritesEmpty")}</p> : (
+        <ul className="list dash-links">
+          {favs.slice(0, 8).map((f) => (
+            <li key={f.href}>
+              <a href={f.href}>{f.title}</a>
+              <button type="button" className="linkish small" onClick={() => toggleFavorite(f)} aria-label={t("top.unfavorite")}>✕</button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </article>
+  );
+}

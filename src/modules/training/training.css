@@ -1,0 +1,16 @@
+.tr-sticky { position: sticky; top: 12px; }
+@media (max-width: 1100px) { .tr-sticky { position: static; } }
+.tr-questions { display: grid; gap: var(--gap); align-content: start; }
+.tr-q-title { font-size: 1em; display: flex; gap: 8px; align-items: baseline; margin: 0 0 10px; }
+.tr-out { min-height: 60px; }
+.quiz-opt.ok { border-color: var(--success); }
+.quiz-opt.bad { border-color: var(--error); }
+.tr-order-pool { display: flex; flex-wrap: wrap; gap: 6px; }
+.tr-order-seq { padding: 8px; background: var(--bg-2); border-radius: var(--radius); margin: 8px 0; }
+.tr-tests { background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 8px 10px; max-height: 260px; overflow: auto; font-size: 12.5px; }
+.tr-test-out { margin: 8px 0 0; font-size: 13px; }
+.tr-diff tr.changed td, .lab-table tr.changed td, .lab-table tr.changed th { background: color-mix(in srgb, var(--warning) 14%, transparent); }
+.tr-path { display: grid; gap: 4px; margin-top: 8px; }
+.tr-path-cells { display: flex; flex-wrap: wrap; gap: 3px; }
+.tr-path-cell { min-width: 22px; padding: 1px 4px; text-align: center; font-family: var(--code-font); font-size: 11px; border-radius: 4px; background: var(--bg-2); border: 1px solid var(--border); }
+.tr-path-cell.diff { border-color: var(--warning); background: color-mix(in srgb, var(--warning) 20%, var(--bg-2)); }

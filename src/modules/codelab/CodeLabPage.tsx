@@ -8,9 +8,9 @@ import { Rich } from "../../ui/CodeBlock";
 import { useRouteParams } from "../../app/router";
 
 const STARTERS: Record<RunnableLang, string> = {
-  javascript: '// Write JavaScript and press Run (Ctrl+Enter)\nconst names = ["Aysel", "Murad", "Leyla"];\nfor (const name of names) {\n  console.log(`Salam, ${name}!`);\n}\n',
-  typescript: '// TypeScript: types are removed before running (not type-checked)\ninterface Student {\n  name: string;\n  score: number;\n}\n\nconst students: Student[] = [\n  { name: "Aysel", score: 92 },\n  { name: "Murad", score: 78 },\n];\n\nfunction best(list: Student[]): Student {\n  return list.reduce((a, b) => (b.score > a.score ? b : a));\n}\n\nconsole.log(`Best: ${best(students).name}`);\n',
-  python: '# Write Python and press Run (Ctrl+Enter)\nnames = ["Aysel", "Murad", "Leyla"]\nfor name in names:\n    print(f"Salam, {name}!")\n\nscores = {"Aysel": 92, "Murad": 78}\nbest = max(scores, key=scores.get)\nprint("Best:", best)\n',
+  javascript: '// Write JavaScript and press Run (Ctrl+Enter)\nconst names = ["Alice", "Mason", "Laura"];\nfor (const name of names) {\n  console.log(`Salam, ${name}!`);\n}\n',
+  typescript: '// TypeScript: types are removed before running (not type-checked)\ninterface Student {\n  name: string;\n  score: number;\n}\n\nconst students: Student[] = [\n  { name: "Alice", score: 92 },\n  { name: "Mason", score: 78 },\n];\n\nfunction best(list: Student[]): Student {\n  return list.reduce((a, b) => (b.score > a.score ? b : a));\n}\n\nconsole.log(`Best: ${best(students).name}`);\n',
+  python: '# Write Python and press Run (Ctrl+Enter)\nnames = ["Alice", "Mason", "Laura"]\nfor name in names:\n    print(f"Salam, {name}!")\n\nscores = {"Alice": 92, "Mason": 78}\nbest = max(scores, key=scores.get)\nprint("Best:", best)\n',
   sql: "-- Practice database: users, orders\nSELECT u.name, o.product, o.amount\nFROM orders o\nJOIN users u ON u.id = o.user_id\nORDER BY o.amount DESC;\n",
 };
 

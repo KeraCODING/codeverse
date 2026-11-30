@@ -1,0 +1,14 @@
+@import "../company/company.css";
+.tm-board { display: grid; grid-template-columns: repeat(3, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; overflow-x: auto; }
+.tm-split { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: var(--gap); align-items: start; }
+.tm-split .card { display: grid; gap: 6px; align-content: start; }
+@media (max-width: 900px) { .tm-split { grid-template-columns: 1fr; } }
+.tm-chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border: 1px solid var(--border); border-radius: 999px; font-size: 13px; }
+.tm-chip i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.tm-feed { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; font-size: 13px; max-height: 420px; overflow: auto; }
+.tm-comments { border-top: 1px solid var(--border); padding-top: 6px; display: grid; gap: 4px; }
+.tm-post { border-bottom: 1px solid var(--border); padding: 6px 0; }
+.tm-post p { margin: 4px 0 0; white-space: pre-wrap; }
+.tm-perm td, .tm-perm th { font-size: 12px; }
+.tm-sync { border-style: dashed; }
+.lab-select.small, .lab-input.small { font-size: 12px; padding: 3px 6px; width: auto; }

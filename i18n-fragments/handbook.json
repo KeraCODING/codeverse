@@ -1,0 +1,18 @@
+{
+  "handbook.title": ["Dərslik", "Handbook", "Ders kitabı", "Учебник"],
+  "handbook.heading": ["{lang} dərsliyi", "{lang} handbook", "{lang} ders kitabı", "Учебник по {lang}"],
+  "handbook.contents": ["Mündəricat", "Contents", "İçindekiler", "Содержание"],
+  "handbook.keyPoints": ["Əsas məqamlar", "Key points", "Önemli noktalar", "Главное"],
+  "handbook.example": ["Nümunə", "Example", "Örnek", "Пример"],
+  "handbook.markRead": ["Oxudum", "Mark as read", "Okudum", "Прочитано"],
+  "handbook.read": ["Oxunub", "Read", "Okundu", "Прочитано"],
+  "handbook.next": ["Növbəti", "Next", "Sonraki", "Далее"],
+  "handbook.open": ["Dərsliyi aç", "Open handbook", "Ders kitabını aç", "Открыть учебник"],
+  "handbook.progress": ["{total} fəsildən {read} oxunub", "{read} of {total} chapters read", "{total} bölümden {read} okundu", "Прочитано {read} из {total} глав"],
+  "handbook.progressLabel": ["Dərslik üzrə irəliləyiş", "Handbook progress", "Ders kitabı ilerlemesi", "Прогресс по учебнику"],
+  "handbook.chapterCount": ["{n} fəsil", "{n} chapters", "{n} bölüm", "{n} глав"],
+  "handbook.onlyHandbook": ["Bu dil üçün interaktiv dərslər hələ yoxdur, amma tam dərslik var — aşağıda.", "There are no interactive lessons for this language yet, but there is a full handbook below.", "Bu dil için henüz etkileşimli ders yok, ancak aşağıda tam bir ders kitabı var.", "Интерактивных уроков по этому языку пока нет, но ниже есть полный учебник."],
+  "handbook.summary": ["Bundan əlavə {n} dil üçün dərslik: {chapters} fəsil, oxunub: {read}.", "Plus handbooks for {n} languages: {chapters} chapters, read: {read}.", "Ayrıca {n} dil için ders kitabı: {chapters} bölüm, okunan: {read}.", "А также учебники по {n} языкам: {chapters} глав, прочитано: {read}."],
+  "handbook.sourceNote": ["Dərslik rəsmi sənədlərə əsasən yazılıb; dəqiq qaydalar üçün rəsmi sənədə baxın:", "Written from the official documentation; for the exact rules see:", "Resmî belgelere dayanarak yazıldı; kesin kurallar için bakın:", "Написано по официальной документации; точные правила см.:"],
+  "search.type.handbook": ["Dərslik fəsli", "Handbook chapter", "Ders kitabı bölümü", "Глава учебника"]
+}

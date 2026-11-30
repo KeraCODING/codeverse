@@ -18,6 +18,7 @@ import { useI18n } from "../../core/i18n/i18n";
 import { RangeField, SelectField, TextField, ToggleField } from "../../ui/fields";
 import { ConfirmDialog } from "../../ui/ConfirmDialog";
 import { resetStudyTime } from "../../core/study/useStudy";
+import { useProfile } from "../../app/TopBar";
 
 const LOCALE_NAMES: Record<string, string> = { az: "Azərbaycanca", tr: "Türkçe", en: "English", ru: "Русский" };
 
@@ -92,6 +93,8 @@ export default function SettingsPage() {
         </div>
       )}
 
+      <ProfileSection />
+
       <div className="card section" id="s-general">
         <h2>{t("settings.general.title")}</h2>
         <SelectField label={t("settings.general.startPage")} value={s.startPage} options={START_PAGES.map((p) => ({ value: p, label: p === "last" ? t("settings.general.lastPage") : t(`module.${p}.title`) }))} onChange={set("startPage")} />
@@ -118,7 +121,6 @@ export default function SettingsPage() {
       <div className="card section" id="s-learning">
         <h2>{t("settings.learning.title")}</h2>
         <SelectField label={t("settings.learning.level")} value={s.skillLevel} options={opts(SKILL_LEVELS, "learning.level")} onChange={set("skillLevel")} />
-        <RangeField label={t("settings.learning.dailyGoal")} value={s.dailyGoalMinutes} min={5} max={240} step={5} unit={` ${t("common.min")}`} onChange={set("dailyGoalMinutes")} />
         <SelectField label={t("settings.learning.hints")} value={s.hintMode} options={opts(HINT_MODES, "learning.hints")} onChange={set("hintMode")} />
         <SelectField label={t("settings.learning.solutions")} value={s.solutionMode} options={opts(SOLUTION_MODES, "learning.solutions")} onChange={set("solutionMode")} />
       </div>
@@ -253,5 +255,27 @@ export default function SettingsPage() {
         onClose={() => setConfirm(null)}
       />
     </section>
+  );
+}
+
+const AVATARS = ["👻", "🧑‍💻", "👩‍💻", "🦊", "🐱", "🐼", "🚀", "⚡", "🌙", "🎧"];
+function ProfileSection() {
+  const { t } = useI18n();
+  const [p, setP] = useProfile();
+  return (
+    <div className="card section" id="s-profile">
+      <h2>{t("profile.title")}</h2>
+      <TextField label={t("profile.name")} value={p.name} onCommit={(name) => setP({ ...p, name: name.trim().slice(0, 40) })} />
+      <div className="field">
+        <div className="field-text"><span>{t("profile.avatar")}</span></div>
+        <div className="row wrap" role="radiogroup" aria-label={t("profile.avatar")}>
+          {AVATARS.map((a) => (
+            <button key={a} type="button" role="radio" aria-checked={p.avatar === a} className={`avatar-pick${p.avatar === a ? " on" : ""}`} onClick={() => setP({ ...p, avatar: a })}>{a}</button>
+          ))}
+        </div>
+      </div>
+      <TextField label={t("profile.goal")} value={p.goal} onCommit={(goal) => setP({ ...p, goal: goal.trim().slice(0, 120) })} />
+      <TextField label={t("profile.bio")} hint={t("profile.note")} value={p.bio} onCommit={(bio) => setP({ ...p, bio: bio.trim().slice(0, 300) })} />
+    </div>
   );
 }

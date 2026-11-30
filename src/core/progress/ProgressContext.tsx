@@ -10,6 +10,8 @@ interface ProgressValue {
   /** Stores a knowledge-check result; returns true when this result newly completes the lesson. */
   recordQuiz: (lessonId: string, score: number) => Promise<boolean>;
   markPracticePassed: (taskId: string) => void;
+  /** Marks a handbook chapter ("hb:<language>:<chapter>") as read. */
+  markChapterRead: (key: string) => void;
   clearAll: () => Promise<void>;
 }
 
@@ -89,12 +91,24 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     [records, save],
   );
 
+  const markChapterRead = useCallback(
+    (key: string) => {
+      if (records.get(key)?.state === "completed") return;
+      const next = mergeProgress(records.get(key), key, { type: "quiz", score: 100, passScore: PASS_SCORE }, Date.now());
+      void save(next).catch((e) => console.error("progress save failed", e));
+    },
+    [records, save],
+  );
+
   const clearAll = useCallback(async () => {
     await storage.clearProgress();
     setRecords(new Map());
   }, [storage]);
 
-  const value = useMemo(() => ({ ready, records, markOpened, recordQuiz, markPracticePassed, clearAll }), [ready, records, markOpened, recordQuiz, markPracticePassed, clearAll]);
+  const value = useMemo(
+    () => ({ ready, records, markOpened, recordQuiz, markPracticePassed, markChapterRead, clearAll }),
+    [ready, records, markOpened, recordQuiz, markPracticePassed, markChapterRead, clearAll],
+  );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 

@@ -1,0 +1,302 @@
+{
+ "module.apistudio.title": [
+  "API studiyası",
+  "API Testing Studio",
+  "API Test Stüdyosu",
+  "Студия тестирования API"
+ ],
+ "module.apistudio.desc": [
+  "REST, GraphQL və WebSocket sorğuları: parametrlər, başlıqlar, autentifikasiya, kolleksiyalar, mühitlər, tarixçə və sənədləşmə.",
+  "REST, GraphQL and WebSocket requests: params, headers, auth, collections, environments, history and docs.",
+  "REST, GraphQL ve WebSocket istekleri: parametreler, başlıklar, kimlik doğrulama, koleksiyonlar.",
+  "REST, GraphQL и WebSocket: параметры, заголовки, авторизация, коллекции, окружения."
+ ],
+ "apistudio.intro": [
+  "Sorğu yaradın, göndərin və cavabı yoxlayın. \"Practice API\" (mock://api) internetsiz işləyir; real HTTPS ünvanlarına da sorğu göndərmək olar — yalnız siz \"Göndər\" basanda.",
+  "Build a request, send it and inspect the response. The \"Practice API\" (mock://api) works offline; real HTTPS URLs work too — only when you press Send.",
+  "İstek oluşturun, gönderin ve yanıtı inceleyin. \"Practice API\" (mock://api) çevrimdışı çalışır.",
+  "Создайте запрос, отправьте и изучите ответ. «Practice API» (mock://api) работает офлайн."
+ ],
+ "apistudio.browserNote": [
+  "Brauzer önizləməsində xarici saytlar CORS səbəbindən bloklana bilər; masaüstü tətbiq sorğunu birbaşa göndərir.",
+  "In the browser preview external sites may be blocked by CORS; the desktop app sends requests directly.",
+  "Tarayıcı önizlemesinde CORS engelleyebilir; masaüstü uygulama doğrudan gönderir.",
+  "В браузерном превью CORS может блокировать запросы; приложение отправляет их напрямую."
+ ],
+ "apistudio.mode.http": [
+  "HTTP / REST / GraphQL",
+  "HTTP / REST / GraphQL",
+  "HTTP / REST / GraphQL",
+  "HTTP / REST / GraphQL"
+ ],
+ "apistudio.mode.ws": [
+  "WebSocket",
+  "WebSocket",
+  "WebSocket",
+  "WebSocket"
+ ],
+ "apistudio.mode.docs": [
+  "Sənədləşmə",
+  "Documentation",
+  "Dokümantasyon",
+  "Документация"
+ ],
+ "apistudio.mode.env": [
+  "Mühitlər",
+  "Environments",
+  "Ortamlar",
+  "Окружения"
+ ],
+ "apistudio.collections": [
+  "Kolleksiyalar",
+  "Collections",
+  "Koleksiyonlar",
+  "Коллекции"
+ ],
+ "apistudio.newCollection": [
+  "Yeni kolleksiya",
+  "New collection",
+  "Yeni koleksiyon",
+  "Новая коллекция"
+ ],
+ "apistudio.saveHere": [
+  "Cari sorğunu bura saxla",
+  "Save current request here",
+  "Geçerli isteği buraya kaydet",
+  "Сохранить текущий запрос сюда"
+ ],
+ "apistudio.history": [
+  "Tarixçə",
+  "History",
+  "Geçmiş",
+  "История"
+ ],
+ "apistudio.method": [
+  "Metod",
+  "Method",
+  "Yöntem",
+  "Метод"
+ ],
+ "apistudio.environment": [
+  "Mühit",
+  "Environment",
+  "Ortam",
+  "Окружение"
+ ],
+ "apistudio.send": [
+  "Göndər",
+  "Send",
+  "Gönder",
+  "Отправить"
+ ],
+ "apistudio.tab.params": [
+  "Parametrlər",
+  "Params",
+  "Parametreler",
+  "Параметры"
+ ],
+ "apistudio.tab.headers": [
+  "Başlıqlar",
+  "Headers",
+  "Başlıklar",
+  "Заголовки"
+ ],
+ "apistudio.tab.auth": [
+  "Autentifikasiya",
+  "Auth",
+  "Kimlik doğrulama",
+  "Авторизация"
+ ],
+ "apistudio.tab.body": [
+  "Gövdə",
+  "Body",
+  "Gövde",
+  "Тело"
+ ],
+ "apistudio.tab.docs": [
+  "Təsvir",
+  "Description",
+  "Açıklama",
+  "Описание"
+ ],
+ "apistudio.rtab.body": [
+  "Cavab gövdəsi",
+  "Response body",
+  "Yanıt gövdesi",
+  "Тело ответа"
+ ],
+ "apistudio.rtab.headers": [
+  "Cavab başlıqları",
+  "Response headers",
+  "Yanıt başlıkları",
+  "Заголовки ответа"
+ ],
+ "apistudio.rtab.lifecycle": [
+  "Sorğunun həyat dövrü",
+  "Request lifecycle",
+  "İstek yaşam döngüsü",
+  "Жизненный цикл запроса"
+ ],
+ "apistudio.noResponse": [
+  "Cavab burada görünəcək. \"Göndər\" düyməsini basın.",
+  "The response will appear here. Press Send.",
+  "Yanıt burada görünecek. Gönder'e basın.",
+  "Ответ появится здесь. Нажмите «Отправить»."
+ ],
+ "apistudio.badJson": [
+  "JSON gövdəsi səhvdir",
+  "The JSON body is invalid",
+  "JSON gövdesi geçersiz",
+  "Неверное тело JSON"
+ ],
+ "apistudio.importFailed": [
+  "İdxal alınmadı",
+  "Import failed",
+  "İçe aktarma başarısız",
+  "Импорт не удался"
+ ],
+ "apistudio.enabled": [
+  "Aktiv",
+  "Enabled",
+  "Etkin",
+  "Включено"
+ ],
+ "apistudio.authType": [
+  "Növ",
+  "Type",
+  "Tür",
+  "Тип"
+ ],
+ "apistudio.authNote": [
+  "Gizli açarları yalnız test mühitləri üçün istifadə edin; kolleksiyalar bu cihazda açıq mətn kimi saxlanılır.",
+  "Only use test credentials here; collections are stored as plain text on this device.",
+  "Yalnızca test kimlik bilgileri kullanın; koleksiyonlar düz metin olarak saklanır.",
+  "Используйте только тестовые ключи: коллекции хранятся открытым текстом."
+ ],
+ "apistudio.docPlaceholder": [
+  "Bu endpoint nə edir? Sənədləşmədə görünəcək.",
+  "What does this endpoint do? Shown in the documentation.",
+  "Bu uç nokta ne yapar?",
+  "Что делает этот эндпоинт?"
+ ],
+ "apistudio.statusClass.1": [
+  "Məlumat",
+  "Informational",
+  "Bilgi",
+  "Информация"
+ ],
+ "apistudio.statusClass.2": [
+  "Uğurlu",
+  "Success",
+  "Başarılı",
+  "Успех"
+ ],
+ "apistudio.statusClass.3": [
+  "Yönləndirmə",
+  "Redirect",
+  "Yönlendirme",
+  "Перенаправление"
+ ],
+ "apistudio.statusClass.4": [
+  "Müştəri xətası",
+  "Client error",
+  "İstemci hatası",
+  "Ошибка клиента"
+ ],
+ "apistudio.statusClass.5": [
+  "Server xətası",
+  "Server error",
+  "Sunucu hatası",
+  "Ошибка сервера"
+ ],
+ "apistudio.life.prepare": [
+  "Hazırlıq",
+  "Prepare",
+  "Hazırlık",
+  "Подготовка"
+ ],
+ "apistudio.life.connect": [
+  "DNS + TCP + TLS",
+  "DNS + TCP + TLS",
+  "DNS + TCP + TLS",
+  "DNS + TCP + TLS"
+ ],
+ "apistudio.life.send": [
+  "Sorğu göndərildi",
+  "Request sent",
+  "İstek gönderildi",
+  "Запрос отправлен"
+ ],
+ "apistudio.life.wait": [
+  "Server emal edir",
+  "Server processing",
+  "Sunucu işliyor",
+  "Сервер обрабатывает"
+ ],
+ "apistudio.life.download": [
+  "Cavab yüklənir",
+  "Downloading",
+  "İndiriliyor",
+  "Загрузка ответа"
+ ],
+ "apistudio.life.done": [
+  "Hazır",
+  "Done",
+  "Tamam",
+  "Готово"
+ ],
+ "apistudio.lifeNumbers": [
+  "İlk bayta qədər: {ttfb} ms · yükləmə: {dl} ms · cəmi {total} ms",
+  "Time to first byte: {ttfb} ms · download: {dl} ms · total {total} ms",
+  "İlk bayta kadar: {ttfb} ms · indirme: {dl} ms · toplam {total} ms",
+  "До первого байта: {ttfb} мс · загрузка: {dl} мс · всего {total} мс"
+ ],
+ "apistudio.lifeExplain": [
+  "Brauzer əvvəlcə ünvanı tapır (DNS), bağlantı açır (TCP) və şifrələyir (TLS), sonra sorğunu göndərir. \"İlk bayta qədər\" vaxta bağlantı və server emalı daxildir.",
+  "The client resolves the name (DNS), opens a connection (TCP) and encrypts it (TLS), then sends the request. Time to first byte includes connecting and server processing.",
+  "İstemci adı çözer (DNS), bağlantı açar (TCP), şifreler (TLS) ve isteği gönderir.",
+  "Клиент находит адрес (DNS), открывает соединение (TCP), шифрует его (TLS) и отправляет запрос."
+ ],
+ "apistudio.active": [
+  "Aktiv",
+  "Active",
+  "Etkin",
+  "Активно"
+ ],
+ "apistudio.envHelp": [
+  "URL, başlıq və gövdədə {v} yazın — dəyər buradan götürüləcək. /login cavabındakı token avtomatik {tk} dəyişəninə yazılır.",
+  "Write {v} in the URL, headers or body — the value comes from here. A token from a /login response is stored in {tk} automatically.",
+  "URL, başlık ve gövdede {v} yazın — değer buradan gelir. /login yanıtındaki token otomatik olarak {tk} içine yazılır.",
+  "Пишите {v} в URL, заголовках или теле — значение берётся отсюда. Токен из ответа /login автоматически сохраняется в {tk}."
+ ],
+ "apistudio.newEnv": [
+  "Yeni mühit",
+  "New environment",
+  "Yeni ortam",
+  "Новое окружение"
+ ],
+ "apistudio.connect": [
+  "Qoşul",
+  "Connect",
+  "Bağlan",
+  "Подключиться"
+ ],
+ "apistudio.disconnect": [
+  "Ayrıl",
+  "Disconnect",
+  "Bağlantıyı kes",
+  "Отключиться"
+ ],
+ "apistudio.message": [
+  "Mesaj",
+  "Message",
+  "Mesaj",
+  "Сообщение"
+ ],
+ "apistudio.wsHelp": [
+  "mock://echo yerli exo serveridir. Real serverlər üçün ws:// və ya wss:// yazın.",
+  "mock://echo is a local echo server. Use ws:// or wss:// for real servers.",
+  "mock://echo yerel bir yankı sunucusudur.",
+  "mock://echo — локальный эхо-сервер."
+ ]
+}

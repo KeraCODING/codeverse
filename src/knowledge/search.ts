@@ -16,12 +16,13 @@ import { SECURITY_TOPICS } from "../content/security";
 import { PROJECT_GUIDES } from "../content/projectGuides";
 import { CHALLENGES, DEBUG_TASKS } from "../content/practice";
 import { VISUAL_TOPICS } from "../modules/visual/topics";
+import { HANDBOOKS } from "../content/handbookIndex";
 
 // Lesson bodies are indexed too, so a word that only appears inside a lesson still finds it.
 // This module is a lazy chunk (Search page / command palette), so the app's startup is unaffected.
 const LESSON_BODIES = import.meta.glob<Lesson>("../content/lessons/*.ts", { import: "default", eager: true });
 
-export type DocType = "language" | "lesson" | "term" | "technology" | "field" | "error" | "comparison" | "cheatsheet" | "git" | "security" | "visual" | "task" | "project";
+export type DocType = "language" | "lesson" | "term" | "technology" | "field" | "error" | "comparison" | "cheatsheet" | "git" | "security" | "visual" | "task" | "project" | "handbook";
 
 export interface SearchDoc {
   key: string; // stable id, used for favorites
@@ -91,6 +92,14 @@ export function getIndex(): SearchDoc[] {
     push({ key: `task:${task.id}`, type: "task", title: task.title, subtitle: task.task, href: `#/interactive/debug/${task.id}`, tags: [task.lang], body: all(task.task) + " " + all(task.why) });
   for (const g of PROJECT_GUIDES)
     push({ key: `project:${g.id}`, type: "project", title: g.title, subtitle: g.tech.join(", "), href: `#/projects/guide/${g.id}`, tags: [], body: JSON.stringify(g) });
+  for (const hb of Object.values(HANDBOOKS)) {
+    const lang = LANGUAGES.find((x) => x.id === hb.language);
+    for (const c of hb.chapters)
+      push({
+        key: `handbook:${hb.language}:${c.id}`, type: "handbook", title: c.title, subtitle: lang?.name, href: `#/languages/${hb.language}/handbook/${c.id}`, tags: [hb.language],
+        extraTitle: lang?.name, body: [all(c.simple), ...c.points.map(all), c.code, all(c.tip)].join(" "),
+      });
+  }
   cached = docs;
   return docs;
 }
@@ -118,7 +127,7 @@ export interface SearchHit {
   fuzzy: boolean;
 }
 
-const TYPE_BOOST: Record<DocType, number> = { term: 6, lesson: 5, language: 4, error: 3, cheatsheet: 3, task: 3, comparison: 2, technology: 2, git: 2, visual: 2, security: 2, project: 2, field: 1 };
+const TYPE_BOOST: Record<DocType, number> = { term: 6, lesson: 5, language: 4, error: 3, cheatsheet: 3, task: 3, handbook: 4, comparison: 2, technology: 2, git: 2, visual: 2, security: 2, project: 2, field: 1 };
 
 /** Scores every document. Exact > prefix > word > substring > body > fuzzy (typo). */
 export function search(query: string, opts: { type?: DocType | "all"; limit?: number } = {}): SearchHit[] {

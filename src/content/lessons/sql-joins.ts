@@ -1,7 +1,7 @@
 import type { Lesson } from "../types";
 
 // Examples use the practice database:
-// users(id, name, city, age): (1, Aysel, Baku, 24), (2, Murad, Ganja, 31), (3, Leyla, Baku, 19), (4, Elvin, Shaki, NULL)
+// users(id, name, city, age): (1, Alice, Baku, 24), (2, Mason, Ganja, 31), (3, Laura, Baku, 19), (4, Ethan, Shaki, NULL)
 // orders(id, user_id, product, amount): (1, 1, Notebook, 12.5), (2, 1, Pen, 2), (3, 2, Backpack, 45), (4, 3, Notebook, 12.5)
 const lesson: Lesson = {
   id: "sql-joins",
@@ -47,7 +47,7 @@ const lesson: Lesson = {
         { az: "Hər sifarişin `user_id`-si ilə uyğun istifadəçini tapırıq.", en: "Find the matching user for each order's `user_id`." },
         { az: "Sifariş nömrəsinə görə sıra.", en: "In order-number order." },
       ],
-      output: "name  | product\nAysel | Notebook\nAysel | Pen\nMurad | Backpack\nLeyla | Notebook",
+      output: "name  | product\nAlice | Notebook\nAlice | Pen\nMason | Backpack\nLaura | Notebook",
     },
     {
       title: { az: "Orta nümunə: LEFT JOIN — heç nə almayanlar", en: "Intermediate example: LEFT JOIN — people with no orders" },
@@ -57,9 +57,9 @@ const lesson: Lesson = {
         { az: "Ad və məhsul.", en: "Name and product." },
         { az: "Bu dəfə istifadəçilərdən başlayırıq.", en: "This time we start from the users." },
         { az: "`LEFT JOIN` soldakı (users) bütün sətirləri saxlayır; uyğun sifariş yoxdursa, sifariş sütunları NULL olur.", en: "`LEFT JOIN` keeps every row on the left (users); with no matching order, the order columns are NULL." },
-        { az: "Yalnız sifarişi olmayanları saxlayırıq: Elvin.", en: "Keep only the users without an order: Elvin." },
+        { az: "Yalnız sifarişi olmayanları saxlayırıq: Ethan.", en: "Keep only the users without an order: Ethan." },
       ],
-      output: "name  | product\nElvin | NULL",
+      output: "name  | product\nEthan | NULL",
     },
     {
       title: { az: "Real nümunə: hər müştərinin xərci", en: "Real-world example: what each customer spent" },
@@ -72,7 +72,7 @@ const lesson: Lesson = {
         { az: "Hər istifadəçi üçün bir sətir.", en: "One row per user." },
         { az: "Ən çox xərcləyən birinci; NULL (heç nə almayan) sonda qalır.", en: "Biggest spender first; NULL (bought nothing) ends up last." },
       ],
-      output: "name  | orders | total\nMurad | 1      | 45\nAysel | 2      | 14.5\nLeyla | 1      | 12.5\nElvin | 0      | NULL",
+      output: "name  | orders | total\nMason | 1      | 45\nAlice | 2      | 14.5\nLaura | 1      | 12.5\nEthan | 0      | NULL",
     },
   ],
   mistakes: [
@@ -96,7 +96,7 @@ const lesson: Lesson = {
     },
     {
       title: { az: "LEFT JOIN-u WHERE ilə INNER JOIN-a çevirmək", en: "Turning a LEFT JOIN into an INNER JOIN with WHERE" },
-      wrong: "SELECT u.name, o.product FROM users u\nLEFT JOIN orders o ON o.user_id = u.id\nWHERE o.amount > 10; -- Elvin disappears",
+      wrong: "SELECT u.name, o.product FROM users u\nLEFT JOIN orders o ON o.user_id = u.id\nWHERE o.amount > 10; -- Ethan disappears",
       right: "SELECT u.name, o.product FROM users u\nLEFT JOIN orders o ON o.user_id = u.id AND o.amount > 10;",
       why: {
         az: "`WHERE` NULL sətirləri atır. Sağ cədvəl üçün şərti `ON`-a köçürsəniz, bütün istifadəçilər qalır.",
@@ -116,7 +116,7 @@ const lesson: Lesson = {
     ],
     solution: "SELECT o.product, u.name\nFROM orders o\nJOIN users u ON u.id = o.user_id\nWHERE o.amount > 10\nORDER BY o.amount DESC, u.name;",
     lang: "sql",
-    check: { expected: "product  | name\nBackpack | Murad\nNotebook | Aysel\nNotebook | Leyla", starter: "SELECT o.product, u.name\nFROM orders o\n" },
+    check: { expected: "product  | name\nBackpack | Mason\nNotebook | Alice\nNotebook | Laura", starter: "SELECT o.product, u.name\nFROM orders o\n" },
   },
   quiz: [
     {

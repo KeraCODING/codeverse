@@ -1,0 +1,100 @@
+/* Shared styles for the interactive labs (visualisers, simulators, studios). */
+
+/* ---------- step player ---------- */
+.player-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 0; }
+.player-bar .btn { min-width: 36px; }
+.player-speed { display: inline-flex; align-items: center; gap: 6px; }
+.player-speed select { width: auto; font: inherit; background: var(--bg-2); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius); padding: 3px 6px; }
+.player-scrub { flex: 1 1 140px; min-width: 120px; accent-color: var(--accent); }
+.player-count { min-width: 70px; text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ---------- pan / zoom canvas ---------- */
+.panzoom { position: relative; border: 1px solid var(--border); border-radius: var(--radius-lg, 10px); background: var(--bg-2); overflow: hidden; }
+.panzoom svg { display: block; width: 100%; height: auto; cursor: grab; touch-action: none; user-select: none; }
+.panzoom svg:active { cursor: grabbing; }
+.panzoom-tools { position: absolute; top: 8px; right: 8px; display: flex; gap: 4px; z-index: 1; }
+.panzoom-tools .icon-btn { width: 30px; height: 30px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); color: var(--text); font-size: 16px; line-height: 1; }
+
+/* ---------- lab layout helpers ---------- */
+.lab-grid { display: grid; gap: var(--gap); grid-template-columns: minmax(0, 1.6fr) minmax(260px, 1fr); align-items: start; }
+.lab-grid-3 { display: grid; gap: var(--gap); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.lab-grid-2 { display: grid; gap: var(--gap); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 1100px) { .lab-grid, .lab-grid-3 { grid-template-columns: 1fr; } }
+@media (max-width: 800px) { .lab-grid-2 { grid-template-columns: 1fr; } }
+.lab-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0 12px; }
+.lab-toolbar input[type="text"], .lab-toolbar input:not([type]), .lab-toolbar select, .lab-input, .lab-select {
+  font: inherit; background: var(--bg-2); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius); padding: 6px 8px;
+}
+.lab-input:focus, .lab-select:focus, .lab-toolbar input:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+.lab-textarea { width: 100%; min-height: 160px; font-family: var(--code-font); font-size: var(--code-font-size); background: var(--bg-2); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px; resize: vertical; tab-size: 2; }
+.lab-section-title { font-size: 0.8em; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 14px 0 6px; }
+.lab-stat-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.lab-stat { background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 6px 10px; min-width: 90px; }
+.lab-stat b, .lab-stat strong { display: block; font-size: 1.15em; font-variant-numeric: tabular-nums; }
+.lab-stat span { font-size: 0.8em; color: var(--muted); }
+.lab-explain { border-left: 3px solid var(--accent); background: var(--bg-2); padding: 8px 12px; border-radius: 0 var(--radius) var(--radius) 0; min-height: 2.6em; }
+.lab-pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 0.78em; border: 1px solid var(--border); color: var(--text-2); background: var(--bg-2); }
+.lab-pill.ok { color: var(--success); border-color: var(--success); }
+.lab-pill.bad { color: var(--error); border-color: var(--error); }
+.lab-pill.warn { color: var(--warning); border-color: var(--warning); }
+.lab-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.lab-list-btn { width: 100%; text-align: left; font: inherit; color: var(--text); background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 8px 10px; cursor: pointer; display: flex; gap: 8px; align-items: center; justify-content: space-between; }
+.lab-list-btn:hover { border-color: var(--accent); }
+.lab-list-btn[aria-current="true"], .lab-list-btn[aria-pressed="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, var(--bg-2)); }
+.lab-table { width: 100%; border-collapse: collapse; font-size: 0.92em; }
+.lab-table th, .lab-table td { border-bottom: 1px solid var(--border); padding: 5px 8px; text-align: left; vertical-align: top; }
+.lab-table th { color: var(--muted); font-weight: 600; font-size: 0.85em; }
+.lab-table code { font-size: 0.95em; }
+.lab-scroll { overflow: auto; max-height: 420px; }
+.lab-mono { font-family: var(--code-font); font-size: var(--code-font-size); white-space: pre-wrap; }
+.lab-feedback { margin-top: 8px; padding: 8px 12px; border-radius: var(--radius); border: 1px solid var(--border); }
+.lab-feedback.ok { border-color: var(--success); background: color-mix(in srgb, var(--success) 12%, transparent); }
+.lab-feedback.bad { border-color: var(--error); background: color-mix(in srgb, var(--error) 12%, transparent); }
+
+/* ---------- code view with current-line highlight ---------- */
+.trace-code { font-family: var(--code-font); font-size: calc(var(--code-font-size) - 1px); background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 8px 0; margin: 0; overflow: auto; }
+.trace-code div { padding: 0 12px; white-space: pre; border-left: 3px solid transparent; }
+.trace-code div[data-active="true"] { background: color-mix(in srgb, var(--accent) 22%, transparent); border-left-color: var(--accent); }
+.trace-code div[data-error="true"] { background: color-mix(in srgb, var(--error) 22%, transparent); border-left-color: var(--error); }
+.trace-code .ln { display: inline-block; width: 2.2em; color: var(--muted); user-select: none; }
+
+/* ---------- "hologram" surfaces: dark, layered, subtle glow, still readable ---------- */
+.holo {
+  --holo-bg: #0b1018; --holo-line: #2a3b52; --holo-glow: #6fb3ff; --holo-text: #dbe7f5; --holo-dim: #8aa0b8;
+  --holo-a: #6fb3ff; --holo-b: #7fe0c4; --holo-c: #e2b86b; --holo-d: #d68aa8; --holo-e: #a99bf0;
+  background: radial-gradient(1200px 600px at 20% 0%, #13203300, #0e1726 60%), var(--holo-bg);
+  color: var(--holo-text); border-color: #1d2a3b;
+}
+.holo text { fill: var(--holo-text); }
+.holo .holo-dim { fill: var(--holo-dim); }
+.holo .holo-node { fill: #0f1a29; stroke: var(--holo-line); stroke-width: 1.2; transition: stroke var(--dur), fill var(--dur); }
+.holo .holo-node.on { stroke: var(--holo-glow); fill: #12233a; filter: drop-shadow(0 0 6px #6fb3ff66); }
+.holo .holo-edge { stroke: var(--holo-line); stroke-width: 1.2; fill: none; }
+.holo .holo-edge.on { stroke: var(--holo-glow); stroke-width: 2; }
+.holo .holo-flow { stroke-dasharray: 6 8; animation: holo-dash 1.2s linear infinite; }
+@keyframes holo-dash { to { stroke-dashoffset: -28; } }
+@media (prefers-reduced-motion: reduce) { .holo .holo-flow { animation: none; } }
+[data-motion="reduced"] .holo .holo-flow { animation: none; }
+.holo .panzoom-tools .icon-btn { background: #101a28; border-color: #23324a; color: var(--holo-text); }
+
+/* ---------- generic SVG graph pieces ---------- */
+.g-node { cursor: pointer; }
+.g-node rect, .g-node circle { fill: var(--card); stroke: var(--border); stroke-width: 1.2; }
+.g-node text { fill: var(--text); font-size: 12px; pointer-events: none; }
+.g-node.sel rect, .g-node.sel circle { stroke: var(--accent); stroke-width: 2.5; }
+.g-node.dim { opacity: 0.25; }
+.g-node.done rect, .g-node.done circle { stroke: var(--success); }
+.g-node.cycle rect, .g-node.cycle circle { stroke: var(--error); }
+.g-node:focus-visible { outline: none; }
+.g-node:focus-visible rect, .g-node:focus-visible circle { stroke: var(--accent); stroke-width: 3; }
+.g-edge { stroke: var(--border); stroke-width: 1.3; fill: none; }
+.g-edge.hi { stroke: var(--accent); stroke-width: 2.2; }
+.g-edge.cycle { stroke: var(--error); }
+.g-edge.dim { opacity: 0.15; }
+.g-label { font-size: 10px; fill: var(--muted); }
+.holo .g-node text, .holo svg text { fill: var(--holo-text); }
+.holo .g-node text.holo-dim, .holo svg text.holo-dim { fill: var(--holo-dim); }
+.grow { flex: 1 1 auto; }
+.center { text-align: center; }
+.btn.small { padding: 3px 9px; font-size: 12px; min-height: 0; }
+ul.tile-grid { list-style: none; padding: 0; }

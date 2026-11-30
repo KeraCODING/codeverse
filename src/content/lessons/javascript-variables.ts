@@ -25,13 +25,13 @@ const lesson: Lesson = {
     },
   },
   syntax: {
-    code: 'const name = "Aysel";',
+    code: 'const name = "Alice";',
     lang: "javascript",
     parts: [
       { token: "const", role: { az: "Elan açar sözü. Bu ad başqa dəyərə yenidən mənimsədilə bilməz.", en: "Declaration keyword. The name cannot be reassigned to another value." } },
       { token: "name", role: { az: "Dəyişənin adı. Hərf, `_` və ya `$` ilə başlamalıdır; böyük-kiçik hərf fərqlənir.", en: "The variable name. It must start with a letter, `_` or `$`; it is case-sensitive." } },
       { token: "=", role: { az: "Mənimsətmə operatoru.", en: "The assignment operator." } },
-      { token: '"Aysel"', role: { az: "Dəyər — sətir (string). Tək dırnaq, cüt dırnaq və ya `` ` `` istifadə oluna bilər.", en: "The value — a string. Single quotes, double quotes or backticks can be used." } },
+      { token: '"Alice"', role: { az: "Dəyər — sətir (string). Tək dırnaq, cüt dırnaq və ya `` ` `` istifadə oluna bilər.", en: "The value — a string. Single quotes, double quotes or backticks can be used." } },
       { token: ";", role: { az: "Nöqtəli vergül ifadənin sonunu bildirir. Çox vaxt avtomatik əlavə olunur, amma yazmaq tövsiyə olunur.", en: "The semicolon ends the statement. It is often inserted automatically, but writing it is recommended." } },
     ],
   },
@@ -65,14 +65,14 @@ const lesson: Lesson = {
     {
       title: { az: "Real nümunə: şablon sətir ilə salamlama", en: "Real-world example: greeting with a template literal" },
       lang: "javascript",
-      code: 'const user = "Aysel";\nconst unread = 3;\nconst text = `Salam, ${user}! ${unread} yeni mesajın var.`;\nconsole.log(text);',
+      code: 'const user = "Alice";\nconst unread = 3;\nconst text = `Salam, ${user}! ${unread} yeni mesajın var.`;\nconsole.log(text);',
       lines: [
         { az: "İstifadəçinin adı dəyişməyəcək, ona görə `const`.", en: "The user's name will not change, so `const`." },
         { az: "Oxunmamış mesajların sayı.", en: "The number of unread messages." },
         { az: "Şablon sətir (template literal) `` ` `` işarəsi ilə yazılır; `${...}` içindəki ifadə mətnə qoyulur.", en: "A template literal uses backticks; the expression inside `${...}` is inserted into the text." },
         { az: "Hazır mətni çıxarır.", en: "Prints the finished text." },
       ],
-      output: "Salam, Aysel! 3 yeni mesajın var.",
+      output: "Salam, Alice! 3 yeni mesajın var.",
     },
   ],
   mistakes: [
@@ -96,8 +96,8 @@ const lesson: Lesson = {
     },
     {
       title: { az: "`const` obyekti tamamilə dəyişməz sanmaq", en: "Thinking a `const` object is fully immutable" },
-      wrong: '// "const means the object cannot change"\nconst user = { name: "Ali" };',
-      right: 'const user = { name: "Ali" };\nuser.name = "Aysel"; // allowed\n// user = {};        // TypeError',
+      wrong: '// "const means the object cannot change"\nconst user = { name: "Mike" };',
+      right: 'const user = { name: "Mike" };\nuser.name = "Alice"; // allowed\n// user = {};        // TypeError',
       why: {
         az: "`const` yalnız adın başqa dəyərə bağlanmasını qadağan edir. Obyektin daxili xassələri dəyişdirilə bilər.",
         en: "`const` only prevents binding the name to another value. The object's properties can still be changed.",

@@ -86,9 +86,10 @@ describe("lessons", () => {
 });
 
 describe("content helpers", () => {
-  it("falls back from the preferred locale to az, then en", () => {
-    expect(contentChain("ru")).toEqual(["ru", "az", "en"]);
-    expect(pick({ en: "E", az: "A" }, contentChain("ru"))).toBe("A");
+  it("falls back from the preferred locale (tr → az → en, ru → en → az)", () => {
+    expect(contentChain("ru")).toEqual(["ru", "en", "az"]);
+    expect(contentChain("tr")).toEqual(["tr", "az", "en"]);
+    expect(pick({ en: "E", az: "A" }, contentChain("ru"))).toBe("E");
     expect(pick({ en: "E" }, contentChain("tr"))).toBe("E");
     expect(pick({ ru: "R", az: "A" }, contentChain("ru"))).toBe("R");
   });
@@ -141,6 +142,15 @@ describe("simple explanations", () => {
       const l = (await loadLesson(meta.id))!;
       expect(l.simple.az && l.simple.en, l.id).toBeTruthy();
       expect(l.simple.az!.length, l.id).toBeGreaterThan(120);
+    }
+  });
+});
+
+describe("development fields", () => {
+  it("every field has a roadmap in az and en", () => {
+    for (const f of FIELDS) {
+      expect(f.roadmap?.length ?? 0, f.id).toBeGreaterThanOrEqual(6);
+      for (const step of f.roadmap!) expect(step.az && step.en, f.id).toBeTruthy();
     }
   });
 });

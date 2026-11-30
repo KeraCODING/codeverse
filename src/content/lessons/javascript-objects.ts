@@ -7,13 +7,13 @@ const lesson: Lesson = {
   level: "beginner",
   title: { az: "Obyektlər (object)", en: "Objects" },
   simple: {
-    az: "Obyekt şəxsiyyət vəsiqəsinə bənzəyir: bir insan haqqında məlumat bir kartda, hər biri öz başlığı altında yazılıb (`name: \"Aysel\"`, `age: 24`). Massivdən fərqli olaraq lazım olanı nömrə ilə yox, başlıqla tapırsınız: `user.name`.",
-    en: "An object is like an ID card: all the facts about one person are on one card, each under its own heading (`name: \"Aysel\"`, `age: 24`). Unlike an array, you find what you need by its heading, not by a number: `user.name`.",
+    az: "Obyekt şəxsiyyət vəsiqəsinə bənzəyir: bir insan haqqında məlumat bir kartda, hər biri öz başlığı altında yazılıb (`name: \"Alice\"`, `age: 24`). Massivdən fərqli olaraq lazım olanı nömrə ilə yox, başlıqla tapırsınız: `user.name`.",
+    en: "An object is like an ID card: all the facts about one person are on one card, each under its own heading (`name: \"Alice\"`, `age: 24`). Unlike an array, you find what you need by its heading, not by a number: `user.name`.",
   },
   intro: {
     what: {
-      az: "Obyekt — açar–dəyər cütlərindən ibarət məlumat quruluşudur: `{ name: \"Aysel\", age: 24 }`. Hər açar (xüsusiyyət, property) bir dəyərə bağlanır.",
-      en: "An object is a data structure made of key–value pairs: `{ name: \"Aysel\", age: 24 }`. Each key (a property) is bound to a value.",
+      az: "Obyekt — açar–dəyər cütlərindən ibarət məlumat quruluşudur: `{ name: \"Alice\", age: 24 }`. Hər açar (xüsusiyyət, property) bir dəyərə bağlanır.",
+      en: "An object is a data structure made of key–value pairs: `{ name: \"Alice\", age: 24 }`. Each key (a property) is bound to a value.",
     },
     why: {
       az: "Bir şeyi təsvir edən bütün məlumatı (istifadəçi, məhsul, sifariş) bir yerdə və adlarla saxlamağa imkan verir. Massiv sıraya görə, obyekt ada görə işləyir.",
@@ -25,11 +25,11 @@ const lesson: Lesson = {
     },
   },
   syntax: {
-    code: 'const user = { name: "Aysel", age: 24 };\nconsole.log(user.name);',
+    code: 'const user = { name: "Alice", age: 24 };\nconsole.log(user.name);',
     lang: "javascript",
     parts: [
       { token: "{ }", role: { az: "Obyekt literalı: obyekti birbaşa yaradır.", en: "An object literal: creates the object directly." } },
-      { token: "name: \"Aysel\"", role: { az: "Xüsusiyyət: soldakı açar, iki nöqtədən sonra isə dəyər.", en: "A property: the key on the left, the value after the colon." } },
+      { token: "name: \"Alice\"", role: { az: "Xüsusiyyət: soldakı açar, iki nöqtədən sonra isə dəyər.", en: "A property: the key on the left, the value after the colon." } },
       { token: ",", role: { az: "Xüsusiyyətləri bir-birindən ayırır.", en: "Separates properties from each other." } },
       { token: "user.name", role: { az: "Nöqtə ilə xüsusiyyətin dəyərini oxumaq.", en: "Reading a property's value with a dot." } },
     ],
@@ -133,7 +133,7 @@ const lesson: Lesson = {
     {
       kind: "predict",
       prompt: { az: "Konsolda nə görünəcək?", en: "What will appear in the console?" },
-      code: 'const user = { name: "Leyla" };\nconsole.log(user.age);',
+      code: 'const user = { name: "Laura" };\nconsole.log(user.age);',
       lang: "javascript",
       options: ["null", "undefined", "ReferenceError"],
       answer: 1,

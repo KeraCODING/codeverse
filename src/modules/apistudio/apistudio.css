@@ -1,0 +1,26 @@
+.api-layout { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: var(--gap); align-items: start; }
+@media (max-width: 1000px) { .api-layout { grid-template-columns: 1fr; } }
+.api-side { max-height: 80vh; overflow: auto; }
+.api-item { display: flex; gap: 4px; align-items: center; }
+.api-item .lab-list-btn { flex: 1; min-width: 0; }
+.api-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.api-m { font-family: var(--code-font); font-size: 10.5px; font-weight: 700; min-width: 46px; }
+.m-GET { color: var(--success); } .m-POST { color: var(--warning); } .m-PUT, .m-PATCH { color: var(--accent); } .m-DELETE { color: var(--error); }
+.api-reqname { font-weight: 600; margin-bottom: 8px; width: 100%; }
+.api-line { display: flex; gap: 6px; flex-wrap: wrap; }
+.api-url { flex: 1 1 280px; min-width: 0; }
+.api-resolved { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin: 6px 0; }
+.api-status { gap: 10px; align-items: center; margin-bottom: 8px; }
+.api-body { background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px; max-height: 420px; overflow: auto; margin-top: 8px; }
+.api-life { margin-top: 10px; }
+.api-life-steps { display: flex; flex-wrap: wrap; gap: 6px; }
+.api-life-step { padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg-2); font-size: 12px; color: var(--muted); transition: all var(--dur-slow); }
+.api-life-step.on { border-color: var(--success); color: var(--text); background: color-mix(in srgb, var(--success) 14%, var(--bg-2)); }
+.api-life-step.fail { border-color: var(--error); color: var(--error); }
+.api-life-step.pulse { border-color: var(--accent); }
+.api-life-bar { display: flex; height: 12px; border-radius: 6px; overflow: hidden; background: var(--border); margin: 10px 0 4px; }
+.api-life-bar .w { background: var(--warning); }
+.api-life-bar .d { background: var(--success); }
+.api-ws-log { height: 280px; overflow: auto; background: #0c0f14; color: #d6dde6; border-radius: var(--radius); padding: 8px 10px; margin: 8px 0; font-family: var(--code-font); font-size: 12.5px; }
+.api-ws.in { color: #7fe0c4; } .api-ws.out { color: #e2b86b; } .api-ws.sys { color: #8aa0b8; }
+.api-line .lab-select { flex: 0 0 auto; width: auto; }

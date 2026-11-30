@@ -1,0 +1,734 @@
+{
+ "module.knowledge.title": [
+  "Bilik qrafı",
+  "Knowledge graph",
+  "Bilgi grafiği",
+  "Граф знаний"
+ ],
+ "module.knowledge.desc": [
+  "Mövzular arasındakı əlaqələr, ön şərtlər və öyrənmə yolları",
+  "How topics connect: prerequisites and learning paths",
+  "Konular arası bağlantılar, ön koşullar ve öğrenme yolları",
+  "Связи между темами, предпосылки и пути обучения"
+ ],
+ "module.galaxy.title": [
+  "Texnologiya qalaktikası",
+  "Technology galaxy",
+  "Teknoloji galaksisi",
+  "Галактика технологий"
+ ],
+ "module.galaxy.desc": [
+  "Proqramlaşdırma dünyasını kosmik xəritə kimi kəşf et",
+  "Explore the programming world as a star map",
+  "Programlama dünyasını bir yıldız haritası gibi keşfet",
+  "Исследуйте мир программирования как звёздную карту"
+ ],
+ "module.archviz.title": [
+  "Arxitektura vizualizatoru",
+  "Architecture visualizer",
+  "Mimari görselleştirici",
+  "Визуализатор архитектуры"
+ ],
+ "module.archviz.desc": [
+  "Layihə qovluğunu təhlil et: asılılıqlar, qatlar, dövrlər",
+  "Analyse a project folder: dependencies, layers, cycles",
+  "Proje klasörünü analiz et: bağımlılıklar, katmanlar, döngüler",
+  "Анализ папки проекта: зависимости, слои, циклы"
+ ],
+ "module.archbuilder.title": [
+  "Canlı arxitektura qurucusu",
+  "Live architecture builder",
+  "Canlı mimari kurucu",
+  "Конструктор архитектуры"
+ ],
+ "module.archbuilder.desc": [
+  "Sistem dizaynını sürüklə-burax ilə qur və yoxla",
+  "Design and review systems with drag and drop",
+  "Sistem tasarımını sürükle-bırak ile kur ve incele",
+  "Проектируйте и проверяйте системы перетаскиванием"
+ ],
+ "knowledge.intro": [
+  "Hər düyün bir mövzudur. Ox ön şərti göstərir: əvvəl onu öyrən. Mövzu seç — nə lazım olduğunu, nəyi açdığını və öyrənmə yolunu gör.",
+  "Each node is a topic. An arrow means prerequisite: learn that first. Pick a topic to see what it needs, what it unlocks and a learning path.",
+  "Her düğüm bir konudur. Ok ön koşulu gösterir: önce onu öğren. Bir konu seç — neye ihtiyaç duyduğunu, neyi açtığını ve öğrenme yolunu gör.",
+  "Каждый узел — тема. Стрелка означает предпосылку: сначала изучите её. Выберите тему, чтобы увидеть, что ей нужно, что она открывает и путь обучения."
+ ],
+ "knowledge.summary": [
+  "{done} / {total} mövzu öyrənilib",
+  "{done} / {total} topics learned",
+  "{done} / {total} konu öğrenildi",
+  "Изучено тем: {done} / {total}"
+ ],
+ "knowledge.area": [
+  "Sahə",
+  "Area",
+  "Alan",
+  "Область"
+ ],
+ "knowledge.kind.concept": [
+  "Anlayış",
+  "Concept",
+  "Kavram",
+  "Концепция"
+ ],
+ "knowledge.kind.language": [
+  "Dil",
+  "Language",
+  "Dil",
+  "Язык"
+ ],
+ "knowledge.kind.technology": [
+  "Texnologiya",
+  "Technology",
+  "Teknoloji",
+  "Технология"
+ ],
+ "knowledge.kind.field": [
+  "İnkişaf sahəsi",
+  "Field",
+  "Geliştirme alanı",
+  "Направление"
+ ],
+ "knowledge.galaxy.foundations": [
+  "Əsaslar",
+  "Foundations",
+  "Temeller",
+  "Основы"
+ ],
+ "knowledge.galaxy.web": [
+  "Veb",
+  "Web",
+  "Web",
+  "Веб"
+ ],
+ "knowledge.galaxy.backend": [
+  "Backend",
+  "Backend",
+  "Backend",
+  "Бэкенд"
+ ],
+ "knowledge.galaxy.data": [
+  "Məlumat və AI",
+  "Data & AI",
+  "Veri ve YZ",
+  "Данные и ИИ"
+ ],
+ "knowledge.galaxy.mobile": [
+  "Mobil",
+  "Mobile",
+  "Mobil",
+  "Мобильная"
+ ],
+ "knowledge.galaxy.systems": [
+  "Sistemlər",
+  "Systems",
+  "Sistemler",
+  "Системы"
+ ],
+ "knowledge.galaxy.infra": [
+  "İnfrastruktur",
+  "Infrastructure",
+  "Altyapı",
+  "Инфраструктура"
+ ],
+ "knowledge.galaxy.games": [
+  "Oyunlar",
+  "Games",
+  "Oyunlar",
+  "Игры"
+ ],
+ "knowledge.difficulty": [
+  "Çətinlik",
+  "Difficulty",
+  "Zorluk",
+  "Сложность"
+ ],
+ "knowledge.progress": [
+  "İrəliləyiş",
+  "Progress",
+  "İlerleme",
+  "Прогресс"
+ ],
+ "knowledge.progressPct": [
+  "{n}% tamamlanıb",
+  "{n}% complete",
+  "%{n} tamamlandı",
+  "Выполнено {n}%"
+ ],
+ "knowledge.open": [
+  "Aç",
+  "Open",
+  "Aç",
+  "Открыть"
+ ],
+ "knowledge.learned": [
+  "Öyrənilib",
+  "Learned",
+  "Öğrenildi",
+  "Изучено"
+ ],
+ "knowledge.markLearned": [
+  "Öyrəndim kimi qeyd et",
+  "Mark as learned",
+  "Öğrendim olarak işaretle",
+  "Отметить как изученное"
+ ],
+ "knowledge.prereqs": [
+  "Ön şərtlər",
+  "Prerequisites",
+  "Ön koşullar",
+  "Предпосылки"
+ ],
+ "knowledge.unlocks": [
+  "Açır",
+  "Unlocks",
+  "Açar",
+  "Открывает"
+ ],
+ "knowledge.related": [
+  "Əlaqəli",
+  "Related",
+  "İlgili",
+  "Связанные"
+ ],
+ "knowledge.path": [
+  "Öyrənmə yolu",
+  "Learning path",
+  "Öğrenme yolu",
+  "Путь обучения"
+ ],
+ "knowledge.allDone": [
+  "Bütün ön şərtlər hazırdır!",
+  "All prerequisites are done!",
+  "Tüm ön koşullar tamam!",
+  "Все предпосылки выполнены!"
+ ],
+ "knowledge.missing": [
+  "Hələ öyrənilməyib",
+  "Not learned yet",
+  "Henüz öğrenilmedi",
+  "Ещё не изучено"
+ ],
+ "knowledge.howTo": [
+  "Necə istifadə etməli",
+  "How to use",
+  "Nasıl kullanılır",
+  "Как пользоваться"
+ ],
+ "knowledge.howToText": [
+  "Təkərlə yaxınlaşdır, sürüşdürərək hərəkət et. İrəliləyiş dərslərdən və dərslik fəsillərindən avtomatik hesablanır.",
+  "Scroll to zoom, drag to pan. Progress is computed from your lessons and handbook chapters.",
+  "Tekerlekle yakınlaştır, sürükleyerek kaydır. İlerleme derslerinden ve el kitabı bölümlerinden otomatik hesaplanır.",
+  "Колёсиком — масштаб, перетаскиванием — перемещение. Прогресс считается по урокам и главам справочников."
+ ],
+ "knowledge.suggested": [
+  "Növbəti tövsiyə",
+  "Suggested next",
+  "Önerilen sonraki",
+  "Рекомендуем далее"
+ ],
+ "galaxy.intro": [
+  "Hər qalaktika bir sahədir, hər ulduz bir texnologiya. Halqa irəliləyişini göstərir.",
+  "Each galaxy is an area, each star a technology. The ring shows your progress.",
+  "Her galaksi bir alan, her yıldız bir teknoloji. Halka ilerlemeni gösterir.",
+  "Каждая галактика — область, каждая звезда — технология. Кольцо показывает прогресс."
+ ],
+ "galaxy.you": [
+  "Sən buradasan",
+  "You are here",
+  "Buradasın",
+  "Вы здесь"
+ ],
+ "galaxy.howTo": [
+  "Naviqasiya",
+  "Navigation",
+  "Gezinme",
+  "Навигация"
+ ],
+ "galaxy.howToText": [
+  "Qalaktika adına klik et — ona yaxınlaş. Ulduza klik et — təfərrüatlar və yol.",
+  "Click a galaxy name to fly to it. Click a star for details and a path.",
+  "Bir galaksi adına tıkla — ona yaklaş. Bir yıldıza tıkla — ayrıntılar ve yol.",
+  "Нажмите на название галактики, чтобы перелететь к ней. Нажмите на звезду — подробности и путь."
+ ],
+ "archviz.intro": [
+  "Layihə qovluğunu seç — fayllar kompüterindən çıxmadan təhlil olunur: importlar, qatlar, dövri asılılıqlar və paketlər.",
+  "Pick a project folder — files are analysed without leaving your computer: imports, layers, circular dependencies and packages.",
+  "Bir proje klasörü seç — dosyalar bilgisayarından çıkmadan analiz edilir: importlar, katmanlar, döngüsel bağımlılıklar ve paketler.",
+  "Выберите папку проекта — файлы анализируются без отправки куда-либо: импорты, слои, циклические зависимости и пакеты."
+ ],
+ "archviz.analyzing": [
+  "Təhlil edilir…",
+  "Analysing…",
+  "Analiz ediliyor…",
+  "Анализ…"
+ ],
+ "archviz.reading": [
+  "Fayllar oxunur: {n}",
+  "Reading files: {n}",
+  "Dosyalar okunuyor: {n}",
+  "Чтение файлов: {n}"
+ ],
+ "archviz.pickFolder": [
+  "Qovluq seç",
+  "Pick folder",
+  "Klasör seç",
+  "Выбрать папку"
+ ],
+ "archviz.sample": [
+  "Nümunə layihə",
+  "Sample project",
+  "Örnek proje",
+  "Пример проекта"
+ ],
+ "archviz.privacy": [
+  "Kod heç yerə göndərilmir və işə salınmır — yalnız mətn kimi oxunur.",
+  "Code is never uploaded or executed — it is only read as text.",
+  "Kod hiçbir yere gönderilmez ve çalıştırılmaz — yalnızca metin olarak okunur.",
+  "Код никуда не отправляется и не выполняется — только читается как текст."
+ ],
+ "archviz.files": [
+  "Fayllar",
+  "Files",
+  "Dosyalar",
+  "Файлы"
+ ],
+ "archviz.imports": [
+  "İmportlar",
+  "Imports",
+  "Importlar",
+  "Импорты"
+ ],
+ "archviz.cycles": [
+  "Dövrlər",
+  "Cycles",
+  "Döngüler",
+  "Циклы"
+ ],
+ "archviz.packages": [
+  "Paketlər",
+  "Packages",
+  "Paketler",
+  "Пакеты"
+ ],
+ "archviz.lines": [
+  "Sətirlər",
+  "Lines",
+  "Satırlar",
+  "Строки"
+ ],
+ "archviz.kind": [
+  "Layihə növü",
+  "Project type",
+  "Proje türü",
+  "Тип проекта"
+ ],
+ "archviz.view.graph": [
+  "Qraf",
+  "Graph",
+  "Grafik",
+  "Граф"
+ ],
+ "archviz.view.layers": [
+  "Qatlar",
+  "Layers",
+  "Katmanlar",
+  "Слои"
+ ],
+ "archviz.view.tree": [
+  "Qovluq ağacı",
+  "Folder tree",
+  "Klasör ağacı",
+  "Дерево папок"
+ ],
+ "archviz.view.deps": [
+  "Asılılıqlar",
+  "Dependencies",
+  "Bağımlılıklar",
+  "Зависимости"
+ ],
+ "archviz.searchPh": [
+  "Fayl axtar…",
+  "Search files…",
+  "Dosya ara…",
+  "Поиск файлов…"
+ ],
+ "archviz.layer": [
+  "Qat",
+  "Layer",
+  "Katman",
+  "Слой"
+ ],
+ "archviz.layer.presentation": [
+  "Təqdimat (UI)",
+  "Presentation (UI)",
+  "Sunum (UI)",
+  "Представление (UI)"
+ ],
+ "archviz.layer.application": [
+  "Tətbiq məntiqi",
+  "Application",
+  "Uygulama",
+  "Приложение"
+ ],
+ "archviz.layer.domain": [
+  "Domen / model",
+  "Domain / model",
+  "Alan / model",
+  "Домен / модель"
+ ],
+ "archviz.layer.data": [
+  "Məlumat",
+  "Data",
+  "Veri",
+  "Данные"
+ ],
+ "archviz.layer.infrastructure": [
+  "İnfrastruktur",
+  "Infrastructure",
+  "Altyapı",
+  "Инфраструктура"
+ ],
+ "archviz.layer.config": [
+  "Konfiqurasiya",
+  "Config",
+  "Yapılandırma",
+  "Конфигурация"
+ ],
+ "archviz.layer.tests": [
+  "Testlər",
+  "Tests",
+  "Testler",
+  "Тесты"
+ ],
+ "archviz.layer.assets": [
+  "Resurslar",
+  "Assets",
+  "Varlıklar",
+  "Ресурсы"
+ ],
+ "archviz.layer.other": [
+  "Digər",
+  "Other",
+  "Diğer",
+  "Прочее"
+ ],
+ "archviz.hideTests": [
+  "Testləri gizlət",
+  "Hide tests",
+  "Testleri gizle",
+  "Скрыть тесты"
+ ],
+ "archviz.hideAssets": [
+  "Resursları gizlət",
+  "Hide assets",
+  "Varlıkları gizle",
+  "Скрыть ресурсы"
+ ],
+ "archviz.pickFile": [
+  "Təfərrüat üçün fayl seç.",
+  "Select a file for details.",
+  "Ayrıntılar için bir dosya seç.",
+  "Выберите файл для подробностей."
+ ],
+ "archviz.cycleEdge": [
+  "Dövri asılılıq",
+  "Circular dependency",
+  "Döngüsel bağımlılık",
+  "Циклическая зависимость"
+ ],
+ "archviz.violation": [
+  "Qat pozuntusu (aşağı qat yuxarını import edir)",
+  "Layer violation (a lower layer imports a higher one)",
+  "Katman ihlali (alt katman üsttekini import ediyor)",
+  "Нарушение слоёв (нижний слой импортирует верхний)"
+ ],
+ "archviz.inCycle": [
+  "Bu fayl dövri asılılığın içindədir",
+  "This file is part of a circular dependency",
+  "Bu dosya döngüsel bir bağımlılığın parçası",
+  "Этот файл входит в циклическую зависимость"
+ ],
+ "archviz.symbols": [
+  "Simvollar",
+  "Symbols",
+  "Semboller",
+  "Символы"
+ ],
+ "archviz.importsFrom": [
+  "İmport edir",
+  "Imports",
+  "Import eder",
+  "Импортирует"
+ ],
+ "archviz.importedBy": [
+  "Onu import edənlər",
+  "Imported by",
+  "Onu import edenler",
+  "Импортируется из"
+ ],
+ "archviz.externalDeps": [
+  "Xarici paketlər",
+  "External packages",
+  "Harici paketler",
+  "Внешние пакеты"
+ ],
+ "archviz.unresolved": [
+  "Tapılmayan importlar",
+  "Unresolved imports",
+  "Çözülemeyen importlar",
+  "Неразрешённые импорты"
+ ],
+ "archviz.topPackages": [
+  "Ən çox istifadə olunan paketlər",
+  "Most used packages",
+  "En çok kullanılan paketler",
+  "Самые используемые пакеты"
+ ],
+ "archviz.noCycles": [
+  "Dövri asılılıq yoxdur",
+  "No circular dependencies",
+  "Döngüsel bağımlılık yok",
+  "Циклических зависимостей нет"
+ ],
+ "archviz.hubs": [
+  "Mərkəzi fayllar (ən çox import olunan)",
+  "Hubs (most imported)",
+  "Merkez dosyalar (en çok import edilen)",
+  "Хабы (чаще всего импортируются)"
+ ],
+ "archviz.skipped": [
+  "{n} fayl ötürüldü (böyük və ya ikili)",
+  "{n} files skipped (large or binary)",
+  "{n} dosya atlandı (büyük veya ikili)",
+  "Пропущено файлов: {n} (большие или двоичные)"
+ ],
+ "archviz.depTree": [
+  "Asılılıq ağacı",
+  "Dependency tree",
+  "Bağımlılık ağacı",
+  "Дерево зависимостей"
+ ],
+ "archviz.seenAbove": [
+  "yuxarıda göstərilib",
+  "shown above",
+  "yukarıda gösterildi",
+  "показано выше"
+ ],
+ "archviz.empty": [
+  "Təhlil ediləcək mənbə faylı tapılmadı.",
+  "No source files to analyse were found.",
+  "Analiz edilecek kaynak dosya bulunamadı.",
+  "Исходные файлы для анализа не найдены."
+ ],
+ "archbuilder.intro": [
+  "Komponentləri soldan kətana sürüklə, 🔗 ilə birləşdir, protokol seç. Sağda dizayn avtomatik yoxlanılır; ▶ ilə sorğunun yolunu izlə.",
+  "Drag components onto the canvas, connect them with 🔗 and pick a protocol. The design is reviewed on the right; ▶ traces a request through it.",
+  "Bileşenleri tuvale sürükle, 🔗 ile bağla, protokol seç. Tasarım sağda otomatik incelenir; ▶ ile isteğin yolunu izle.",
+  "Перетащите компоненты на холст, соедините через 🔗 и выберите протокол. Справа — автоматическая проверка; ▶ показывает путь запроса."
+ ],
+ "archbuilder.saved": [
+  "Saxlanılıb",
+  "Saved",
+  "Kaydedildi",
+  "Сохранено"
+ ],
+ "archbuilder.template": [
+  "Şablon",
+  "Template",
+  "Şablon",
+  "Шаблон"
+ ],
+ "archbuilder.open": [
+  "Aç",
+  "Open",
+  "Aç",
+  "Открыть"
+ ],
+ "archbuilder.new": [
+  "Yeni",
+  "New",
+  "Yeni",
+  "Новая"
+ ],
+ "archbuilder.connect": [
+  "Birləşdir",
+  "Connect",
+  "Bağla",
+  "Соединить"
+ ],
+ "archbuilder.pickSource": [
+  "Mənbə komponentə klik et.",
+  "Click the source component.",
+  "Kaynak bileşene tıkla.",
+  "Нажмите на исходный компонент."
+ ],
+ "archbuilder.pickTarget": [
+  "İndi hədəf komponentə klik et.",
+  "Now click the target component.",
+  "Şimdi hedef bileşene tıkla.",
+  "Теперь нажмите на целевой компонент."
+ ],
+ "archbuilder.palette": [
+  "Komponentlər",
+  "Components",
+  "Bileşenler",
+  "Компоненты"
+ ],
+ "archbuilder.tier.client": [
+  "Müştərilər",
+  "Clients",
+  "İstemciler",
+  "Клиенты"
+ ],
+ "archbuilder.tier.edge": [
+  "Giriş və təhlükəsizlik",
+  "Edge & security",
+  "Giriş ve güvenlik",
+  "Вход и безопасность"
+ ],
+ "archbuilder.tier.app": [
+  "Tətbiq",
+  "Application",
+  "Uygulama",
+  "Приложение"
+ ],
+ "archbuilder.tier.data": [
+  "Məlumat",
+  "Data",
+  "Veri",
+  "Данные"
+ ],
+ "archbuilder.tier.ops": [
+  "Xarici və əməliyyat",
+  "External & ops",
+  "Harici ve operasyon",
+  "Внешнее и эксплуатация"
+ ],
+ "archbuilder.emptyCanvas": [
+  "Komponenti buraya sürüklə və ya şablon seç",
+  "Drag a component here or pick a template",
+  "Bir bileşeni buraya sürükle veya şablon seç",
+  "Перетащите компонент сюда или выберите шаблон"
+ ],
+ "archbuilder.tech": [
+  "Texnologiya",
+  "Technology",
+  "Teknoloji",
+  "Технология"
+ ],
+ "archbuilder.notes": [
+  "Qeydlər",
+  "Notes",
+  "Notlar",
+  "Заметки"
+ ],
+ "archbuilder.simulate": [
+  "Sorğunu izlə",
+  "Trace request",
+  "İsteği izle",
+  "Отследить запрос"
+ ],
+ "archbuilder.connection": [
+  "Əlaqə",
+  "Connection",
+  "Bağlantı",
+  "Соединение"
+ ],
+ "archbuilder.protocol": [
+  "Protokol",
+  "Protocol",
+  "Protokol",
+  "Протокол"
+ ],
+ "archbuilder.label": [
+  "Etiket",
+  "Label",
+  "Etiket",
+  "Метка"
+ ],
+ "archbuilder.async": [
+  "Asinxron (cavab gözlənilmir)",
+  "Asynchronous (no waiting for a reply)",
+  "Asenkron (yanıt beklenmez)",
+  "Асинхронно (без ожидания ответа)"
+ ],
+ "archbuilder.proto.httprest": [
+  "HTTP/REST: resurslar URL ilə, sorğu-cavab. Universal və keşlənə bilən.",
+  "HTTP/REST: resources by URL, request-response. Universal and cacheable.",
+  "HTTP/REST: URL ile kaynaklar, istek-yanıt. Evrensel ve önbelleklenebilir.",
+  "HTTP/REST: ресурсы по URL, запрос-ответ. Универсально и кэшируемо."
+ ],
+ "archbuilder.proto.graphql": [
+  "GraphQL: müştəri lazım olan sahələri özü seçir — bir sorğuda çox məlumat.",
+  "GraphQL: the client chooses the fields it needs — lots of data in one request.",
+  "GraphQL: istemci ihtiyaç duyduğu alanları seçer — tek istekte çok veri.",
+  "GraphQL: клиент сам выбирает поля — много данных за один запрос."
+ ],
+ "archbuilder.proto.grpc": [
+  "gRPC: ikili, sürətli, sxemli (protobuf) servislərarası çağırış.",
+  "gRPC: binary, fast, schema-based (protobuf) service-to-service calls.",
+  "gRPC: ikili, hızlı, şemalı (protobuf) servisler arası çağrı.",
+  "gRPC: бинарные, быстрые вызовы между сервисами по схеме (protobuf)."
+ ],
+ "archbuilder.proto.websocket": [
+  "WebSocket: daimi iki tərəfli kanal — çat, canlı yeniləmələr.",
+  "WebSocket: a persistent two-way channel — chat, live updates.",
+  "WebSocket: kalıcı çift yönlü kanal — sohbet, canlı güncellemeler.",
+  "WebSocket: постоянный двусторонний канал — чат, живые обновления."
+ ],
+ "archbuilder.proto.sql": [
+  "SQL: tətbiqin bazaya sorğuları (bağlantı hovuzu ilə).",
+  "SQL: the app's queries to the database (via a connection pool).",
+  "SQL: uygulamanın veritabanı sorguları (bağlantı havuzuyla).",
+  "SQL: запросы приложения к базе (через пул соединений)."
+ ],
+ "archbuilder.proto.amqpkafka": [
+  "AMQP/Kafka: mesaj brokeri — göndərən və alan bir-birini gözləmir.",
+  "AMQP/Kafka: a message broker — sender and receiver don't wait for each other.",
+  "AMQP/Kafka: mesaj aracısı — gönderen ve alan birbirini beklemez.",
+  "AMQP/Kafka: брокер сообщений — отправитель и получатель не ждут друг друга."
+ ],
+ "archbuilder.proto.events": [
+  "Hadisələr: 'nə baş verdi' yayımlanır, maraqlananlar abunə olur.",
+  "Events: 'what happened' is published and interested parties subscribe.",
+  "Olaylar: 'ne oldu' yayınlanır, ilgilenenler abone olur.",
+  "События: публикуется «что произошло», заинтересованные подписываются."
+ ],
+ "archbuilder.proto.tcp": [
+  "TCP: aşağı səviyyəli bağlantı (məs. Redis, xüsusi protokollar).",
+  "TCP: a low-level connection (e.g. Redis, custom protocols).",
+  "TCP: düşük seviyeli bağlantı (ör. Redis, özel protokoller).",
+  "TCP: низкоуровневое соединение (например, Redis, свои протоколы)."
+ ],
+ "archbuilder.proto.fileblob": [
+  "Fayl/Blob: böyük faylların yüklənməsi və oxunması.",
+  "File/Blob: uploading and reading large files.",
+  "Dosya/Blob: büyük dosyaların yüklenmesi ve okunması.",
+  "Файл/Blob: загрузка и чтение больших файлов."
+ ],
+ "archbuilder.selectHint": [
+  "Xüsusiyyətləri görmək üçün komponent və ya əlaqə seç.",
+  "Select a component or a connection to edit it.",
+  "Özellikleri görmek için bir bileşen veya bağlantı seç.",
+  "Выберите компонент или соединение для редактирования."
+ ],
+ "archbuilder.review": [
+  "Dizayn yoxlaması",
+  "Design review",
+  "Tasarım incelemesi",
+  "Проверка дизайна"
+ ],
+ "archbuilder.noIssues": [
+  "Problem tapılmadı",
+  "No issues found",
+  "Sorun bulunamadı",
+  "Проблем не найдено"
+ ],
+ "archbuilder.simTitle": [
+  "Sorğunun yolu",
+  "Request path",
+  "İsteğin yolu",
+  "Путь запроса"
+ ]
+}

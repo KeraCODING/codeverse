@@ -1,0 +1,32 @@
+import type { SourceFile } from "./analyzer";
+
+/** A small full-stack sample project (React + Express + Python worker) with one deliberate cycle. */
+export const SAMPLE_PROJECT: SourceFile[] = [
+  { path: "package.json", text: '{ "name": "shop", "dependencies": { "react": "19", "express": "5" } }' },
+  { path: "src/main.tsx", text: 'import { createRoot } from "react-dom/client";\nimport { App } from "./App";\nimport "./styles/app.css";\ncreateRoot(document.getElementById("root")!).render(<App />);' },
+  { path: "src/App.tsx", text: 'import { useState } from "react";\nimport { ProductList } from "./components/ProductList";\nimport { Cart } from "./components/Cart";\nimport { useCart } from "./hooks/useCart";\nexport function App() {\n  const cart = useCart();\n  return <main><ProductList onAdd={cart.add} /><Cart items={cart.items} /></main>;\n}' },
+  { path: "src/components/ProductList.tsx", text: 'import { useEffect, useState } from "react";\nimport { fetchProducts } from "../services/api";\nimport type { Product } from "../models/product";\nimport { ProductCard } from "./ProductCard";\nexport function ProductList({ onAdd }: { onAdd: (p: Product) => void }) {\n  const [items, setItems] = useState<Product[]>([]);\n  useEffect(() => { fetchProducts().then(setItems); }, []);\n  return <ul>{items.map((p) => <ProductCard key={p.id} p={p} onAdd={onAdd} />)}</ul>;\n}' },
+  { path: "src/components/ProductCard.tsx", text: 'import type { Product } from "../models/product";\nimport { formatPrice } from "../utils/format";\nexport const ProductCard = ({ p, onAdd }: { p: Product; onAdd: (p: Product) => void }) => <li>{p.title} {formatPrice(p.price)} <button onClick={() => onAdd(p)}>+</button></li>;' },
+  { path: "src/components/Cart.tsx", text: 'import type { CartItem } from "../models/cart";\nimport { formatPrice } from "../utils/format";\nimport { total } from "../hooks/useCart";\nexport function Cart({ items }: { items: CartItem[] }) {\n  return <aside>{items.length} items · {formatPrice(total(items))}</aside>;\n}' },
+  { path: "src/hooks/useCart.ts", text: 'import { useState } from "react";\nimport type { CartItem } from "../models/cart";\nimport type { Product } from "../models/product";\nimport { Cart } from "../components/Cart";\nexport const total = (items: CartItem[]) => items.reduce((s, i) => s + i.price * i.qty, 0);\nexport function useCart() {\n  const [items, setItems] = useState<CartItem[]>([]);\n  const add = (p: Product) => setItems((x) => [...x, { ...p, qty: 1 }]);\n  void Cart;\n  return { items, add };\n}' },
+  { path: "src/services/api.ts", text: 'import type { Product } from "../models/product";\nimport { config } from "../config";\nexport async function fetchProducts(): Promise<Product[]> {\n  const res = await fetch(`${config.apiUrl}/products`);\n  return res.json();\n}' },
+  { path: "src/models/product.ts", text: "export interface Product { id: number; title: string; price: number }" },
+  { path: "src/models/cart.ts", text: 'import type { Product } from "./product";\nexport interface CartItem extends Product { qty: number }' },
+  { path: "src/utils/format.ts", text: 'export const formatPrice = (n: number) => `${n.toFixed(2)} AZN`;' },
+  { path: "src/config.ts", text: 'export const config = { apiUrl: import.meta.env.VITE_API_URL ?? "/api" };' },
+  { path: "src/styles/app.css", text: '@import "./tokens.css";\nmain { display: grid; }' },
+  { path: "src/styles/tokens.css", text: ":root { --accent: #4a7; }" },
+  { path: "src/components/Cart.test.tsx", text: 'import { describe, it, expect } from "vitest";\nimport { total } from "../hooks/useCart";\ndescribe("cart", () => it("sums", () => expect(total([])).toBe(0)));' },
+  { path: "server/index.js", text: 'const express = require("express");\nconst products = require("./routes/products");\nconst { logger } = require("./middleware/logger");\nconst app = express();\napp.use(logger);\napp.use("/api/products", products);\napp.listen(3000);' },
+  { path: "server/routes/products.js", text: 'const { Router } = require("express");\nconst repo = require("../db/productRepository");\nconst router = Router();\nrouter.get("/", async (req, res) => res.json(await repo.all()));\nmodule.exports = router;' },
+  { path: "server/db/productRepository.js", text: 'const { pool } = require("./pool");\nexports.all = async () => (await pool.query("SELECT * FROM products")).rows;' },
+  { path: "server/db/pool.js", text: 'const { Pool } = require("pg");\nexports.pool = new Pool({ connectionString: process.env.DATABASE_URL });' },
+  { path: "server/middleware/logger.js", text: "exports.logger = (req, res, next) => { console.log(req.method, req.url); next(); };" },
+  { path: "worker/app.py", text: "from worker.jobs import resize\nfrom worker import settings\nimport redis\n\ndef main():\n    r = redis.Redis(settings.REDIS_URL)\n    resize.run(r)\n" },
+  { path: "worker/jobs/resize.py", text: "from PIL import Image\nfrom ..utils import paths\n\ndef run(queue):\n    pass\n" },
+  { path: "worker/jobs/__init__.py", text: "" },
+  { path: "worker/utils/paths.py", text: "import os\n\ndef storage():\n    return os.environ.get('STORAGE', '/data')\n" },
+  { path: "worker/utils/__init__.py", text: "" },
+  { path: "worker/settings.py", text: "import os\nREDIS_URL = os.environ.get('REDIS_URL', 'redis://localhost')\n" },
+  { path: "worker/__init__.py", text: "" },
+];

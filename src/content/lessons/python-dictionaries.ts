@@ -12,8 +12,8 @@ const lesson: Lesson = {
   },
   intro: {
     what: {
-      az: "Lüğət (`dict`) — açar–dəyər cütlərini saxlayan quruluşdur: `{\"name\": \"Aysel\", \"age\": 24}`. Dəyərə sıra nömrəsi ilə yox, açarla müraciət olunur.",
-      en: "A dictionary (`dict`) stores key–value pairs: `{\"name\": \"Aysel\", \"age\": 24}`. You reach a value by its key, not by a position.",
+      az: "Lüğət (`dict`) — açar–dəyər cütlərini saxlayan quruluşdur: `{\"name\": \"Alice\", \"age\": 24}`. Dəyərə sıra nömrəsi ilə yox, açarla müraciət olunur.",
+      en: "A dictionary (`dict`) stores key–value pairs: `{\"name\": \"Alice\", \"age\": 24}`. You reach a value by its key, not by a position.",
     },
     why: {
       az: "Ad ilə axtarış çox sürətlidir və məlumatı mənalı adlarla saxlamaq kodu oxunaqlı edir: telefon kitabçası, sözlük, sayğaclar, parametrlər.",
@@ -25,11 +25,11 @@ const lesson: Lesson = {
     },
   },
   syntax: {
-    code: 'user = {"name": "Aysel", "age": 24}\nprint(user["name"])',
+    code: 'user = {"name": "Alice", "age": 24}\nprint(user["name"])',
     lang: "python",
     parts: [
       { token: "{ }", role: { az: "Lüğət literalı.", en: "A dictionary literal." } },
-      { token: "\"name\": \"Aysel\"", role: { az: "Cüt: açar, iki nöqtə, dəyər. Açar adətən mətndir.", en: "A pair: key, colon, value. Keys are usually strings." } },
+      { token: "\"name\": \"Alice\"", role: { az: "Cüt: açar, iki nöqtə, dəyər. Açar adətən mətndir.", en: "A pair: key, colon, value. Keys are usually strings." } },
       { token: "user[\"name\"]", role: { az: "Açara görə dəyəri oxumaq.", en: "Reading the value for a key." } },
     ],
   },
@@ -79,8 +79,8 @@ const lesson: Lesson = {
   mistakes: [
     {
       title: { az: "Olmayan açarı kvadrat mötərizə ilə oxumaq", en: "Reading a missing key with square brackets" },
-      wrong: 'ages = {"Aysel": 24}\nprint(ages["Murad"])  # KeyError',
-      right: 'ages = {"Aysel": 24}\nprint(ages.get("Murad", "unknown"))',
+      wrong: 'ages = {"Alice": 24}\nprint(ages["Mason"])  # KeyError',
+      right: 'ages = {"Alice": 24}\nprint(ages.get("Mason", "unknown"))',
       why: {
         az: "Açar yoxdursa `[]` `KeyError` verir. Açarın olmaya biləcəyini bilirsinizsə `get` və ya `in` yoxlaması istifadə edin.",
         en: "`[]` raises `KeyError` when the key is missing. If the key might not exist, use `get` or an `in` check.",

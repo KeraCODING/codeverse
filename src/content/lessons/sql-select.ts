@@ -1,7 +1,7 @@
 import type { Lesson } from "../types";
 
 // Examples use this table (shown in the intro):
-// users(id, name, city, age): (1, Aysel, Baku, 24), (2, Murad, Ganja, 31), (3, Leyla, Baku, 19), (4, Elvin, Shaki, NULL)
+// users(id, name, city, age): (1, Alice, Baku, 24), (2, Mason, Ganja, 31), (3, Laura, Baku, 19), (4, Ethan, Shaki, NULL)
 const lesson: Lesson = {
   id: "sql-select",
   language: "sql",
@@ -14,16 +14,16 @@ const lesson: Lesson = {
   },
   intro: {
     what: {
-      az: "`SELECT` cədvəldən məlumat oxuyan SQL əmridir. Hansı sütunların, hansı cədvəldən, hansı şərtlə və hansı sıra ilə gətiriləcəyini deyirsiniz; verilənlər bazası isə bunu necə edəcəyinə özü qərar verir. Nümunələrdə `users` cədvəli istifadə olunur: `id`, `name`, `city`, `age` sütunları və 4 sətir (Aysel/Baku/24, Murad/Ganja/31, Leyla/Baku/19, Elvin/Shaki/yaşı məlum deyil).",
-      en: "`SELECT` is the SQL statement that reads data from a table. You say which columns, from which table, under which condition and in what order; the database decides how to do it. The examples use a `users` table with columns `id`, `name`, `city`, `age` and 4 rows (Aysel/Baku/24, Murad/Ganja/31, Leyla/Baku/19, Elvin/Shaki/age unknown).",
+      az: "`SELECT` cədvəldən məlumat oxuyan SQL əmridir. Hansı sütunların, hansı cədvəldən, hansı şərtlə və hansı sıra ilə gətiriləcəyini deyirsiniz; verilənlər bazası isə bunu necə edəcəyinə özü qərar verir. Nümunələrdə `users` cədvəli istifadə olunur: `id`, `name`, `city`, `age` sütunları və 4 sətir (Alice/Baku/24, Mason/Ganja/31, Laura/Baku/19, Ethan/Shaki/yaşı məlum deyil).",
+      en: "`SELECT` is the SQL statement that reads data from a table. You say which columns, from which table, under which condition and in what order; the database decides how to do it. The examples use a `users` table with columns `id`, `name`, `city`, `age` and 4 rows (Alice/Baku/24, Mason/Ganja/31, Laura/Baku/19, Ethan/Shaki/age unknown).",
     },
     why: {
       az: "Demək olar ki, hər tətbiq məlumatı verilənlər bazasında saxlayır. Onu göstərmək, axtarmaq və hesabat çıxarmaq üçün `SELECT` lazımdır.",
       en: "Almost every application stores data in a database. To display, search or report on it you need `SELECT`.",
     },
     where: {
-      az: "Veb saytların backend-i, analitika və hesabatlar, mobil tətbiqlərdə SQLite. CODEVERSE də öz məlumatını SQLite-da saxlayır.",
-      en: "Website backends, analytics and reports, SQLite in mobile apps. CODEVERSE itself stores its data in SQLite.",
+      az: "Veb saytların backend-i, analitika və hesabatlar, mobil tətbiqlərdə SQLite. GhostCoder də öz məlumatını SQLite-da saxlayır.",
+      en: "Website backends, analytics and reports, SQLite in mobile apps. GhostCoder itself stores its data in SQLite.",
     },
   },
   syntax: {
@@ -46,7 +46,7 @@ const lesson: Lesson = {
         { az: "`*` bütün sütunları seçir. Öyrənmək üçün rahatdır, amma real tətbiqlərdə lazım olan sütunları adla yazmaq daha yaxşıdır.", en: "`*` selects every column. Handy for exploring, but in real applications it is better to name the columns you need." },
         { az: "`users` cədvəlinin bütün 4 sətri qaytarılır.", en: "All 4 rows of `users` are returned." },
       ],
-      output: "id | name  | city  | age\n1  | Aysel | Baku  | 24\n2  | Murad | Ganja | 31\n3  | Leyla | Baku  | 19\n4  | Elvin | Shaki | NULL",
+      output: "id | name  | city  | age\n1  | Alice | Baku  | 24\n2  | Mason | Ganja | 31\n3  | Laura | Baku  | 19\n4  | Ethan | Shaki | NULL",
     },
     {
       title: { az: "Orta nümunə: WHERE, AND və ORDER BY", en: "Intermediate example: WHERE, AND and ORDER BY" },
@@ -58,7 +58,7 @@ const lesson: Lesson = {
         { az: "Mətn dəyərləri tək dırnaqla yazılır. `AND` hər iki şərtin doğru olmasını tələb edir.", en: "Text values use single quotes. `AND` requires both conditions to be true." },
         { az: "`DESC` — böyükdən kiçiyə sıralama.", en: "`DESC` sorts from largest to smallest." },
       ],
-      output: "name  | age\nAysel | 24\nLeyla | 19",
+      output: "name  | age\nAlice | 24\nLaura | 19",
     },
     {
       title: { az: "Real nümunə: NULL dəyərləri tapmaq və LIMIT", en: "Real-world example: finding NULLs and LIMIT" },
@@ -70,7 +70,7 @@ const lesson: Lesson = {
         { az: "`NULL` \"məlum deyil\" deməkdir və `=` ilə müqayisə olunmur; `IS NULL` istifadə olunur. Məs., profili natamam istifadəçiləri tapmaq üçün.", en: "`NULL` means \"unknown\" and cannot be compared with `=`; use `IS NULL`. E.g. to find users with incomplete profiles." },
         { az: "`LIMIT` qaytarılan sətirlərin sayını məhdudlaşdırır (SQLite, PostgreSQL, MySQL-də işləyir).", en: "`LIMIT` caps the number of rows returned (works in SQLite, PostgreSQL and MySQL)." },
       ],
-      output: "name\nElvin",
+      output: "name\nEthan",
     },
   ],
   mistakes: [
@@ -114,7 +114,7 @@ const lesson: Lesson = {
     ],
     solution: "SELECT name, city\nFROM users\nWHERE age < 30\nORDER BY name;",
     lang: "sql",
-    check: { expected: "name  | city\nAysel | Baku\nLeyla | Baku", starter: "SELECT\n" },
+    check: { expected: "name  | city\nAlice | Baku\nLaura | Baku", starter: "SELECT\n" },
   },
   quiz: [
     {
@@ -124,7 +124,7 @@ const lesson: Lesson = {
       lang: "sql",
       options: ["1", "2", "4"],
       answer: 1,
-      explain: { az: "Bakıda iki istifadəçi var: Aysel və Leyla.", en: "Two users live in Baku: Aysel and Leyla." },
+      explain: { az: "Bakıda iki istifadəçi var: Alice və Laura.", en: "Two users live in Baku: Alice and Laura." },
     },
     {
       kind: "choice",
@@ -138,9 +138,9 @@ const lesson: Lesson = {
       prompt: { az: "Nəticənin birinci sətrində hansı ad olacaq?", en: "Which name is in the first row of the result?" },
       code: "SELECT name FROM users\nWHERE age IS NOT NULL\nORDER BY age DESC\nLIMIT 1;",
       lang: "sql",
-      options: ["Aysel", "Murad", "Leyla"],
+      options: ["Alice", "Mason", "Laura"],
       answer: 1,
-      explain: { az: "Yaşı məlum olanlar azalan sıra ilə sıralanır; ən böyüyü Murad-dır (31). `LIMIT 1` yalnız birinci sətri saxlayır.", en: "Users with a known age are sorted descending; the oldest is Murad (31). `LIMIT 1` keeps just the first row." },
+      explain: { az: "Yaşı məlum olanlar azalan sıra ilə sıralanır; ən böyüyü Mason-dır (31). `LIMIT 1` yalnız birinci sətri saxlayır.", en: "Users with a known age are sorted descending; the oldest is Mason (31). `LIMIT 1` keeps just the first row." },
     },
   ],
   terms: [

@@ -1,4 +1,4 @@
-/* Design tokens — palette from the CODEVERSE specification (§31). */
+/* Design tokens — GhostCoder palette: calm neutrals with one soft periwinkle accent. */
 :root,
 :root[data-theme="dark"] {
   color-scheme: dark;
@@ -10,7 +10,8 @@
   --text-2: #a1a8b3;
   --muted: #9198a4; /* spec #777F8C lifted slightly: 4.5:1 on cards for small text (WCAG AA) */
   --border: #303640;
-  --accent: #8b9bb4;
+  --accent: #8ea6d8;
+  --accent-2: #7fc4b4;
   --success: #739b83;
   --warning: #c5a36a;
   --error: #c47d7d;
@@ -27,7 +28,8 @@
   --text-2: #626b78;
   --muted: #6b737e; /* spec #89919C lifted: 4.5:1 on white */
   --border: #e1e5e9;
-  --accent: #687f9b;
+  --accent: #4d68a8;
+  --accent-2: #2f8a78;
   --success: #477c60;
   --warning: #98763e;
   --error: #ae5c5c;
@@ -67,4 +69,22 @@
 }
 @media (prefers-reduced-motion: reduce) {
   :root { --dur: 0ms; }
+}
+
+/* Hologram skin: deep navy, cyan light, glass panels. Applied on top of the dark theme. */
+:root[data-skin="holo"] {
+  --bg: #050b16;
+  --sidebar: #07101f;
+  --bg-2: #0a1628;
+  --card: rgb(12 28 48 / 0.72);
+  --text: #d7f3ff;
+  --text-2: #8fc4dc;
+  --muted: #7fb0c8;
+  --border: rgb(90 210 255 / 0.22);
+  --accent: #46d7ff;
+  --accent-2: #7a8cff;
+  --success: #5ee6b0;
+  --warning: #ffcc66;
+  --error: #ff7a90;
+  --on-accent: #031021;
 }

@@ -37,7 +37,7 @@ const lesson: Lesson = {
     {
       title: { az: "Sadə nümunə: dörd əsas tip", en: "Simple example: four basic types" },
       lang: "python",
-      code: 'name = "Aysel"\nage = 20\nheight = 1.68\nis_student = True\nprint(type(age))',
+      code: 'name = "Alice"\nage = 20\nheight = 1.68\nis_student = True\nprint(type(age))',
       lines: [
         { az: "`name` dəyişəninə mətn (`str`) mənimsədilir. Mətn dırnaq içində yazılır.", en: "`name` is assigned text (`str`). Text is written in quotes." },
         { az: "`age` tam ədəddir (`int`). Dırnaq yoxdur, çünki bu ədəddir.", en: "`age` is a whole number (`int`). No quotes, because it is a number." },
@@ -84,8 +84,8 @@ const lesson: Lesson = {
     },
     {
       title: { az: "Rəqəmlə başlayan ad", en: "A name that starts with a digit" },
-      wrong: '1st_place = "Ali"',
-      right: 'first_place = "Ali"',
+      wrong: '1st_place = "Mike"',
+      right: 'first_place = "Mike"',
       why: {
         az: "Dəyişən adı rəqəmlə başlaya bilməz — `SyntaxError` alınır. Adlarda hərf, rəqəm və `_` ola bilər, amma birinci simvol hərf və ya `_` olmalıdır.",
         en: "A variable name cannot start with a digit — you get a `SyntaxError`. Names may contain letters, digits and `_`, but must start with a letter or `_`.",
@@ -93,8 +93,8 @@ const lesson: Lesson = {
     },
     {
       title: { az: "Təyin edilməmiş dəyişən və böyük-kiçik hərf", en: "Undefined variable and letter case" },
-      wrong: 'name = "Aysel"\nprint(Name)',
-      right: 'name = "Aysel"\nprint(name)',
+      wrong: 'name = "Alice"\nprint(Name)',
+      right: 'name = "Alice"\nprint(name)',
       why: {
         az: "Python böyük və kiçik hərfləri fərqləndirir: `name` və `Name` fərqli adlardır. Mövcud olmayan ad `NameError: name 'Name' is not defined` xətası verir.",
         en: "Python is case-sensitive: `name` and `Name` are different names. Using a name that does not exist raises `NameError: name 'Name' is not defined`.",

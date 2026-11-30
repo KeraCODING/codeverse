@@ -1,0 +1,37 @@
+name: Windows installer
+
+on:
+  push:
+    branches: [main, "feature/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+      - run: npm ci
+      - run: npm test
+      - run: npm run tauri build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GhostCoder-windows-installer
+          path: src-tauri/target/release/bundle/nsis/*.exe
+      - name: Attach installer to a draft release
+        uses: softprops/action-gh-release@v2
+        with:
+          draft: true
+          tag_name: v0.5.0
+          name: GhostCoder 0.5.0
+          files: src-tauri/target/release/bundle/nsis/*.exe

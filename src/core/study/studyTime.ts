@@ -1,4 +1,4 @@
-// Study-time tracking. Time counts while the CODEVERSE window is visible AND the learner has
+// Study-time tracking. Time counts while the GhostCoder window is visible AND the learner has
 // interacted (key, click, scroll, touch) within the last two minutes, so a window left open
 // overnight does not inflate the numbers. No polling while the window is hidden: the tick timer
 // runs only when the page is visible, and seconds are saved once a minute and when leaving.

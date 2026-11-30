@@ -1,0 +1,29 @@
+.kg-node rect { fill: var(--card); stroke: var(--border); stroke-width: 1.5; }
+.kg-node.k-language rect { stroke: #6fa3d8; }
+.kg-node.k-technology rect { stroke: #9b87d6; }
+.kg-node.k-field rect { stroke: #c5a36a; fill: color-mix(in srgb, #c5a36a 10%, var(--card)); }
+.kg-node.k-concept rect { stroke: #6fb39b; }
+.kg-node.done rect { fill: color-mix(in srgb, var(--success) 18%, var(--card)); }
+.kg-node.sel rect { stroke: var(--accent); stroke-width: 3; }
+.kg-progress { fill: var(--success) !important; stroke: none !important; }
+.g-edge.kg-rel { stroke-dasharray: 4 5; }
+.kg-legend { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.kg-leg { padding: 2px 10px; border-radius: 6px; border: 2px solid var(--border); }
+.kg-leg.k-language { border-color: #6fa3d8; } .kg-leg.k-technology { border-color: #9b87d6; } .kg-leg.k-field { border-color: #c5a36a; } .kg-leg.k-concept { border-color: #6fb39b; }
+.kg-title { margin: 0 0 6px; font-size: 1.25em; }
+.kg-chip { font: inherit; font-size: 12.5px; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg-2); color: var(--text); cursor: pointer; }
+.kg-chip.done { border-color: var(--success); }
+.kg-chip.part { border-color: var(--warning); }
+.kg-chip:hover { border-color: var(--accent); }
+.kg-path { padding-left: 20px; margin: 4px 0; }
+.kg-path li.todo button { font-weight: 600; }
+.kg-path li.done { opacity: 0.7; }
+.gx svg { background: radial-gradient(circle at 50% 50%, #142238 0%, #0a0f18 60%, #05080d 100%); }
+.gx-core { fill: #fff6d9; filter: drop-shadow(0 0 18px #ffe7a3); }
+.gx-core-label { fill: #3b2d07 !important; font-weight: 700; font-size: 12px; }
+.gx-sun { filter: drop-shadow(0 0 14px currentColor); }
+.gx-sun-label { fill: #e8f1ff !important; font-size: 15px; font-weight: 700; letter-spacing: 0.04em; }
+.gx-planet { cursor: pointer; }
+.gx-planet:focus-visible circle:first-child, .gx-sel { stroke: #fff; stroke-width: 3; }
+.gx-label { fill: #c8d8ec !important; font-size: 11px; pointer-events: none; }
+.gx-filter i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: -1px; }
