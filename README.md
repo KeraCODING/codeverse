@@ -1,5 +1,7 @@
 # GhostCoder
 
+![GhostCoder](brand/marketing/github-banner-1600x400.png)
+
 **Sadəcə kod yazma. Hər sətri başa düş.** — *Don't just write code. Understand every line.*
 
 GhostCoder proqramlaşdırmanı sıfırdan peşəkar səviyyəyə qədər öyrənmək üçün yüngül, internetsiz işləyən
@@ -8,7 +10,7 @@ masaüstü proqramdır. İnterfeys dilləri: Azərbaycan (əsas), Türk, İngili
 ## Yüklə və quraşdır (Windows 10 / 11)
 
 1. [**Releases**](https://github.com/KeraCODING/codeverse/releases/latest) səhifəsindən
-   `GhostCoder_0.5.0_x64-setup.exe` faylını yükləyin. Python daxil olduğu üçün fayl əvvəlkindən böyükdür; internet olmadan işləyir.
+   `GhostCoder_0.5.1_x64-setup.exe` faylını yükləyin. Python daxil olduğu üçün fayl əvvəlkindən böyükdür; internet olmadan işləyir.
 2. Faylı işə salın. Administrator hüququ lazım deyil.
 3. Windows "Windows protected your PC" (SmartScreen) desə: **More info → Run anyway**.
    Bu, quraşdırıcının hələ rəqəmsal imzası olmadığı üçündür.

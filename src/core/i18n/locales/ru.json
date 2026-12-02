@@ -1710,5 +1710,9 @@
   "dashboard.modules": "Все модули",
   "hero.hello": "Привет, {name}!",
   "hero.stat.week": "мин / 7 дней",
-  "theme.hologram": "Голограмма"
+  "theme.hologram": "Голограмма",
+  "brand.welcome.kicker": "Добро пожаловать в GhostCoder",
+  "brand.welcome.title": "Не просто пиши код. Понимай каждую строку.",
+  "brand.about.body": "Офлайн-среда для изучения программирования с нуля до профессионального уровня. Все данные хранятся только на вашем компьютере.",
+  "brand.splash.loading": "Загрузка…"
 }

@@ -1,0 +1,26 @@
+{
+ "brand.welcome.kicker": [
+  "GhostCoder-ə xoş gəldin",
+  "Welcome to GhostCoder",
+  "GhostCoder'a hoş geldin",
+  "Добро пожаловать в GhostCoder"
+ ],
+ "brand.welcome.title": [
+  "Sadəcə kod yazma. Hər sətri başa düş.",
+  "Don't just write code. Understand every line.",
+  "Sadece kod yazma. Her satırı anla.",
+  "Не просто пиши код. Понимай каждую строку."
+ ],
+ "brand.about.body": [
+  "Proqramlaşdırmanı sıfırdan peşəkar səviyyəyə qədər öyrənmək üçün internetsiz mühit. Bütün məlumatlar yalnız sənin kompüterində saxlanılır.",
+  "An offline environment for learning programming from zero to professional level. All data stays on your computer.",
+  "Programlamayı sıfırdan profesyonel seviyeye kadar öğrenmek için çevrimdışı bir ortam. Tüm veriler yalnızca senin bilgisayarında kalır.",
+  "Офлайн-среда для изучения программирования с нуля до профессионального уровня. Все данные хранятся только на вашем компьютере."
+ ],
+ "brand.splash.loading": [
+  "Yüklənir…",
+  "Loading…",
+  "Yükleniyor…",
+  "Загрузка…"
+ ]
+}

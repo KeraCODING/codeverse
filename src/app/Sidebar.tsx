@@ -6,6 +6,7 @@ import { useSettings } from "../core/settings/SettingsContext";
 import { resolveTheme, systemPrefersDark } from "../core/theme/theme";
 import { openPalette } from "./paletteBus";
 import { useFavorites } from "../core/activity/activity";
+import { GhostMark } from "../ui/brand/GhostMark";
 
 export function Sidebar({ active }: { active: string }) {
   const { t } = useI18n();
@@ -44,7 +45,7 @@ export function Sidebar({ active }: { active: string }) {
       <div className="sidebar-head">
         {!collapsed && (
           <a className="brand" href="#/dashboard">
-            <span className="brand-mark" aria-hidden="true"><GhostMark /></span>
+            <span className="brand-mark" aria-hidden="true"><GhostMark size={28} /></span>
             <span className="brand-name">GhostCoder</span>
           </a>
         )}
@@ -141,12 +142,4 @@ export function Sidebar({ active }: { active: string }) {
   );
 }
 
-/** The GhostCoder mark: a small ghost with a code cursor for eyes. */
-export function GhostMark({ size = 18 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M12 2.5c-4.4 0-7.5 3.3-7.5 7.6v10.4c0 .8.9 1.2 1.5.7l1.4-1.2 1.6 1.4c.4.3.9.3 1.3 0L12 20l1.7 1.4c.4.3.9.3 1.3 0l1.6-1.4 1.4 1.2c.6.5 1.5.1 1.5-.7V10.1c0-4.3-3.1-7.6-7.5-7.6Z" fill="currentColor" />
-      <path d="M8.6 9.2 6.9 11l1.7 1.8M15.4 9.2l1.7 1.8-1.7 1.8" stroke="var(--brand-ink, #0f1726)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
+export { GhostMark };

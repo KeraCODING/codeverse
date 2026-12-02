@@ -1710,5 +1710,9 @@
   "dashboard.modules": "All modules",
   "hero.hello": "Hi, {name}!",
   "hero.stat.week": "min / 7 days",
-  "theme.hologram": "Hologram"
+  "theme.hologram": "Hologram",
+  "brand.welcome.kicker": "Welcome to GhostCoder",
+  "brand.welcome.title": "Don't just write code. Understand every line.",
+  "brand.about.body": "An offline environment for learning programming from zero to professional level. All data stays on your computer.",
+  "brand.splash.loading": "Loading…"
 }

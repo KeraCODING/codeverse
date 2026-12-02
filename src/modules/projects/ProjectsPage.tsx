@@ -11,6 +11,7 @@ import { CodeBlock, Rich } from "../../ui/CodeBlock";
 import { ConfirmDialog } from "../../ui/ConfirmDialog";
 import { ImportExport } from "../../ui/ImportExport";
 import { Markdown } from "../../ui/Markdown";
+import { EmptyState } from "../../ui/brand/GhostMark";
 
 const STATUSES: ProjectStatus[] = ["idea", "active", "paused", "done"];
 
@@ -55,7 +56,7 @@ function Overview({ items, save, importMany }: ReturnType<typeof useCollection<P
           </select>
         </div>
         {list.length === 0 ? (
-          <p className="muted small">{items.length === 0 ? t("projects.empty") : t("content.noMatches")}</p>
+          items.length === 0 ? <EmptyState>{t("projects.empty")}</EmptyState> : <p className="muted small">{t("content.noMatches")}</p>
         ) : (
           <ul className="results">
             {list.map((p) => {

@@ -13,6 +13,7 @@ import { dayKey, lastDays } from "../../core/study/studyTime";
 import { toggleFavorite, useFavorites, useRecent } from "../../core/activity/activity";
 import { useProfile } from "../../app/TopBar";
 import { GROUPS } from "../../app/modules";
+import { GhostHero, EmptyState } from "../../ui/brand/GhostMark";
 
 const QUICK: { href: string; icon: IconName; title: string; sub: string }[] = [
   { href: "#/lessons", icon: "book", title: "hero.q.lessons", sub: "hero.q.lessonsSub" },
@@ -37,11 +38,14 @@ function Hero({ completed, resumeHref, resumeTitle }: { completed: number; resum
   const todayMin = Math.floor((days?.get(dayKey(now)) ?? 0) / 60);
   const weekMin = days ? Math.floor(lastDays(days, 7, now).reduce((s, d) => s + d.seconds, 0) / 60) : 0;
   const solved = [...records.values()].filter((r) => r.lessonId.startsWith("practice:") && r.state === "completed").length;
+  const firstRun = completed === 0 && !resumeTitle && !profile.name;
   return (
-    <section className="hero" aria-labelledby="hero-title">
+    <section className={firstRun ? "hero hero-welcome" : "hero"} aria-labelledby="hero-title">
+      {firstRun && <GhostHero size={168} className="hero-art" />}
       <div>
-        <h2 id="hero-title" className="hero-title">{profile.name ? `${profile.avatar || "👻"} ${t("hero.hello", { name: profile.name })}` : t(greetingKey(new Date().getHours()))}</h2>
-        <p className="muted">{profile.goal || t("app.philosophy")}</p>
+        {firstRun && <p className="hero-kicker">{t("brand.welcome.kicker")}</p>}
+        <h2 id="hero-title" className="hero-title">{firstRun ? t("brand.welcome.title") : profile.name ? `${profile.avatar || "👻"} ${t("hero.hello", { name: profile.name })}` : t(greetingKey(new Date().getHours()))}</h2>
+        <p className="muted">{firstRun ? t("brand.about.body") : profile.goal || t("app.philosophy")}</p>
         <div className="hero-actions">
           <a className="btn primary" href={resumeHref}>
             <Icon name="arrow" /> {resumeTitle ? t("hero.continue", { lesson: resumeTitle }) : t("hero.start")}
@@ -159,7 +163,7 @@ export default function Dashboard() {
           {recent === null ? (
             <p className="muted">{t("common.loading")}</p>
           ) : recent.length === 0 ? (
-            <p className="muted">{t("dashboard.recent.empty")}</p>
+            <EmptyState>{t("dashboard.recent.empty")}</EmptyState>
           ) : (
             <ul className="list">
               {recent.map((e) => (

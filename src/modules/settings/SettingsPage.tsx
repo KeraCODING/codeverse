@@ -19,6 +19,7 @@ import { RangeField, SelectField, TextField, ToggleField } from "../../ui/fields
 import { ConfirmDialog } from "../../ui/ConfirmDialog";
 import { resetStudyTime } from "../../core/study/useStudy";
 import { useProfile } from "../../app/TopBar";
+import { GhostHero } from "../../ui/brand/GhostMark";
 
 const LOCALE_NAMES: Record<string, string> = { az: "Azərbaycanca", tr: "Türkçe", en: "English", ru: "Русский" };
 
@@ -214,13 +215,20 @@ export default function SettingsPage() {
 
       <div className="card section" id="s-about">
         <h2>{t("settings.about.title")}</h2>
+        <div className="about-brand">
+          <GhostHero size={132} />
+          <div>
+            <div className="about-name">GhostCoder</div>
+            <p className="about-slogan">{t("app.slogan")}</p>
+            <p className="muted small">{t("brand.about.body")}</p>
+          </div>
+        </div>
         <dl className="kv">
           <dt>{t("settings.about.version")}</dt>
           <dd>{__APP_VERSION__}</dd>
           <dt>{t("settings.about.platform")}</dt>
           <dd>{storage.info.backend === "sqlite" ? t("platform.desktop") : t("platform.web")}</dd>
         </dl>
-        <p className="muted small">{t("app.slogan")}</p>
         <div className="field">
           <div className="field-text">
             <span>{t("settings.reset.label")}</span>

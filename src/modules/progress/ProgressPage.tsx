@@ -6,6 +6,7 @@ import { LANGUAGES } from "../../content/catalog/languages";
 import { PASS_SCORE } from "../../content/types";
 import { useContent } from "../../content/useContent";
 import { ConfirmDialog } from "../../ui/ConfirmDialog";
+import { EmptyState } from "../../ui/brand/GhostMark";
 
 export default function ProgressPage() {
   const { t, formatDateTime } = useI18n();
@@ -90,7 +91,7 @@ export default function ProgressPage() {
       <article className="card">
         <h2>{t("progress.history")}</h2>
         {records.size === 0 ? (
-          <p className="muted">{t("progress.empty")}</p>
+          <EmptyState>{t("progress.empty")}</EmptyState>
         ) : (
           <table className="parts">
             <thead>

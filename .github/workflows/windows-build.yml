@@ -33,8 +33,8 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           draft: true
-          tag_name: v0.5.0
-          name: GhostCoder 0.5.0
+          tag_name: v0.5.1
+          name: GhostCoder 0.5.1
           files: src-tauri/target/release/bundle/nsis/*.exe
       - name: Publish the release from main
         if: github.ref == 'refs/heads/main'
@@ -42,8 +42,8 @@ jobs:
         with:
           draft: false
           make_latest: true
-          tag_name: v0.5.0
+          tag_name: v0.5.1
           target_commitish: ${{ github.sha }}
-          name: GhostCoder 0.5.0
-          body_path: docs/releases/0.5.0.md
+          name: GhostCoder 0.5.1
+          body_path: docs/releases/0.5.1.md
           files: src-tauri/target/release/bundle/nsis/*.exe

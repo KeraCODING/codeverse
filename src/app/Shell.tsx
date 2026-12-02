@@ -8,6 +8,7 @@ import { useSettings } from "../core/settings/SettingsContext";
 import { useStudyTracker } from "../core/study/useStudy";
 import { onPaletteOpen, openPalette } from "./paletteBus";
 import { TopBar } from "./TopBar";
+import { BrandLoader } from "../ui/brand/GhostMark";
 
 const CommandPalette = lazy(() => import("./CommandPalette"));
 
@@ -91,7 +92,7 @@ export function Shell({ storageWarning }: { storageWarning?: string }) {
         )}
         <TopBar moduleId={id} />
         {/* The boundary stays mounted across pages, so a transition can keep the old page visible. */}
-        <Suspense fallback={<div className="loading">{t("common.loading")}</div>}>
+        <Suspense fallback={<BrandLoader label={t("common.loading")} />}>
           <div className="page-enter" key={id}>
             {Comp ? <Comp /> : <ModuleStatusPage id={id} />}
           </div>

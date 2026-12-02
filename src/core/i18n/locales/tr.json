@@ -1710,5 +1710,9 @@
   "dashboard.modules": "Tüm modüller",
   "hero.hello": "Merhaba, {name}!",
   "hero.stat.week": "dk / 7 gün",
-  "theme.hologram": "Hologram"
+  "theme.hologram": "Hologram",
+  "brand.welcome.kicker": "GhostCoder'a hoş geldin",
+  "brand.welcome.title": "Sadece kod yazma. Her satırı anla.",
+  "brand.about.body": "Programlamayı sıfırdan profesyonel seviyeye kadar öğrenmek için çevrimdışı bir ortam. Tüm veriler yalnızca senin bilgisayarında kalır.",
+  "brand.splash.loading": "Yükleniyor…"
 }

@@ -1,7 +1,7 @@
 {
   "name": "codeverse",
   "private": true,
-  "version": "0.5.0",
+  "version": "0.5.1",
   "type": "module",
   "description": "GhostCoder — programming learning and developer ecosystem ",
   "scripts": {

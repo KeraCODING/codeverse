@@ -22,6 +22,14 @@ function I18nBridge({ dict, children }: { dict: Dict; children: ReactNode }) {
   );
 }
 
+// The static splash in index.html covers the window until React has painted.
+function hideSplash() {
+  const el = document.getElementById("splash");
+  if (!el) return;
+  el.classList.add("splash-out");
+  window.setTimeout(() => el.remove(), 320);
+}
+
 async function boot() {
   const { storage, fallbackReason } = await openStorage();
   const { settings, rejected } = sanitizeSettings(await storage.getSettings());
@@ -43,10 +51,14 @@ async function boot() {
       </SettingsProvider>
     </StrictMode>,
   );
-  requestAnimationFrame(() => markStartup());
+  requestAnimationFrame(() => {
+    markStartup();
+    hideSplash();
+  });
 }
 
 boot().catch((err) => {
   console.error(err);
+  hideSplash();
   document.getElementById("root")!.textContent = "GhostCoder failed to start: " + String(err);
 });

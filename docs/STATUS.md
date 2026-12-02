@@ -1,6 +1,17 @@
 # GhostCoder — Development Status
 
-Last updated: 2026-11-30 · Version 0.5.0
+Last updated: 2026-12-03 · Version 0.5.1
+
+## 0.5.1 — Brand identity and application icon (2026-12-03)
+
+| Item | Evidence |
+|---|---|
+| Official mascot (hooded ghost, violet eyes, glowing `</>`) stored in `brand/source/`; all assets regenerate with `python3 brand/build_brand.py` | script |
+| App icon per size range: 16–32 px pixel-grid variant, 48–96 px vector mark, 128 px+ mascot tile; `icon.ico` has 10 layers (16–256), plus ICNS, PNGs, Windows Store logos | test (`src/ui/brand/brand.test.ts`) + rendered previews |
+| NSIS installer sidebar (164×314) and header (150×57) images; window background `#05030c` | test + CI build |
+| Splash screen (index.html, removed after first paint), brand loader for lazy pages, first-run welcome with the mascot, About section, brand empty states (notes, library, projects, progress, dashboard) | browser, light + dark |
+| Favicon (SVG + ICO), Linux hicolor icons, Android adaptive icon set, social card and GitHub banner in `brand/` | files |
+| `npm test`: **383 passed** | |
 
 ## 0.5.0 — GhostCoder: labs, simulators, team workspace (2026-11-30)
 

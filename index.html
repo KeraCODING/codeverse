@@ -5,6 +5,28 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="dark light" />
     <title>GhostCoder</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#05030c" />
+    <style>
+      /* Splash: shown until React paints, then faded out by main.tsx. Always dark (brand moment). */
+      #splash {
+        position: fixed; inset: 0; z-index: 9999; display: grid; place-content: center; justify-items: center; gap: 18px;
+        background: radial-gradient(60% 55% at 50% 42%, #1b0d42 0%, #0a0520 45%, #05030c 100%);
+        color: #e9e1ff; font: 600 15px/1.2 system-ui, "Segoe UI", sans-serif; letter-spacing: 0.02em;
+        transition: opacity 0.3s ease;
+      }
+      #splash.splash-out { opacity: 0; pointer-events: none; }
+      #splash svg { width: 96px; height: 96px; filter: drop-shadow(0 10px 30px rgba(124, 77, 255, 0.45)); }
+      #splash .s-name { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; }
+      #splash .s-bar { width: 120px; height: 2px; border-radius: 2px; background: rgba(139, 92, 246, 0.2); overflow: hidden; }
+      #splash .s-bar::after { content: ""; display: block; width: 40%; height: 100%; background: linear-gradient(90deg, #8b5cf6, #5aa0ff); animation: s-run 1.1s ease-in-out infinite; }
+      #splash .s-eyes { animation: s-eyes 2.4s ease-in-out infinite; }
+      @keyframes s-run { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+      @keyframes s-eyes { 50% { opacity: 0.45; } }
+      @media (prefers-reduced-motion: reduce) { #splash .s-bar::after, #splash .s-eyes { animation: none; } }
+    </style>
     <script>
       // Apply the stored theme before first paint to avoid a flash of the wrong theme.
       try {
@@ -16,6 +38,28 @@
     </script>
   </head>
   <body>
+    <div id="splash" role="status" aria-label="GhostCoder">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <radialGradient id="sbg" cx="50%" cy="42%" r="70%"><stop offset="0" stop-color="#1d0f45"/><stop offset=".55" stop-color="#0b0620"/><stop offset="1" stop-color="#030208"/></radialGradient>
+          <linearGradient id="shd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a1f8c"/><stop offset=".45" stop-color="#1c0f4d"/><stop offset="1" stop-color="#0a0522"/></linearGradient>
+          <linearGradient id="srm" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5aa0ff"/><stop offset=".6" stop-color="#8b5cf6"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></linearGradient>
+          <filter id="sgl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <clipPath id="stl"><rect width="64" height="64" rx="14"/></clipPath>
+        </defs>
+        <g clip-path="url(#stl)">
+          <rect width="64" height="64" fill="url(#sbg)"/>
+          <path d="M32 5C19.5 7 12.5 19 12.5 32.5c0 9-3 16.5-7 24V64h53v-7.5c-4-7.5-7-15-7-24C51.5 19 44.5 7 32 5Z" fill="url(#shd)"/>
+          <path d="M32 5C44.5 7 51.5 19 51.5 32.5c0 9 3 16.5 7 24" fill="none" stroke="url(#srm)" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M32 15.5c-8 0-12.8 7.2-12.8 15 0 7.6 5.6 13 12.8 13s12.8-5.4 12.8-13c0-7.8-4.8-15-12.8-15Z" fill="#030108"/>
+          <g class="s-eyes" fill="#e4d4ff" filter="url(#sgl)"><path d="M22.6 28.2 30 31.4l-.9 1.8c-3 .2-5.4-1.6-6.5-5Z"/><path d="M41.4 28.2 34 31.4l.9 1.8c3 .2 5.4-1.6 6.5-5Z"/></g>
+          <g fill="none" stroke="#f3ecff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#sgl)"><path d="M22.5 44.5 15 51l7.5 6.5"/><path d="M35.3 42.5 28.7 59.5"/><path d="M41.5 44.5 49 51l-7.5 6.5"/></g>
+        </g>
+        <rect x=".5" y=".5" width="63" height="63" rx="13.5" fill="none" stroke="#8b5cf6" stroke-opacity=".35"/>
+      </svg>
+      <div class="s-name">GhostCoder</div>
+      <div class="s-bar"></div>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
