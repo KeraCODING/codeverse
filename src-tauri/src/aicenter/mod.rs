@@ -3,6 +3,8 @@
 //! Finds AI desktop apps, CLI agents and local runtimes, reports CPU / memory, and launches
 //! a detected tool. Launching is only possible by the id of an item from the latest scan,
 //! so the frontend can never ask the backend to run an arbitrary path or command line.
+// Detectors for every platform live side by side; each build uses only its own.
+#[allow(dead_code)]
 pub mod detection;
 pub mod devtools;
 pub mod error;
@@ -18,6 +20,7 @@ use std::sync::Mutex;
 /// What `launch::plan` needs to know about an application.
 #[derive(Debug, Clone)]
 pub struct AppRecord {
+    #[allow(dead_code)]
     pub id: String,
     pub name: String,
     pub kind: String,

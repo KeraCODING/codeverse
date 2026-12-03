@@ -1,9 +1,10 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
-  "description": "Main window: core + local SQLite, plus HTTP/WebSocket for the API Studio (only requests the learner sends). No shell, no file system; a native open dialog for choosing a folder or solution file.",
+  "description": "Main window and Mini HUD: core + local SQLite, HTTP/WebSocket for the API Studio, native open/save dialogs. Files, terminals, builds and Git go only through GhostCoder's own validated commands, scoped to the folder the user opened.",
   "windows": [
-    "main"
+    "main",
+    "hud"
   ],
   "permissions": [
     "core:default",
@@ -29,6 +30,13 @@
       ]
     },
     "websocket:default",
-    "dialog:allow-open"
+    "dialog:allow-open",
+    "dialog:allow-save",
+    "core:window:allow-set-always-on-top",
+    "core:window:allow-start-dragging",
+    "core:window:allow-close",
+    "core:window:allow-set-focus",
+    "core:window:allow-show",
+    "core:window:allow-unminimize"
   ]
 }
