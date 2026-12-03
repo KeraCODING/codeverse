@@ -2605,5 +2605,6 @@
   "studio.cmd.askReview": "AI: koda rəy ver",
   "studio.cmd.mentor": "Ghost Mentor-u aç",
   "studio.cmd.shortcuts": "Qısayolları dəyiş",
-  "studio.cmd.closeFolder": "Qovluğu bağla"
+  "studio.cmd.closeFolder": "Qovluğu bağla",
+  "studio.mobileNote": "Telefonda layihələr GhostCoder-in öz yaddaşında saxlanılır. Aşağıdan yeni layihə yarat; əvvəlki layihələr \"Son layihələr\" siyahısındadır. Terminal, build və Git masaüstü versiyadadır."
 }

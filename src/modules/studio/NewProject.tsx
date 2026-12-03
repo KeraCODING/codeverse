@@ -1,13 +1,17 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useI18n } from "../../core/i18n/i18n";
 import { emit } from "../../core/events/bus";
-import { TEMPLATES, createProject, errorText, pickFolder } from "./api";
+import { TEMPLATES, createProject, errorText, isMobile, mobileProjectsDir, pickFolder } from "./api";
 
 export function NewProject({ onCreated }: { onCreated?: () => void }) {
   const { t } = useI18n();
   const [tpl, setTpl] = useState<string>(TEMPLATES[0]);
   const [name, setName] = useState("");
   const [parent, setParent] = useState<string | null>(null);
+  // On a phone every project lives in GhostCoder's own storage folder.
+  useEffect(() => {
+    if (isMobile()) void mobileProjectsDir().then(setParent, () => {});
+  }, []);
   const [err, setErr] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const create = async () => {
@@ -40,7 +44,7 @@ export function NewProject({ onCreated }: { onCreated?: () => void }) {
         <input value={name} onChange={(e) => setName(e.target.value)} placeholder="my-app" maxLength={80} />
       </label>
       <div className="row wrap" style={{ gap: 8, alignItems: "center" }}>
-        <button type="button" className="btn" onClick={() => void pickFolder(t("factory.parent")).then((d) => d && setParent(d))}>{t("factory.parent")}</button>
+        {!isMobile() && <button type="button" className="btn" onClick={() => void pickFolder(t("factory.parent")).then((d) => d && setParent(d))}>{t("factory.parent")}</button>}
         <span className="small muted">{parent ?? t("factory.parentNone")}</span>
       </div>
       <button type="button" className="btn primary" style={{ marginTop: 12 }} disabled={busy || !parent || !name.trim()} onClick={() => void create()}>{t("factory.create")}</button>

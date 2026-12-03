@@ -5,6 +5,7 @@
 //! anything into a session: every keystroke comes from the user.
 use crate::aicenter::devtools::DevTool;
 use crate::aicenter::error::{AppError, AppResult};
+#[cfg(not(any(target_os = "android", target_os = "ios")))]
 use portable_pty::{native_pty_system, Child, CommandBuilder, MasterPty, PtySize};
 use serde::Serialize;
 use std::collections::HashMap;
@@ -20,12 +21,14 @@ pub struct ShellInfo {
     pub name: String,
 }
 
+#[cfg(not(any(target_os = "android", target_os = "ios")))]
 pub struct Session {
     master: Box<dyn MasterPty + Send>,
     writer: Box<dyn Write + Send>,
     child: Box<dyn Child + Send + Sync>,
 }
 
+#[cfg(not(any(target_os = "android", target_os = "ios")))]
 #[derive(Default)]
 pub struct Terminals {
     next: AtomicU32,
@@ -92,6 +95,7 @@ pub fn decode_chunk(carry: &mut Vec<u8>, chunk: &[u8]) -> String {
     out
 }
 
+#[cfg(not(any(target_os = "android", target_os = "ios")))]
 impl Terminals {
     #[allow(clippy::too_many_arguments)]
     /// Starts a shell in `cwd`. `on_data` receives output; `on_exit` runs once when it ends.
@@ -163,6 +167,27 @@ impl Terminals {
             self.close(id);
         }
     }
+}
+
+/// Phones have no shells a sandboxed app may start: the terminal is a desktop feature.
+#[cfg(any(target_os = "android", target_os = "ios"))]
+#[derive(Default)]
+pub struct Terminals;
+
+#[cfg(any(target_os = "android", target_os = "ios"))]
+impl Terminals {
+    #[allow(clippy::too_many_arguments)]
+    pub fn open(&self, _program: &Path, _args: &[String], _cwd: &Path, _cols: u16, _rows: u16, _on_data: impl Fn(String) + Send + 'static, _on_exit: impl FnOnce() + Send + 'static) -> AppResult<u32> {
+        Err(AppError::Launch("terminals are available in the desktop app".into()))
+    }
+    pub fn write(&self, _id: u32, _data: &str) -> AppResult<()> {
+        Ok(())
+    }
+    pub fn resize(&self, _id: u32, _cols: u16, _rows: u16) -> AppResult<()> {
+        Ok(())
+    }
+    pub fn close(&self, _id: u32) {}
+    pub fn close_all(&self) {}
 }
 
 #[cfg(test)]

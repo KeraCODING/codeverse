@@ -51,23 +51,32 @@ fn check_provider(p: &str) -> AppResult<()> {
 
 // ------------------------------------------------------------------ keys
 
+#[cfg(not(target_os = "android"))]
 fn entry(provider: &str) -> AppResult<keyring::Entry> {
     check_provider(provider)?;
     keyring::Entry::new(SERVICE, provider).map_err(|e| AppError::Launch(e.to_string()))
 }
 
-pub fn set_key(provider: &str, key: &str) -> AppResult<()> {
+fn valid_key(key: &str) -> AppResult<&str> {
     let k = key.trim();
     if k.is_empty() || k.len() > 512 || k.chars().any(char::is_control) {
         return Err(AppError::Launch("invalid key".into()));
     }
+    Ok(k)
+}
+
+#[cfg(not(target_os = "android"))]
+pub fn set_key(provider: &str, key: &str) -> AppResult<()> {
+    let k = valid_key(key)?;
     entry(provider)?.set_password(k).map_err(|e| AppError::Launch(e.to_string()))
 }
 
+#[cfg(not(target_os = "android"))]
 pub fn has_key(provider: &str) -> bool {
     entry(provider).and_then(|e| e.get_password().map_err(|e| AppError::Launch(e.to_string()))).is_ok()
 }
 
+#[cfg(not(target_os = "android"))]
 pub fn delete_key(provider: &str) -> AppResult<()> {
     match entry(provider)?.delete_credential() {
         Ok(()) | Err(keyring::Error::NoEntry) => Ok(()),
@@ -75,8 +84,51 @@ pub fn delete_key(provider: &str) -> AppResult<()> {
     }
 }
 
+#[cfg(not(target_os = "android"))]
 fn key(provider: &str) -> Option<String> {
     entry(provider).ok()?.get_password().ok()
+}
+
+// Android has no keyring an app can use from Rust: keys live in the app's private data folder,
+// which only GhostCoder can read (Android app sandbox) and which is excluded from backups.
+#[cfg(target_os = "android")]
+static KEY_DIR: std::sync::OnceLock<std::path::PathBuf> = std::sync::OnceLock::new();
+
+#[cfg(target_os = "android")]
+pub fn set_key_dir(dir: std::path::PathBuf) {
+    let _ = std::fs::create_dir_all(&dir);
+    let _ = KEY_DIR.set(dir);
+}
+
+#[cfg(target_os = "android")]
+fn key_path(provider: &str) -> AppResult<std::path::PathBuf> {
+    check_provider(provider)?;
+    KEY_DIR.get().map(|d| d.join(format!("{provider}.key"))).ok_or_else(|| AppError::Launch("key store not ready".into()))
+}
+
+#[cfg(target_os = "android")]
+pub fn set_key(provider: &str, key: &str) -> AppResult<()> {
+    let k = valid_key(key)?;
+    std::fs::write(key_path(provider)?, k).map_err(|e| AppError::Launch(e.to_string()))
+}
+
+#[cfg(target_os = "android")]
+pub fn has_key(provider: &str) -> bool {
+    key(provider).is_some()
+}
+
+#[cfg(target_os = "android")]
+pub fn delete_key(provider: &str) -> AppResult<()> {
+    match std::fs::remove_file(key_path(provider)?) {
+        Ok(()) => Ok(()),
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(()),
+        Err(e) => Err(AppError::Launch(e.to_string())),
+    }
+}
+
+#[cfg(target_os = "android")]
+fn key(provider: &str) -> Option<String> {
+    std::fs::read_to_string(key_path(provider).ok()?).ok().filter(|k| !k.trim().is_empty())
 }
 
 // ------------------------------------------------------------------ request building

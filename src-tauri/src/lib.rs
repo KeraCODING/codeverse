@@ -37,6 +37,7 @@ fn user_db_migrations() -> Vec<Migration> {
     ]
 }
 
+#[cfg(desktop)]
 mod desktop {
     //! System tray, global shortcut (Ctrl+Shift+G shows/hides GhostCoder) and the Mini HUD.
     use tauri::menu::{Menu, MenuItem};
@@ -109,21 +110,32 @@ pub fn run() {
     if db_url != "sqlite:user.db" {
         sql = sql.add_migrations(&db_url, user_db_migrations());
     }
-    tauri::Builder::default()
+    let builder = tauri::Builder::default();
+    // Remembers size and position of the main window and the Mini HUD (desktop only).
+    #[cfg(desktop)]
+    let builder = builder.plugin(tauri_plugin_window_state::Builder::default().build());
+    builder
         // API Studio: HTTP and WebSocket requests the learner sends explicitly (see capabilities).
         .plugin(tauri_plugin_http::init())
         .plugin(tauri_plugin_websocket::init())
         // Developer Tools: native folder / solution picker (the user chooses; the backend validates).
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_opener::init())
-        // Remembers size and position of the main window and the Mini HUD between sessions.
-        .plugin(tauri_plugin_window_state::Builder::default().build())
         .plugin(sql.build())
         // AI Control Center: detection of AI tools, launch by scan id, CPU/RAM snapshot.
         .manage(aicenter::AiState::default())
         .manage(studio::StudioState::default())
         .setup(|app| {
+            #[cfg(desktop)]
             desktop::setup(app)?;
+            #[cfg(target_os = "android")]
+            {
+                use tauri::Manager;
+                if let Ok(d) = app.path().app_data_dir() {
+                    studio::ai::set_key_dir(d.join("keys"));
+                }
+            }
+            let _ = app;
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
@@ -171,6 +183,7 @@ pub fn run() {
             studio_commands::backup_write,
             studio_commands::backup_read,
             studio_commands::backup_auto,
+            studio_commands::mobile_projects_dir,
             portable::portable_info
         ])
         .build(tauri::generate_context!())

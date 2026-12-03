@@ -2605,5 +2605,6 @@
   "studio.cmd.askReview": "AI: review this code",
   "studio.cmd.mentor": "Open Ghost Mentor",
   "studio.cmd.shortcuts": "Edit keyboard shortcuts",
-  "studio.cmd.closeFolder": "Close folder"
+  "studio.cmd.closeFolder": "Close folder",
+  "studio.mobileNote": "On a phone, projects are kept in GhostCoder's own storage. Create a new project below; earlier ones are under \"Recent projects\". Terminal, builds and Git are in the desktop version."
 }

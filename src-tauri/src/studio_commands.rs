@@ -320,6 +320,17 @@ pub fn ai_chat_cancel(state: State<'_, StudioState>, id: u32) {
 /// Shows or hides the Ghost Mini HUD: a small always-on-top window with live status.
 #[tauri::command]
 pub fn hud_toggle(app: AppHandle) -> AppResult<bool> {
+    #[cfg(mobile)]
+    {
+        let _ = app;
+        Err(aicenter::error::AppError::Launch("the Mini HUD is a desktop feature".into()))
+    }
+    #[cfg(desktop)]
+    hud_toggle_desktop(app)
+}
+
+#[cfg(desktop)]
+fn hud_toggle_desktop(app: AppHandle) -> AppResult<bool> {
     if let Some(w) = app.get_webview_window("hud") {
         let _ = w.close();
         return Ok(false);
@@ -335,6 +346,14 @@ pub fn hud_toggle(app: AppHandle) -> AppResult<bool> {
         .build()
         .map_err(|e| aicenter::error::AppError::Launch(e.to_string()))?;
     Ok(true)
+}
+
+/// Phones have no folder picker for arbitrary folders: projects live in the app's own storage.
+#[tauri::command]
+pub fn mobile_projects_dir(app: AppHandle) -> AppResult<String> {
+    let dir = app.path().app_data_dir().map_err(|e| aicenter::error::AppError::Launch(e.to_string()))?.join("projects");
+    std::fs::create_dir_all(&dir).map_err(|e| aicenter::error::AppError::Launch(e.to_string()))?;
+    Ok(dir.to_string_lossy().into_owned())
 }
 
 // ------------------------------------------------------------------ backups

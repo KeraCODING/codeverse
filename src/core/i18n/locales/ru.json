@@ -2605,5 +2605,6 @@
   "studio.cmd.askReview": "ИИ: ревью кода",
   "studio.cmd.mentor": "Открыть Ghost Mentor",
   "studio.cmd.shortcuts": "Изменить сочетания клавиш",
-  "studio.cmd.closeFolder": "Закрыть папку"
+  "studio.cmd.closeFolder": "Закрыть папку",
+  "studio.mobileNote": "На телефоне проекты хранятся в памяти GhostCoder. Создайте новый проект ниже; прежние — в «Недавних проектах». Терминал, сборка и Git — в настольной версии."
 }

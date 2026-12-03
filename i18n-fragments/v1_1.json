@@ -1876,5 +1876,11 @@
   "Close folder",
   "Klasörü kapat",
   "Закрыть папку"
+ ],
+ "studio.mobileNote": [
+  "Telefonda layihələr GhostCoder-in öz yaddaşında saxlanılır. Aşağıdan yeni layihə yarat; əvvəlki layihələr \"Son layihələr\" siyahısındadır. Terminal, build və Git masaüstü versiyadadır.",
+  "On a phone, projects are kept in GhostCoder's own storage. Create a new project below; earlier ones are under \"Recent projects\". Terminal, builds and Git are in the desktop version.",
+  "Telefonda projeler GhostCoder'ın kendi deposunda tutulur. Aşağıdan yeni proje oluştur; öncekiler \"Son projeler\" listesinde. Terminal, derleme ve Git masaüstü sürümündedir.",
+  "На телефоне проекты хранятся в памяти GhostCoder. Создайте новый проект ниже; прежние — в «Недавних проектах». Терминал, сборка и Git — в настольной версии."
  ]
 }

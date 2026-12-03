@@ -148,3 +148,17 @@
 .qp-empty { color: var(--muted); cursor: default !important; }
 .sc-table td:last-child { text-align: right; }
 .sc-rec { outline: 2px solid var(--accent); animation: gc-breathe 1.2s ease-in-out infinite; }
+
+/* ---- phones and narrow windows ---- */
+@media (max-width: 720px) {
+  .studio { grid-template-columns: 44px minmax(0, 1fr); height: calc(100dvh - var(--topbar-h, 0px)); min-height: 0; }
+  .st-activity { grid-row: 1; }
+  .st-side { position: absolute; left: 44px; top: 0; bottom: 0; z-index: 6; width: min(300px, calc(100vw - 60px)); box-shadow: 8px 0 24px rgba(0, 0, 0, 0.45); }
+  .st-main { grid-column: 2; }
+  .st-groups[data-split="true"] { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
+  .st-tabs-tools .btn { display: none; }
+  .st-crumbs { display: none; }
+  .st-status { gap: 8px; overflow-x: auto; }
+  .qp-backdrop { padding-top: 12px; }
+  .st-welcome-grid { grid-template-columns: 1fr; }
+}

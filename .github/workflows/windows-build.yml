@@ -1,4 +1,8 @@
-name: Windows installer
+name: Build and release (Windows, Android, iOS)
+
+# Every push builds all platforms. A feature branch makes a draft release; main publishes it.
+# Windows decides the release: Android and iOS are attached when they succeed. When a mobile build
+# fails, the end of its log is pushed to the branch ci-logs-<job> so it can be read without logging in.
 
 on:
   push:
@@ -9,10 +13,15 @@ permissions:
   contents: write
 
 jobs:
-  build:
+  windows:
     runs-on: windows-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
     steps:
       - uses: actions/checkout@v4
+      - id: v
+        shell: bash
+        run: echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -29,34 +38,160 @@ jobs:
         run: |
           $exe = Get-ChildItem src-tauri/target/release -Filter *.exe | Where-Object { $_.Name -match '^(GhostCoder|codeverse)\.exe$' } | Select-Object -First 1
           if (-not $exe) { throw "main exe not found" }
-          New-Item -ItemType Directory -Force portable | Out-Null
-          Copy-Item $exe.FullName portable/GhostCoder_1.1.0_x64-portable.exe
+          New-Item -ItemType Directory -Force dist-release | Out-Null
+          Copy-Item $exe.FullName "dist-release/GhostCoder_${{ steps.v.outputs.version }}_x64-portable.exe"
+          Copy-Item src-tauri/target/release/bundle/nsis/*.exe dist-release/
       - uses: actions/upload-artifact@v4
         with:
-          name: GhostCoder-windows-installer
-          path: |
-            src-tauri/target/release/bundle/nsis/*.exe
-            portable/*.exe
-      - name: Attach installer to a draft release
+          name: windows
+          path: dist-release/*
+
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,armv7-linux-androideabi,x86_64-linux-android
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+          key: android
+      - run: npm ci
+      - name: Build the APK
+        shell: bash
+        run: |
+          set -o pipefail
+          export NDK_HOME="${ANDROID_NDK_LATEST_HOME:-$ANDROID_NDK_HOME}"
+          (npx tauri android init --ci && npx tauri android build --apk --target aarch64 armv7 x86_64) 2>&1 | tee build.log
+      - name: Sign the APK
+        shell: bash
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          set -eo pipefail
+          VERSION=$(node -p "require('./package.json').version")
+          APK=$(find src-tauri/gen/android/app/build/outputs/apk -name '*release*unsigned*.apk' | head -1)
+          [ -n "$APK" ] || APK=$(find src-tauri/gen/android/app/build/outputs/apk -name '*.apk' | head -1)
+          echo "unsigned: $APK" | tee -a build.log
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > release.jks
+            PASS="$KEYSTORE_PASSWORD"
+          else
+            # No signing secret configured: a one-off key. It installs fine, but an update then needs
+            # uninstalling first. Add ANDROID_KEYSTORE_B64 / ANDROID_KEYSTORE_PASSWORD secrets for stable updates.
+            PASS=ghostcoder-temp
+            keytool -genkeypair -v -keystore release.jks -alias ghostcoder -keyalg RSA -keysize 4096 -validity 10000 \
+              -storepass "$PASS" -keypass "$PASS" -dname "CN=GhostCoder, O=GhostPact, C=AZ"
+          fi
+          mkdir -p dist-release
+          "$BT/zipalign" -f -p 4 "$APK" aligned.apk
+          "$BT/apksigner" sign --ks release.jks --ks-pass "pass:$PASS" --out "dist-release/GhostCoder_${VERSION}_android.apk" aligned.apk
+          "$BT/apksigner" verify --print-certs "dist-release/GhostCoder_${VERSION}_android.apk" | tee -a build.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android
+          path: dist-release/*
+      - name: Publish the failure log
+        if: failure()
+        shell: bash
+        run: |
+          tail -c 120000 build.log > /tmp/log.txt || echo "no log" > /tmp/log.txt
+          cd "$(mktemp -d)" && git init -q && git checkout -q -b log
+          cp /tmp/log.txt android.txt && git add . && git -c user.name=ci -c user.email=ci@localhost commit -qm "android log ${{ github.run_id }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" log:ci-logs-android
+
+  ios:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-ios
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+          key: ios
+      - run: npm ci
+      - name: Build an unsigned IPA (signed on the user's device with Sideloadly / AltStore)
+        shell: bash
+        run: |
+          set -o pipefail
+          {
+            set -ex
+            brew list xcodegen >/dev/null 2>&1 || brew install xcodegen
+            npx tauri ios init --ci
+            npm run build
+            # The Rust library, built the way `tauri ios build` builds it (assets embedded).
+            (cd src-tauri && cargo build --release --target aarch64-apple-ios --lib --features tauri/custom-protocol)
+            LIB=src-tauri/target/aarch64-apple-ios/release/libcodeverse_lib.a
+            APPLE=src-tauri/gen/apple
+            for cfg in release Release; do mkdir -p "$APPLE/Externals/arm64/$cfg"; cp "$LIB" "$APPLE/Externals/arm64/$cfg/libapp.a"; done
+            # The project's own "build Rust" phase needs the Tauri CLI session; the library is already built.
+            perl -0pi -e 's/shellScript = "[^"]*xcode-script[^"]*";/shellScript = "exit 0";/g' "$APPLE"/*.xcodeproj/project.pbxproj
+            PROJ=$(ls -d "$APPLE"/*.xcodeproj | head -1)
+            SCHEME=$(xcodebuild -list -project "$PROJ" -json | python3 -c "import json,sys; s=json.load(sys.stdin)['project']['schemes']; print(next(x for x in s if x.endswith('_iOS')))")
+            xcodebuild -project "$PROJ" -scheme "$SCHEME" -configuration release -sdk iphoneos -destination 'generic/platform=iOS' \
+              -archivePath build/GhostCoder.xcarchive archive CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM=""
+            VERSION=$(node -p "require('./package.json').version")
+            mkdir -p Payload dist-release
+            cp -R build/GhostCoder.xcarchive/Products/Applications/*.app Payload/
+            zip -qry "dist-release/GhostCoder_${VERSION}_ios_unsigned.ipa" Payload
+            ls -la dist-release
+          } 2>&1 | tee build.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ios
+          path: dist-release/*
+      - name: Publish the failure log
+        if: failure()
+        shell: bash
+        run: |
+          tail -c 120000 build.log > /tmp/log.txt || echo "no log" > /tmp/log.txt
+          cd "$(mktemp -d)" && git init -q && git checkout -q -b log
+          cp /tmp/log.txt ios.txt && git add . && git -c user.name=ci -c user.email=ci@localhost commit -qm "ios log ${{ github.run_id }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" log:ci-logs-ios
+
+  release:
+    needs: [windows, android, ios]
+    if: always() && needs.windows.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - run: ls -R artifacts
+      - name: Draft release (feature branches)
         if: github.ref != 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
           draft: true
-          tag_name: v1.1.0
-          name: GhostCoder 1.1.0
-          files: |
-            src-tauri/target/release/bundle/nsis/*.exe
-            portable/*.exe
-      - name: Publish the release from main
+          tag_name: v${{ needs.windows.outputs.version }}
+          name: GhostCoder ${{ needs.windows.outputs.version }}
+          files: artifacts/**/*
+      - name: Publish the release (main)
         if: github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
           draft: false
           make_latest: true
-          tag_name: v1.1.0
+          tag_name: v${{ needs.windows.outputs.version }}
           target_commitish: ${{ github.sha }}
-          name: GhostCoder 1.1.0
-          body_path: docs/releases/1.1.0.md
-          files: |
-            src-tauri/target/release/bundle/nsis/*.exe
-            portable/*.exe
+          name: GhostCoder ${{ needs.windows.outputs.version }}
+          body_path: docs/releases/${{ needs.windows.outputs.version }}.md
+          files: artifacts/**/*

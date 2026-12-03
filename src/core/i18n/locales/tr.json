@@ -2605,5 +2605,6 @@
   "studio.cmd.askReview": "AI: kodu incele",
   "studio.cmd.mentor": "Ghost Mentor'u aç",
   "studio.cmd.shortcuts": "Kısayolları düzenle",
-  "studio.cmd.closeFolder": "Klasörü kapat"
+  "studio.cmd.closeFolder": "Klasörü kapat",
+  "studio.mobileNote": "Telefonda projeler GhostCoder'ın kendi deposunda tutulur. Aşağıdan yeni proje oluştur; öncekiler \"Son projeler\" listesinde. Terminal, derleme ve Git masaüstü sürümündedir."
 }

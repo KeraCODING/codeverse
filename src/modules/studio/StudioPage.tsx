@@ -16,7 +16,7 @@ import { outline, symbolPath, fuzzyScore, type SymbolInfo } from "./outline";
 import { formatCode, FORMATTABLE } from "./format";
 import { matches, comboOf } from "../../core/shortcuts";
 import {
-  errorCode, errorText, fs, git, invoke, isTauri, languageOf, openWorkspace, pickFolder, recentWorkspaces, forgetWorkspace, closeWorkspace,
+  errorCode, errorText, fs, git, invoke, isMobile, isTauri, languageOf, openWorkspace, pickFolder, recentWorkspaces, forgetWorkspace, closeWorkspace,
   useWorkspace, type Entry, type SearchHit, type ShellInfo, type GitStatus,
 } from "./api";
 import "./studio.css";
@@ -37,9 +37,9 @@ const VIEW_KEY = "gc.studio.view";
 function loadView(): ViewPrefs {
   try {
     const v = JSON.parse(localStorage.getItem(VIEW_KEY) ?? "{}") as Partial<ViewPrefs>;
-    return { wrap: !!v.wrap, minimap: v.minimap !== false, fontSize: Math.min(28, Math.max(10, Number(v.fontSize) || 14)), tabSize: v.tabSize === 2 ? 2 : 4 };
+    return { wrap: v.wrap ?? isMobile(), minimap: v.minimap ?? !isMobile(), fontSize: Math.min(28, Math.max(10, Number(v.fontSize) || 14)), tabSize: v.tabSize === 2 ? 2 : 4 };
   } catch {
-    return { wrap: false, minimap: true, fontSize: 14, tabSize: 4 };
+    return { wrap: isMobile(), minimap: !isMobile(), fontSize: 14, tabSize: 4 };
   }
 }
 /** What a workspace looks like: restored automatically, or saved under a name (layouts). */
@@ -135,6 +135,7 @@ export default function StudioPage() {
       }
     }
     setActive(path);
+    if (isMobile()) setSideOpen(false); // the panel covers the editor on a phone
     if (line) window.setTimeout(() => editors.current.get(`L:${path}`)?.goto(line), 60);
   }, [docs, t]);
 
@@ -342,7 +343,7 @@ export default function StudioPage() {
       c("shortcuts", () => (location.hash = "#/settings?section=shortcuts")),
       c("closeFolder", () => (dirty && !window.confirm(t("studio.unsavedLeave")) ? null : closeWorkspace())),
     ];
-    return list;
+    return isMobile() ? list.filter((x) => !["terminal", "newTerminal", "problems", "git", "build", "reveal"].includes(x.id)) : list;
   };
 
   const pickItems = (q: string): PickItem[] => {
@@ -396,7 +397,7 @@ export default function StudioPage() {
   return (
     <section className="studio" aria-label={t("module.studio.title")} style={{ ["--studio-font-size" as string]: `${view.fontSize}px` }}>
       <nav className="st-activity" aria-label={t("studio.views")}>
-        {SIDES.map((s) => (
+        {SIDES.filter((s) => !isMobile() || (s.id !== "git" && s.id !== "build")).map((s) => (
           <button key={s.id} type="button" className="st-act" aria-pressed={sideOpen && side === s.id} title={t(`studio.side.${s.id}`)} onClick={() => (side === s.id ? setSideOpen((o) => !o) : (setSide(s.id), setSideOpen(true)))}>
             <Icon name={s.icon} size={20} />
           </button>
@@ -405,9 +406,11 @@ export default function StudioPage() {
           <GhostMark size={22} />
         </button>
         <span className="st-act-spacer" />
-        <button type="button" className="st-act" title={t("studio.terminal.toggle")} aria-pressed={bottomOpen} onClick={() => setBottomOpen((o) => !o)}>
-          <Icon name="terminal" size={20} />
-        </button>
+        {!isMobile() && (
+          <button type="button" className="st-act" title={t("studio.terminal.toggle")} aria-pressed={bottomOpen} onClick={() => setBottomOpen((o) => !o)}>
+            <Icon name="terminal" size={20} />
+          </button>
+        )}
       </nav>
 
       {sideOpen && (
@@ -661,7 +664,7 @@ function TreeDir(p: { rel: string; depth: number; active: string | null; gitFile
               </button>
               <span className="st-node-tools">
                 <button type="button" title={t("studio.rename")} onClick={() => void rename(e)}>✎</button>
-                <button type="button" title={t("studio.reveal")} onClick={() => void fs.reveal(e.path).catch((er) => p.onError(errorText(er)))}>↗</button>
+                {!isMobile() && <button type="button" title={t("studio.reveal")} onClick={() => void fs.reveal(e.path).catch((er) => p.onError(errorText(er)))}>↗</button>}
                 <button type="button" title={t("studio.delete")} onClick={() => setToTrash(e)}>🗑</button>
               </span>
             </div>
@@ -749,9 +752,11 @@ function StudioWelcome({ onOpen, notice }: { onOpen: (dir: string) => void; noti
       <div className="st-welcome-grid">
         <div className="card">
           <h2>{t("studio.start")}</h2>
-          <button type="button" className="btn primary" onClick={() => void pickFolder(t("studio.openFolder")).then((d) => d && onOpen(d))}>
-            <Icon name="folder" size={16} /> {t("studio.openFolder")}
-          </button>
+          {isMobile() ? <p className="small muted">{t("studio.mobileNote")}</p> : (
+            <button type="button" className="btn primary" onClick={() => void pickFolder(t("studio.openFolder")).then((d) => d && onOpen(d))}>
+              <Icon name="folder" size={16} /> {t("studio.openFolder")}
+            </button>
+          )}
           <h3 className="small muted" style={{ marginTop: 16 }}>{t("studio.recent")}</h3>
           {recent.length === 0 && <p className="muted small">{t("studio.recentNone")}</p>}
           <ul className="st-recent">

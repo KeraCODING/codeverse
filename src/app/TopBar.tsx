@@ -9,7 +9,7 @@ import { navigate } from "./router";
 import { resolveTheme, systemPrefersDark } from "../core/theme/theme";
 import { GhostPulse } from "./GhostPulse";
 import { toggleMentor } from "../modules/mentor/store";
-import { invoke, isTauri } from "../modules/studio/api";
+import { invoke, isMobile, isTauri } from "../modules/studio/api";
 
 export interface Profile { name: string; avatar: string; bio: string; goal: string }
 export const EMPTY_PROFILE: Profile = { name: "", avatar: "👻", bio: "", goal: "" };
@@ -95,7 +95,7 @@ export function TopBar({ moduleId }: { moduleId: string }) {
     <div className="topbar" ref={wrap}>
       <GhostPulse onClick={toggleMentor} />
       <span className="top-btn" title={online ? t("top.online") : t("top.offline")} aria-label={online ? t("top.online") : t("top.offline")} role="img"><span className="net-dot" data-online={online} /></span>
-      {isTauri() && (
+      {isTauri() && !isMobile() && (
         <button type="button" className="top-btn" onClick={() => void invoke("hud_toggle")} title={t("top.hud")} aria-label={t("top.hud")}>▣</button>
       )}
       <button type="button" className={`top-btn${fav ? " on" : ""}`} onClick={toggleFav} aria-pressed={fav} title={`${fav ? t("top.unfavorite") : t("top.favorite")} (Alt+S)`} aria-label={fav ? t("top.unfavorite") : t("top.favorite")}>

@@ -199,7 +199,11 @@ pub fn trash(root: &Path, rel: &str) -> AppResult<()> {
     if p == root {
         return Err(bad("the workspace folder itself cannot be deleted here"));
     }
-    trash::delete(&p).map_err(|e| bad(&e.to_string()))
+    #[cfg(not(any(target_os = "android", target_os = "ios")))]
+    return trash::delete(&p).map_err(|e| bad(&e.to_string()));
+    // Phones have no recycle bin: the app's own sandboxed project files are deleted (after the UI confirmed).
+    #[cfg(any(target_os = "android", target_os = "ios"))]
+    return if p.is_dir() { std::fs::remove_dir_all(&p) } else { std::fs::remove_file(&p) }.map_err(|e| bad(&e.to_string()));
 }
 
 /// Case-insensitive text search across the workspace (skips heavy folders and large/binary files).

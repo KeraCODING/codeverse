@@ -3,6 +3,10 @@
 import { useSyncExternalStore } from "react";
 
 export const isTauri = () => typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
+/** Android / iOS build: no terminals, builds, Git or folder picker; projects live in the app's storage. */
+export const isMobile = () => typeof navigator !== "undefined" && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+let projectsDir: Promise<string> | null = null;
+export const mobileProjectsDir = () => (projectsDir ??= invoke<string>("mobile_projects_dir"));
 
 async function core() {
   return import("@tauri-apps/api/core");

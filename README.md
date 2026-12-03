@@ -18,6 +18,12 @@ masaüstü proqramdır. İnterfeys dilləri: Azərbaycan (əsas), Türk, İngili
 Proqram iş masasında və Start menyusunda "GhostCoder" qısayolu yaradır. Silmək üçün:
 Windows Parametrləri → Proqramlar → GhostCoder.
 
+## Telefon (Android / iPhone)
+
+`GhostCoder_<versiya>_android.apk` və `GhostCoder_<versiya>_ios_unsigned.ipa` da Releases səhifəsindədir.
+Addım-addım quraşdırma (Android: APK; iPhone: Sideloadly ilə öz Apple ID-n): **[docs/MOBILE.md](docs/MOBILE.md)**.
+Telefonda öyrənmə, kod laboratoriyası, redaktor, Docs Vault və AI işləyir; terminal, build və Git yalnız kompüterdədir.
+
 ## Nələr var
 
 - **Ghost Code Studio** — Visual Studio tipli kod redaktoru: fayl ağacı, tablar, bölünmüş ekran, 17 dil üçün rəngləmə, axtarış/əvəzetmə, daxili terminal (PowerShell, CMD, WSL/Kali), build/test/paketləmə, Git paneli
