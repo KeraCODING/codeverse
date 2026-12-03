@@ -1,3 +1,4 @@
+import { matches } from "../core/shortcuts";
 import { lazy, Suspense, useEffect, useRef, useState, type ComponentType, type LazyExoticComponent } from "react";
 import { Sidebar } from "./Sidebar";
 import { findModule, MODULES } from "./modules";
@@ -74,12 +75,12 @@ export function Shell({ storageWarning }: { storageWarning?: string }) {
   // Ctrl+K / ⌘K opens Universal Search from anywhere (a key listener, not polling).
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === "j") {
+      if (matches(e, "mentor")) {
         e.preventDefault();
         toggleMentor();
         return;
       }
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+      if (matches(e, "palette")) {
         e.preventDefault();
         if (currentRoute() === "search") document.querySelector<HTMLInputElement>(".search-input.big")?.focus();
         else openPalette();

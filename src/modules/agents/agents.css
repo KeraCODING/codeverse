@@ -1,0 +1,29 @@
+.ag-form textarea { width: 100%; box-sizing: border-box; }
+.ag-layout { display: grid; grid-template-columns: minmax(220px, 300px) 1fr; gap: 16px; align-items: start; }
+@media (max-width: 860px) { .ag-layout { grid-template-columns: 1fr; } }
+.ag-runs { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.ag-runs button { display: grid; gap: 2px; width: 100%; text-align: left; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: var(--text); font: inherit; cursor: pointer; }
+.ag-runs button[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.ag-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; background: var(--muted); vertical-align: middle; }
+.ag-running, .ag-planning { background: var(--accent); animation: gc-breathe 1.2s ease-in-out infinite; }
+.ag-done { background: var(--success, #3ecf8e); }
+.ag-failed { background: var(--error, #ef5b6b); }
+.ag-cancelled { background: var(--warning, #e0b45c); }
+.ag-steps { display: grid; gap: 12px; padding-left: 20px; }
+.ag-steps > li { border-left: 2px solid var(--border); padding-left: 12px; }
+.ag-steps > li[data-status="running"] { border-color: var(--accent); }
+.ag-steps > li[data-status="done"] { border-color: var(--success, #3ecf8e); }
+.ag-steps > li[data-status="failed"] { border-color: var(--error, #ef5b6b); }
+.ag-block-tools { gap: 6px; align-items: center; margin-top: 4px; }
+.obs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+.obs-live { display: flex; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.obs-bars { list-style: none; padding: 0; margin: 0 0 12px; display: grid; gap: 6px; }
+.obs-bars li { display: grid; grid-template-columns: minmax(120px, 1fr) 2fr auto; gap: 8px; align-items: center; }
+.obs-bar { height: 8px; border-radius: 4px; background: var(--bg-2); overflow: hidden; }
+.obs-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+.obs-runs { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.obs-gantt { position: relative; height: 12px; margin-top: 6px; border-radius: 6px; background: var(--bg-2); overflow: hidden; }
+.obs-gantt span { position: absolute; top: 2px; bottom: 2px; border-radius: 4px; background: var(--accent); }
+.obs-gantt span[data-status="done"] { background: var(--success, #3ecf8e); }
+.obs-gantt span[data-status="failed"] { background: var(--error, #ef5b6b); }
+.obs-gantt span[data-status="skipped"] { background: var(--muted); }

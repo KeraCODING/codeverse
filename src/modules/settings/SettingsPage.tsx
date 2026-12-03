@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ACCENTS,
   DENSITIES,
@@ -24,10 +24,11 @@ import { resetStudyTime } from "../../core/study/useStudy";
 import { useProfile } from "../../app/TopBar";
 import { GhostHero } from "../../ui/brand/GhostMark";
 import { DataCard } from "./DataCard";
+import { ShortcutsCard } from "./ShortcutsCard";
 
 const LOCALE_NAMES: Record<string, string> = { az: "Azərbaycanca", tr: "Türkçe", en: "English", ru: "Русский" };
 
-const SECTIONS = ["general", "appearance", "coderain", "data", "language", "learning", "editor", "privacy", "performance", "planned", "about"] as const;
+const SECTIONS = ["general", "appearance", "coderain", "data", "language", "learning", "editor", "shortcuts", "privacy", "performance", "planned", "about"] as const;
 
 const PLANNED = ["ai", "ide", "notifications", "sync", "updates"];
 
@@ -37,6 +38,10 @@ export default function SettingsPage() {
   const [confirm, setConfirm] = useState<null | "reset" | "clearActivity">(null);
   const [notice, setNotice] = useState<{ kind: "ok" | "warn" | "error"; key: string; vars?: Record<string, string | number> } | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    const m = location.hash.match(/section=(\w+)/);
+    if (m) requestAnimationFrame(() => document.getElementById(`s-${m[1]}`)?.scrollIntoView({ block: "start" }));
+  }, []);
 
   const set = <K extends keyof Settings>(k: K) => (v: Settings[K]) => void update({ [k]: v } as Partial<Settings>);
   const opts = <T extends string>(values: readonly T[], prefix: string) => values.map((v) => ({ value: v, label: t(`${prefix}.${v}`) }));
@@ -167,6 +172,8 @@ export default function SettingsPage() {
           <code>{`function greet(name) {\n${" ".repeat(s.editorTabSize)}return \`Salam, \${name}!\`;\n}`}</code>
         </pre>
       </div>
+
+      <ShortcutsCard />
 
       <div className="card section" id="s-privacy">
         <h2>{t("settings.privacy.title")}</h2>

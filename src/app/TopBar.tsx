@@ -1,3 +1,4 @@
+import { comboOf, matches } from "../core/shortcuts";
 import { useEffect, useRef, useState } from "react";
 import { useI18n } from "../core/i18n/i18n";
 import { clearNotices, markAllRead, toggleFavorite, useFavorites, useNotices } from "../core/activity/activity";
@@ -14,13 +15,14 @@ export interface Profile { name: string; avatar: string; bio: string; goal: stri
 export const EMPTY_PROFILE: Profile = { name: "", avatar: "👻", bio: "", goal: "" };
 export const useProfile = () => useLocalState<Profile>("cv.profile", EMPTY_PROFILE);
 
-const SHORTCUTS: [string, string][] = [
-  ["Ctrl K", "shortcuts.palette"],
-  ["Alt S", "shortcuts.favorite"],
-  ["Alt N", "shortcuts.notifications"],
-  ["Ctrl B", "shortcuts.sidebar"],
-  ["Alt T", "shortcuts.theme"],
-  ["Alt H", "shortcuts.home"],
+const SHORTCUT_LIST = (): [string, string][] => [
+  [comboOf("palette"), "shortcuts.palette"],
+  [comboOf("favorite"), "shortcuts.favorite"],
+  [comboOf("notifications"), "shortcuts.notifications"],
+  [comboOf("sidebar"), "shortcuts.sidebar"],
+  [comboOf("theme"), "shortcuts.theme"],
+  [comboOf("home"), "shortcuts.home"],
+  [comboOf("mentor"), "sc.mentor"],
   ["/", "shortcuts.filter"],
   ["?", "shortcuts.help"],
   ["Esc", "shortcuts.close"],
@@ -65,16 +67,13 @@ export function TopBar({ moduleId }: { moduleId: string }) {
 
   useEffect(() => {
     const on = (e: KeyboardEvent) => {
-      const k = e.key.toLowerCase();
       if (e.key === "Escape" && panel !== "none") return setPanel("none");
-      if (e.altKey && !e.ctrlKey && !e.metaKey) {
-        if (e.code === "KeyS") (e.preventDefault(), toggleFav());
-        else if (e.code === "KeyN") (e.preventDefault(), setPanel((p) => (p === "notices" ? "none" : "notices")));
-        else if (e.code === "KeyT") (e.preventDefault(), void update({ theme: resolveTheme(settings.theme, systemPrefersDark()) === "dark" ? "light" : "dark" }));
-        else if (e.code === "KeyH") (e.preventDefault(), navigate("/dashboard"));
-        return;
-      }
-      if ((e.ctrlKey || e.metaKey) && k === "b") return (e.preventDefault(), void update({ sidebarCollapsed: !settings.sidebarCollapsed }));
+      if (matches(e, "favorite")) return (e.preventDefault(), toggleFav());
+      if (matches(e, "notifications")) return (e.preventDefault(), setPanel((p) => (p === "notices" ? "none" : "notices")));
+      if (matches(e, "theme")) return (e.preventDefault(), void update({ theme: resolveTheme(settings.theme, systemPrefersDark()) === "dark" ? "light" : "dark" }));
+      if (matches(e, "home")) return (e.preventDefault(), navigate("/dashboard"));
+      if (matches(e, "sidebar") && !location.hash.startsWith("#/studio")) return (e.preventDefault(), void update({ sidebarCollapsed: !settings.sidebarCollapsed }));
+      if (e.altKey) return;
       if (typing(e) || e.ctrlKey || e.metaKey) return;
       if (e.key === "?") (e.preventDefault(), setPanel((p) => (p === "keys" ? "none" : "keys")));
       else if (e.key === "/") {
@@ -140,12 +139,15 @@ export function TopBar({ moduleId }: { moduleId: string }) {
           <strong>{t("top.shortcuts")}</strong>
           <table className="lab-table">
             <tbody>
-              {SHORTCUTS.map(([k, d]) => (
+              {SHORTCUT_LIST().filter(([k]) => k).map(([k, d]) => (
                 <tr key={k}><td><kbd>{k}</kbd></td><td>{t(d)}</td></tr>
               ))}
             </tbody>
           </table>
-          <button type="button" className="btn small" onClick={() => (setPanel("none"), openPalette())}>{t("palette.open")}</button>
+          <div className="row" style={{ gap: 6 }}>
+            <button type="button" className="btn small" onClick={() => (setPanel("none"), openPalette())}>{t("palette.open")}</button>
+            <a className="btn small" href="#/settings?section=shortcuts" onClick={() => setPanel("none")}>{t("sc.edit")}</a>
+          </div>
         </div>
       )}
     </div>

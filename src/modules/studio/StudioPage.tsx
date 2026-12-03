@@ -11,6 +11,10 @@ import { TerminalView } from "./TerminalView";
 import { BuildPanel } from "./BuildPanel";
 import { GitPanel } from "./GitPanel";
 import { NewProject } from "./NewProject";
+import { QuickPick, type PickItem } from "./QuickPick";
+import { outline, symbolPath, fuzzyScore, type SymbolInfo } from "./outline";
+import { formatCode, FORMATTABLE } from "./format";
+import { matches, comboOf } from "../../core/shortcuts";
 import {
   errorCode, errorText, fs, git, invoke, isTauri, languageOf, openWorkspace, pickFolder, recentWorkspaces, forgetWorkspace, closeWorkspace,
   useWorkspace, type Entry, type SearchHit, type ShellInfo, type GitStatus,
@@ -18,14 +22,45 @@ import {
 import "./studio.css";
 
 interface Doc { path: string; text: string; saved: string; modifiedMs: number; lang: string }
-type Side = "explorer" | "search" | "git" | "build";
+type Side = "explorer" | "search" | "git" | "build" | "outline";
 type Bottom = "terminal" | "output" | "problems";
 interface Problem { file: string; line: number; message: string }
 interface Term { key: number; shell: string; name: string }
 
-const SIDES: { id: Side; icon: "folder" | "search" | "branch" | "play" }[] = [
-  { id: "explorer", icon: "folder" }, { id: "search", icon: "search" }, { id: "git", icon: "branch" }, { id: "build", icon: "play" },
+const SIDES: { id: Side; icon: "folder" | "search" | "branch" | "play" | "layers" }[] = [
+  { id: "explorer", icon: "folder" }, { id: "search", icon: "search" }, { id: "git", icon: "branch" }, { id: "build", icon: "play" }, { id: "outline", icon: "layers" },
 ];
+const HEAVY = new Set(["node_modules", ".git", "target", "dist", "build", ".next", "__pycache__", ".venv", "venv", "bin", "obj", "out", ".gradle", ".idea", ".vs"]);
+
+interface ViewPrefs { wrap: boolean; minimap: boolean; fontSize: number; tabSize: number }
+const VIEW_KEY = "gc.studio.view";
+function loadView(): ViewPrefs {
+  try {
+    const v = JSON.parse(localStorage.getItem(VIEW_KEY) ?? "{}") as Partial<ViewPrefs>;
+    return { wrap: !!v.wrap, minimap: v.minimap !== false, fontSize: Math.min(28, Math.max(10, Number(v.fontSize) || 14)), tabSize: v.tabSize === 2 ? 2 : 4 };
+  } catch {
+    return { wrap: false, minimap: true, fontSize: 14, tabSize: 4 };
+  }
+}
+/** What a workspace looks like: restored automatically, or saved under a name (layouts). */
+export interface Session { files: string[]; active: string | null; split: string | null; side: Side; sideOpen: boolean; bottomOpen: boolean }
+interface Layout extends Session { name: string }
+const sessionKey = (root: string) => `gc.studio.session:${root}`;
+const layoutsKey = (root: string) => `gc.studio.layouts:${root}`;
+function readJson<T>(key: string, fallback: T): T {
+  try {
+    return (JSON.parse(localStorage.getItem(key) ?? "null") as T) ?? fallback;
+  } catch {
+    return fallback;
+  }
+}
+function writeJson(key: string, v: unknown) {
+  try {
+    localStorage.setItem(key, JSON.stringify(v));
+  } catch {
+    /* storage blocked */
+  }
+}
 
 export default function StudioPage() {
   const { t } = useI18n();
@@ -49,8 +84,12 @@ export default function StudioPage() {
   const [branch, setBranch] = useState<GitStatus | null>(null);
   const [tree, setTree] = useState(0); // bump to reload the explorer
   const editors = useRef(new Map<string, StudioEditorHandle | null>());
-  const tabSize = 4;
-  const wrap = false;
+  const [view, setViewState] = useState<ViewPrefs>(loadView);
+  const setView = (v: Partial<ViewPrefs>) => setViewState((o) => { const n = { ...o, ...v }; writeJson(VIEW_KEY, n); return n; });
+  const { tabSize, wrap } = view;
+  const [picker, setPicker] = useState<{ mode: "files" | "commands" | "symbols" | "layouts"; initial?: string } | null>(null);
+  const [files, setFiles] = useState<string[] | null>(null);
+  const restoring = useRef(false);
 
   const flash = (kind: "ok" | "err", text: string) => {
     setNotice({ kind, text });
@@ -70,7 +109,10 @@ export default function StudioPage() {
     setSplit(null);
     setProblems([]);
     setBranch(null);
+    setFiles(null);
     if (ws) {
+      const sess = readJson<Session | null>(sessionKey(ws.root), null);
+      if (sess) void applySession(sess);
       emit("project.open", ws.name, { project: ws.name, detail: ws.root });
       void git.status().then(setBranch, () => {});
       void invoke<{ stacks: string[] }>("build_detect").then((d) => setProjectStacks(d.stacks), () => {});
@@ -96,6 +138,64 @@ export default function StudioPage() {
     if (line) window.setTimeout(() => editors.current.get(`L:${path}`)?.goto(line), 60);
   }, [docs, t]);
 
+  // Remember open tabs and panels per project; restored the next time the folder opens.
+  useEffect(() => {
+    if (!ws || restoring.current) return;
+    writeJson(sessionKey(ws.root), currentSession());
+  }, [ws, docs.length, active, split, side, sideOpen, bottomOpen]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  function currentSession(): Session {
+    return { files: docs.map((d) => d.path), active, split, side, sideOpen, bottomOpen };
+  }
+  async function applySession(sess: Session) {
+    restoring.current = true;
+    const loaded: Doc[] = [];
+    for (const path of (sess.files ?? []).slice(0, 30)) {
+      try {
+        const f = await fs.read(path);
+        loaded.push({ path, text: f.content, saved: f.content, modifiedMs: f.modifiedMs, lang: languageOf(path) });
+      } catch {
+        /* file was moved or deleted since */
+      }
+    }
+    const has = (p: string | null) => (p && loaded.some((d) => d.path === p) ? p : null);
+    setDocs(loaded);
+    setActive(has(sess.active) ?? loaded[0]?.path ?? null);
+    setSplit(has(sess.split));
+    if (SIDES.some((x) => x.id === sess.side)) setSide(sess.side);
+    setSideOpen(sess.sideOpen !== false);
+    setBottomOpen(!!sess.bottomOpen);
+    restoring.current = false;
+  }
+  const layouts = (): Layout[] => (ws ? readJson<Layout[]>(layoutsKey(ws.root), []) : []);
+  const saveLayout = () => {
+    if (!ws) return;
+    const name = window.prompt(t("studio.layout.name"), `${t("studio.layout.default")} ${layouts().length + 1}`)?.trim();
+    if (!name) return;
+    writeJson(layoutsKey(ws.root), [...layouts().filter((l) => l.name !== name), { ...currentSession(), name: name.slice(0, 60) }]);
+    flash("ok", t("studio.layout.saved", { name }));
+  };
+
+  // File index for Quick Open (Ctrl+P): a breadth-first walk that skips build output and dependencies.
+  async function indexFiles(): Promise<string[]> {
+    if (files) return files;
+    const out: string[] = [];
+    const queue = [""];
+    while (queue.length && out.length < 20000) {
+      let items: Entry[] = [];
+      try {
+        items = await fs.list(queue.shift()!);
+      } catch {
+        continue;
+      }
+      for (const e of items) {
+        if (e.isDir) { if (!HEAVY.has(e.name)) queue.push(e.path); } else out.push(e.path);
+      }
+    }
+    setFiles(out);
+    return out;
+  }
+
   const save = useCallback(async (path: string | null, force = false) => {
     const d = docs.find((x) => x.path === path);
     if (!d) return;
@@ -118,35 +218,64 @@ export default function StudioPage() {
     if (d && d.text !== d.saved && !force) return setConfirmClose(path);
     const rest = docs.filter((x) => x.path !== path);
     setDocs(rest);
+    if (picker?.mode === "symbols") setPicker(null);
     editors.current.delete(`L:${path}`);
     editors.current.delete(`R:${path}`);
     if (active === path) setActive(rest.at(-1)?.path ?? null);
     if (split === path) setSplit(null);
   };
 
-  // Global keys while the studio is open.
+  // Studio keys (editable in Settings → Shortcuts). Ctrl+S, Ctrl+F … live inside the editor.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      const mod = e.ctrlKey || e.metaKey;
-      if (mod && e.key === "`") {
-        e.preventDefault();
-        setBottomOpen((o) => !o);
-        setBottom("terminal");
-      } else if (mod && e.shiftKey && e.key.toLowerCase() === "s") {
-        e.preventDefault();
-        saveAll();
-      } else if (mod && e.shiftKey && e.key.toLowerCase() === "f") {
-        e.preventDefault();
-        setSide("search");
-        setSideOpen(true);
-      } else if (mod && e.key === "\\") {
-        e.preventDefault();
-        setSplit((s) => (s ? null : active));
+      if (picker) {
+        if (matches(e, "quickOpen") || matches(e, "commands")) e.preventDefault(); // never the print dialog
+        return;
       }
+      const run = (f: () => void) => (e.preventDefault(), e.stopPropagation(), f());
+      if (matches(e, "terminal")) run(() => { setBottomOpen((o) => !o); setBottom("terminal"); });
+      else if (matches(e, "saveAll")) run(saveAll);
+      else if (matches(e, "search")) run(() => { setSide("search"); setSideOpen(true); });
+      else if (matches(e, "explorer")) run(() => { setSide("explorer"); setSideOpen(true); });
+      else if (matches(e, "split")) run(() => setSplit((x) => (x ? null : active)));
+      else if (matches(e, "quickOpen")) run(() => setPicker({ mode: "files" }));
+      else if (matches(e, "commands")) run(() => setPicker({ mode: "commands" }));
+      else if (matches(e, "outline")) run(() => activeDoc && setPicker({ mode: "symbols" }));
+      else if (matches(e, "closeTab")) run(() => active && closeTab(active));
+      else if (matches(e, "nextTab")) run(() => cycleTab(1));
+      else if (matches(e, "prevTab")) run(() => cycleTab(-1));
+      else if (matches(e, "format")) run(() => void formatActive());
+      else if (matches(e, "wrap")) run(() => setView({ wrap: !view.wrap }));
+      else if (matches(e, "minimap")) run(() => setView({ minimap: !view.minimap }));
+      else if (matches(e, "zoomIn")) run(() => setView({ fontSize: Math.min(28, view.fontSize + 1) }));
+      else if (matches(e, "zoomOut")) run(() => setView({ fontSize: Math.max(10, view.fontSize - 1) }));
+      else if (matches(e, "zoomReset")) run(() => setView({ fontSize: 14 }));
     };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    window.addEventListener("keydown", onKey, true);
+    return () => window.removeEventListener("keydown", onKey, true);
   });
+
+  useEffect(() => {
+    if (picker?.mode === "files" && !files) void indexFiles();
+  }, [picker]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const cycleTab = (dir: 1 | -1) => {
+    if (!docs.length) return;
+    const i = docs.findIndex((d) => d.path === active);
+    setActive(docs[(i + dir + docs.length) % docs.length].path);
+  };
+
+  async function formatActive() {
+    if (!activeDoc) return;
+    if (!FORMATTABLE.has(activeDoc.lang)) return flash("err", t("studio.format.unsupported", { lang: activeDoc.lang }));
+    try {
+      const out = await formatCode(activeDoc.text, activeDoc.lang, activeDoc.path, tabSize);
+      if (out != null) editors.current.get(`L:${activeDoc.path}`)?.replaceAll(out);
+      flash("ok", t("studio.format.done"));
+    } catch (e) {
+      flash("err", t("studio.format.failed", { msg: errorText(e).split("\n")[0] }));
+    }
+  }
 
   // Warn before leaving the app with unsaved files.
   const dirty = docs.filter((d) => d.text !== d.saved).length;
@@ -169,6 +298,79 @@ export default function StudioPage() {
   };
 
   const activeDoc = docs.find((d) => d.path === active) ?? null;
+  const symbols = useMemo<SymbolInfo[]>(() => (activeDoc && activeDoc.text.length < 2_000_000 ? outline(activeDoc.text, activeDoc.lang) : []), [activeDoc?.text, activeDoc?.lang]); // eslint-disable-line react-hooks/exhaustive-deps
+  const crumbs = symbolPath(symbols, cursor.line);
+
+  const commands = (): PickItem[] => {
+    const c = (id: string, run: () => void, key?: string): PickItem => ({ id, label: t(`studio.cmd.${id}`), hint: key ? comboOf(key) || undefined : undefined, run });
+    const list: PickItem[] = [
+      c("quickOpen", () => setPicker({ mode: "files" }), "quickOpen"),
+      c("save", () => void save(active), undefined),
+      c("saveAll", saveAll, "saveAll"),
+      c("format", () => void formatActive(), "format"),
+      c("goSymbol", () => setPicker({ mode: "symbols" }), "outline"),
+      c("gotoLine", () => { const n = Number(window.prompt(t("studio.cmd.gotoLine"))); if (n > 0 && activeDoc) editors.current.get(`L:${activeDoc.path}`)?.goto(n); }),
+      c("find", () => activeDoc && editors.current.get(`L:${activeDoc.path}`)?.openSearch()),
+      c("searchProject", () => (setSide("search"), setSideOpen(true)), "search"),
+      c("newFile", () => void createEntry("", false)),
+      c("newFolder", () => void createEntry("", true)),
+      c("closeTab", () => active && closeTab(active), "closeTab"),
+      c("closeAll", () => docs.filter((d) => d.text === d.saved).forEach((d) => closeTab(d.path))),
+      c("split", () => setSplit((x) => (x ? null : active)), "split"),
+      c("toggleSide", () => setSideOpen((o) => !o)),
+      c("explorer", () => (setSide("explorer"), setSideOpen(true)), "explorer"),
+      c("git", () => (setSide("git"), setSideOpen(true))),
+      c("build", () => (setSide("build"), setSideOpen(true))),
+      c("outline", () => (setSide("outline"), setSideOpen(true))),
+      c("terminal", () => (setBottom("terminal"), setBottomOpen(true)), "terminal"),
+      c("newTerminal", () => newTerminal()),
+      c("problems", () => (setBottom("problems"), setBottomOpen(true))),
+      c("wrap", () => setView({ wrap: !view.wrap }), "wrap"),
+      c("minimap", () => setView({ minimap: !view.minimap }), "minimap"),
+      c("zoomIn", () => setView({ fontSize: Math.min(28, view.fontSize + 1) }), "zoomIn"),
+      c("zoomOut", () => setView({ fontSize: Math.max(10, view.fontSize - 1) }), "zoomOut"),
+      c("zoomReset", () => setView({ fontSize: 14 }), "zoomReset"),
+      c("indent", () => setView({ tabSize: view.tabSize === 4 ? 2 : 4 })),
+      c("layoutSave", saveLayout),
+      c("layoutLoad", () => setPicker({ mode: "layouts" })),
+      c("reveal", () => activeDoc && void fs.reveal(activeDoc.path).catch((e) => flash("err", errorText(e)))),
+      c("copyPath", () => activeDoc && void navigator.clipboard?.writeText(`${ws?.root}/${activeDoc.path}`)),
+      c("askExplain", () => ask("explain")),
+      c("askFix", () => ask("fix")),
+      c("askReview", () => ask("review")),
+      c("mentor", () => askMentor(""), undefined),
+      c("shortcuts", () => (location.hash = "#/settings?section=shortcuts")),
+      c("closeFolder", () => (dirty && !window.confirm(t("studio.unsavedLeave")) ? null : closeWorkspace())),
+    ];
+    return list;
+  };
+
+  const pickItems = (q: string): PickItem[] => {
+    if (!picker) return [];
+    if (picker.mode === "commands" || q.startsWith(">")) {
+      const qq = q.replace(/^>\s*/, "");
+      return commands().map((x) => ({ x, s: fuzzyScore(qq, x.label) })).filter((r) => r.s >= 0).sort((a, b) => (qq ? b.s - a.s : 0)).map((r) => r.x);
+    }
+    if (picker.mode === "symbols" || q.startsWith("@")) {
+      const qq = q.replace(/^@/, "");
+      return symbols.map((sy) => ({ sy, s: fuzzyScore(qq, sy.name) })).filter((r) => r.s >= 0).sort((a, b) => (qq ? b.s - a.s : a.sy.line - b.sy.line))
+        .map(({ sy }) => ({ id: `${sy.line}:${sy.name}`, label: `${"  ".repeat(sy.depth)}${sy.name}`, detail: `${t(`studio.sym.${sy.kind}`)} · ${sy.line}`, run: () => activeDoc && editors.current.get(`L:${activeDoc.path}`)?.goto(sy.line) }));
+    }
+    if (picker.mode === "layouts") {
+      return layouts().filter((l) => fuzzyScore(q, l.name) >= 0).flatMap((l) => [
+        { id: `l:${l.name}`, label: l.name, detail: t("studio.layout.files", { n: l.files.length }), run: () => void applySession(l) },
+        { id: `d:${l.name}`, label: `✕ ${l.name}`, detail: t("studio.layout.delete"), run: () => ws && writeJson(layoutsKey(ws.root), layouts().filter((x) => x.name !== l.name)) },
+      ]);
+    }
+    const m = q.match(/^:(\d+)$/);
+    if (m) return activeDoc ? [{ id: "line", label: t("studio.cmd.gotoLine"), detail: m[1], run: () => editors.current.get(`L:${activeDoc.path}`)?.goto(Number(m[1])) }] : [];
+    const recent = docs.map((d) => d.path);
+    const all = files ?? recent;
+    const ranked = q.trim()
+      ? all.map((f) => ({ f, s: fuzzyScore(q, f) })).filter((r) => r.s >= 0).sort((a, b) => b.s - a.s).slice(0, 80).map((r) => r.f)
+      : [...recent.slice().reverse(), ...all.filter((f) => !recent.includes(f))].slice(0, 80);
+    return ranked.map((f) => ({ id: f, label: f.split("/").pop() ?? f, detail: f.includes("/") ? f.slice(0, f.lastIndexOf("/")) : "", run: () => void openFile(f) }));
+  };
   const ask = (kind: "explain" | "fix" | "review") => {
     if (!activeDoc) return;
     const h = editors.current.get(`L:${activeDoc.path}`);
@@ -192,7 +394,7 @@ export default function StudioPage() {
   }
 
   return (
-    <section className="studio" aria-label={t("module.studio.title")}>
+    <section className="studio" aria-label={t("module.studio.title")} style={{ ["--studio-font-size" as string]: `${view.fontSize}px` }}>
       <nav className="st-activity" aria-label={t("studio.views")}>
         {SIDES.map((s) => (
           <button key={s.id} type="button" className="st-act" aria-pressed={sideOpen && side === s.id} title={t(`studio.side.${s.id}`)} onClick={() => (side === s.id ? setSideOpen((o) => !o) : (setSide(s.id), setSideOpen(true)))}>
@@ -230,6 +432,19 @@ export default function StudioPage() {
             </div>
           )}
           {side === "search" && <SearchPanel onOpen={(p, l) => void openFile(p, l)} />}
+          {side === "outline" && (
+            <ul className="st-outline">
+              {!activeDoc && <li className="muted small">{t("studio.emptyEditor")}</li>}
+              {activeDoc && symbols.length === 0 && <li className="muted small">{t("studio.outline.none")}</li>}
+              {symbols.map((sy) => (
+                <li key={`${sy.line}:${sy.name}`}>
+                  <button type="button" data-current={crumbs.at(-1) === sy} style={{ paddingLeft: 8 + sy.depth * 12 }} onClick={() => activeDoc && editors.current.get(`L:${activeDoc.path}`)?.goto(sy.line)}>
+                    <span className={`st-sym st-sym-${sy.kind}`} aria-hidden="true">{SYM_GLYPH[sy.kind]}</span>{sy.name}<span className="muted small">{sy.line}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
           {side === "git" && <GitPanel onOpen={(p) => void openFile(p)} onStatus={setBranch} onDiff={(text) => (setOutput(text.split("\n")), setBottom("output"), setBottomOpen(true))} />}
           {side === "build" && (
             <BuildPanel
@@ -266,6 +481,16 @@ export default function StudioPage() {
                   )}
                 </span>
               </div>
+              {g === "L" && activeDoc && (
+                <nav className="st-crumbs" aria-label={t("studio.breadcrumbs")}>
+                  {activeDoc.path.split("/").map((seg, i, a) => <span key={i} className={i === a.length - 1 ? "st-crumb-file" : undefined}>{seg}</span>)}
+                  {crumbs.map((sy) => (
+                    <button key={`${sy.line}:${sy.name}`} type="button" onClick={() => editors.current.get(`L:${activeDoc.path}`)?.goto(sy.line)}>
+                      <span className={`st-sym st-sym-${sy.kind}`} aria-hidden="true">{SYM_GLYPH[sy.kind]}</span>{sy.name}
+                    </button>
+                  ))}
+                </nav>
+              )}
               <div className="st-editors">
                 {docs.map((d) => (
                   <StudioEditor
@@ -276,6 +501,7 @@ export default function StudioPage() {
                     visible={path === d.path}
                     tabSize={tabSize}
                     wrap={wrap}
+                    minimap={view.minimap}
                     onChange={(text) => setDocs((ds) => ds.map((x) => (x.path === d.path ? { ...x, text } : x)))}
                     onSave={() => void save(d.path)}
                     onCursor={(line, col, sel) => setCursor({ line, col, sel })}
@@ -337,12 +563,26 @@ export default function StudioPage() {
           <span title={t("studio.side.git")}>⎇ {branch?.isRepo ? branch.branch : t("studio.noRepo")}{branch?.files.length ? ` · ${branch.files.length}` : ""}</span>
           {problems.length > 0 && <span className="st-warn">⚠ {problems.length}</span>}
           <span className="st-status-fill" role="status">{notice?.text}</span>
-          {activeDoc && <span>{t("studio.lnCol", { line: cursor.line, col: cursor.col })}{cursor.sel ? ` (${cursor.sel})` : ""}</span>}
-          {activeDoc && <span>{t("studio.spaces", { n: tabSize })}</span>}
+          {activeDoc && <button type="button" onClick={() => setPicker({ mode: "files", initial: ":" })}>{t("studio.lnCol", { line: cursor.line, col: cursor.col })}{cursor.sel ? ` (${cursor.sel})` : ""}</button>}
+          {activeDoc && <button type="button" onClick={() => setView({ tabSize: tabSize === 4 ? 2 : 4 })}>{t("studio.spaces", { n: tabSize })}</button>}
+          {activeDoc && <button type="button" aria-pressed={wrap} onClick={() => setView({ wrap: !wrap })}>{t("studio.wrapShort")}</button>}
+          {view.fontSize !== 14 && <button type="button" onClick={() => setView({ fontSize: 14 })}>{Math.round((view.fontSize / 14) * 100)}%</button>}
           {activeDoc && <span>UTF-8</span>}
           {activeDoc && <span className="st-lang">{activeDoc.lang}</span>}
+          <button type="button" title={t("studio.cmd.title")} onClick={() => setPicker({ mode: "commands" })}>⌘ {comboOf("commands")}</button>
         </footer>
       </div>
+
+      {picker && (
+        <QuickPick
+          key={picker.mode}
+          placeholder={t(`studio.pick.${picker.mode}`)}
+          initial={picker.initial}
+          empty={picker.mode === "files" && !files ? t("studio.search.busy") : t("studio.pick.none")}
+          items={pickItems}
+          onClose={() => setPicker(null)}
+        />
+      )}
 
       <ConfirmDialog
         open={!!confirmClose}
@@ -372,6 +612,8 @@ export default function StudioPage() {
   }
 }
 
+const SYM_GLYPH: Record<SymbolInfo["kind"], string> = { class: "◆", function: "ƒ", method: "ƒ", type: "T", const: "π", heading: "#", section: "§" };
+
 function EditorEmpty() {
   const { t } = useI18n();
   return (
@@ -379,11 +621,14 @@ function EditorEmpty() {
       <GhostMark size={56} />
       <p className="muted">{t("studio.emptyEditor")}</p>
       <dl className="st-keys">
+        <dt>{comboOf("quickOpen")}</dt><dd>{t("sc.quickOpen")}</dd>
+        <dt>{comboOf("commands")}</dt><dd>{t("sc.commands")}</dd>
         <dt>Ctrl+S</dt><dd>{t("studio.key.save")}</dd>
         <dt>Ctrl+F</dt><dd>{t("studio.key.find")}</dd>
-        <dt>Ctrl+Shift+F</dt><dd>{t("studio.key.search")}</dd>
-        <dt>Ctrl+`</dt><dd>{t("studio.key.terminal")}</dd>
-        <dt>Ctrl+\</dt><dd>{t("studio.key.split")}</dd>
+        <dt>{comboOf("search")}</dt><dd>{t("studio.key.search")}</dd>
+        <dt>{comboOf("terminal")}</dt><dd>{t("studio.key.terminal")}</dd>
+        <dt>{comboOf("split")}</dt><dd>{t("studio.key.split")}</dd>
+        <dt>{comboOf("format")}</dt><dd>{t("sc.format")}</dd>
         <dt>Ctrl+/</dt><dd>{t("studio.key.comment")}</dd>
         <dt>Alt+Click</dt><dd>{t("studio.key.multi")}</dd>
         <dt>Ctrl+J</dt><dd>{t("studio.key.mentor")}</dd>

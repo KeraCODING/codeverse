@@ -9,6 +9,15 @@ import { bracketMatching, foldGutter, foldKeymap, indentOnInput, indentUnit, syn
 import { autocompletion, closeBrackets, closeBracketsKeymap, completionKeymap, completeAnyWord } from "@codemirror/autocomplete";
 import { search, searchKeymap, highlightSelectionMatches, gotoLine, openSearchPanel } from "@codemirror/search";
 import { tags } from "@lezer/highlight";
+import { showMinimap } from "@replit/codemirror-minimap";
+import { indentationMarkers } from "@replit/codemirror-indentation-markers";
+
+const minimap = showMinimap.compute(["doc"], () => ({
+  create: () => ({ dom: document.createElement("div") }),
+  displayText: "blocks",
+  showOverlay: "mouse-over",
+}));
+const guides = indentationMarkers({ thickness: 1, colors: { light: "#d8d2ec", dark: "#2a2540", activeLight: "#a08be0", activeDark: "#6b55b8" } });
 
 const highlight = HighlightStyle.define([
   { tag: [tags.keyword, tags.controlKeyword, tags.operatorKeyword, tags.definitionKeyword, tags.moduleKeyword, tags.modifier], color: "var(--syn-keyword, #c4a8ff)" },
@@ -41,6 +50,8 @@ const theme = EditorView.theme({
   ".cm-tooltip": { backgroundColor: "var(--card)", border: "1px solid var(--border)", color: "var(--text)" },
   ".cm-tooltip-autocomplete ul li[aria-selected]": { backgroundColor: "color-mix(in srgb, var(--accent) 25%, transparent)", color: "var(--text)" },
   ".cm-foldGutter span": { color: "var(--muted)" },
+  ".cm-minimap-gutter": { borderLeft: "1px solid var(--border)", backgroundColor: "var(--editor-bg, #0b0915)" },
+  ".cm-minimap-overlay": { backgroundColor: "color-mix(in srgb, var(--accent) 18%, transparent) !important" },
 });
 
 export async function languageExtension(lang: string): Promise<Extension> {
@@ -73,6 +84,8 @@ export interface StudioEditorHandle {
   getText(): string;
   getSelection(): string;
   openSearch(): void;
+  /** Replaces the whole document as one undoable edit, keeping the cursor line. */
+  replaceAll(text: string): void;
 }
 
 interface Props {
@@ -81,6 +94,7 @@ interface Props {
   visible: boolean;
   tabSize: number;
   wrap: boolean;
+  minimap?: boolean;
   readOnly?: boolean;
   onChange: (text: string) => void;
   onSave: () => void;
@@ -110,6 +124,7 @@ export const StudioEditor = forwardRef<StudioEditorHandle, Props>(function Studi
             { key: "Mod-s", preventDefault: true, run: () => (cb.current.onSave(), true) },
             { key: "Mod-/", run: toggleComment },
             { key: "Mod-g", run: gotoLine },
+            { key: "Mod-h", run: (v) => (openSearchPanel(v), true) },
             ...closeBracketsKeymap, ...defaultKeymap, ...searchKeymap, ...historyKeymap, ...foldKeymap, ...completionKeymap, indentWithTab,
           ]),
           lang.current.of([]),
@@ -148,10 +163,12 @@ export const StudioEditor = forwardRef<StudioEditorHandle, Props>(function Studi
         indentUnit.of(" ".repeat(p.tabSize)),
         EditorState.tabSize.of(p.tabSize),
         p.wrap ? EditorView.lineWrapping : [],
+        p.minimap ? minimap : [],
+        guides,
         EditorState.readOnly.of(!!p.readOnly),
       ]),
     });
-  }, [p.tabSize, p.wrap, p.readOnly]);
+  }, [p.tabSize, p.wrap, p.minimap, p.readOnly]);
 
   useEffect(() => {
     if (p.visible) requestAnimationFrame(() => view.current?.requestMeasure());
@@ -176,6 +193,14 @@ export const StudioEditor = forwardRef<StudioEditorHandle, Props>(function Studi
     openSearch: () => {
       const v = view.current;
       if (v) openSearchPanel(v);
+    },
+    replaceAll: (text: string) => {
+      const v = view.current;
+      if (!v || text === v.state.doc.toString()) return;
+      const line = v.state.doc.lineAt(v.state.selection.main.head).number;
+      v.dispatch({ changes: { from: 0, to: v.state.doc.length, insert: text } });
+      const l = v.state.doc.line(Math.min(line, v.state.doc.lines));
+      v.dispatch({ selection: { anchor: l.from }, effects: EditorView.scrollIntoView(l.from, { y: "center" }) });
     },
   }));
 
