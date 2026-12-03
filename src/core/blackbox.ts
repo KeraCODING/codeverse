@@ -67,7 +67,7 @@ export function record(kind: BoxKind, text: string, detail?: string) {
 
 /** Starts recording once per window. */
 export function installBlackbox() {
-  if (installed || typeof window === "undefined") return;
+  if (installed || typeof window === "undefined" || location.hash.startsWith("#/hud")) return; // the HUD window would record everything twice
   installed = true;
   record("session", `GhostCoder started · ${navigator.userAgent.match(/Edg\/[\d.]+|Chrome\/[\d.]+/)?.[0] ?? ""}`);
   onEvent((e) => record("event", `${e.type}: ${e.title}`, [e.project, e.detail].filter(Boolean).join(" · ") || undefined));

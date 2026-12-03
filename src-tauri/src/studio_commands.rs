@@ -370,7 +370,11 @@ pub fn backup_read(path: String) -> AppResult<String> {
 /// Daily automatic backup in the app's data folder; keeps the newest 7.
 #[tauri::command]
 pub fn backup_auto(app: AppHandle, json: String) -> AppResult<String> {
-    let dir = app.path().app_data_dir().map_err(|e| aicenter::error::AppError::Launch(e.to_string()))?.join("backups");
+    let base = match crate::portable::data_dir() {
+        Some(d) => d.clone(),
+        None => app.path().app_data_dir().map_err(|e| aicenter::error::AppError::Launch(e.to_string()))?,
+    };
+    let dir = base.join("backups");
     std::fs::create_dir_all(&dir).map_err(|e| aicenter::error::AppError::Launch(e.to_string()))?;
     let day = SystemTime::now().duration_since(SystemTime::UNIX_EPOCH).map(|d| d.as_secs() / 86_400).unwrap_or(0);
     let file = dir.join(format!("ghostcoder-{day}.json"));

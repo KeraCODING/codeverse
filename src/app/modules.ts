@@ -41,6 +41,7 @@ export const MODULES: ModuleDef[] = [
   { id: "archviz", icon: "folder", group: "labs", phase: 9, status: "done", load: () => import("../modules/archviz/ArchVizPage") },
   { id: "archbuilder", icon: "box", group: "labs", phase: 9, status: "done", load: () => import("../modules/archbuilder/ArchBuilderPage") },
   { id: "mathphys", icon: "bolt", group: "labs", phase: 9, status: "done", load: () => import("../modules/mathphys/MathPhysPage") },
+  { id: "netsim", icon: "globe", group: "labs", phase: 12, status: "done", load: () => import("../modules/netsim/NetSimPage") },
   // LABS_PLACEHOLDER
   // ---- practice & simulation ----
   { id: "codereading", icon: "eye", group: "practice", phase: 9, status: "done", load: () => import("../modules/training/CodeReadingPage") },
@@ -58,6 +59,12 @@ export const MODULES: ModuleDef[] = [
   { id: "utilities", icon: "tool", group: "tools", phase: 11, status: "done", load: () => import("../modules/utilities/UtilitiesPage") },
   { id: "ghostlab", icon: "shield", group: "tools", phase: 11, status: "done", load: () => import("../modules/ghostlab/GhostLabPage") },
   { id: "craft", icon: "layers", group: "tools", phase: 11, status: "done", load: () => import("../modules/craft/CraftPage") },
+  { id: "agents", icon: "users", group: "tools", phase: 12, status: "done", load: () => import("../modules/agents/AgentsPage") },
+  { id: "observatory", icon: "eye", group: "tools", phase: 12, status: "done", load: () => import("../modules/agents/ObservatoryPage") },
+  { id: "contracts", icon: "columns", group: "tools", phase: 12, status: "done", load: () => import("../modules/contracts/ContractRadarPage") },
+  { id: "journey", icon: "route", group: "tools", phase: 12, status: "done", load: () => import("../modules/journey/DataJourneyPage") },
+  { id: "upgrades", icon: "arrow", group: "tools", phase: 12, status: "done", load: () => import("../modules/upgrades/UpgradeTheaterPage") },
+  { id: "docsvault", icon: "book", group: "workspace", phase: 12, status: "done", load: () => import("../modules/docsvault/DocsVaultPage") },
   { id: "timeline", icon: "clock", group: "workspace", phase: 11, status: "done", load: () => import("../modules/timeline/TimelinePage") },
   { id: "aicenter", icon: "gauge", group: "tools", phase: 10, status: "done", load: () => import("../modules/aicenter/AiCenterPage") },
   { id: "explain", icon: "spark", group: "tools", phase: 3, status: "done", load: () => import("../modules/explain/ExplainPage") },
@@ -75,6 +82,8 @@ export const MODULES: ModuleDef[] = [
 
   { id: "themes", icon: "palette", group: "system", phase: 11, status: "done", load: () => import("../modules/themes/ThemesPage") },
   { id: "settings", icon: "gear", group: "system", phase: 1, status: "done", load: () => import("../modules/settings/SettingsPage") },
+  { id: "statematrix", icon: "gauge", group: "system", phase: 12, status: "done", load: () => import("../modules/statematrix/StateMatrixPage") },
+  { id: "blackbox", icon: "box", group: "system", phase: 12, status: "done", load: () => import("../modules/blackbox/BlackboxPage") },
   { id: "diagnostics", icon: "gauge", group: "system", phase: 1, status: "done", load: () => import("../modules/diagnostics/DiagnosticsPage") },
 ];
 

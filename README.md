@@ -10,7 +10,7 @@ masaüstü proqramdır. İnterfeys dilləri: Azərbaycan (əsas), Türk, İngili
 ## Yüklə və quraşdır (Windows 10 / 11)
 
 1. [**Releases**](https://github.com/knownns/codeverse/releases/latest) səhifəsindən
-   `GhostCoder_1.0.0_x64-setup.exe` (quraşdırıcı) və ya `GhostCoder_1.0.0_x64-portable.exe` (quraşdırmadan işləyən) faylını yükləyin; internet olmadan işləyir.
+   `GhostCoder_1.1.0_x64-setup.exe` (quraşdırıcı) və ya `GhostCoder_1.1.0_x64-portable.exe` (quraşdırmadan işləyən) faylını yükləyin; internet olmadan işləyir.
 2. Faylı işə salın. Administrator hüququ lazım deyil.
 3. Windows "Windows protected your PC" (SmartScreen) desə: **More info → Run anyway**.
    Bu, quraşdırıcının hələ rəqəmsal imzası olmadığı üçündür.
@@ -21,6 +21,8 @@ Windows Parametrləri → Proqramlar → GhostCoder.
 ## Nələr var
 
 - **Ghost Code Studio** — Visual Studio tipli kod redaktoru: fayl ağacı, tablar, bölünmüş ekran, 17 dil üçün rəngləmə, axtarış/əvəzetmə, daxili terminal (PowerShell, CMD, WSL/Kali), build/test/paketləmə, Git paneli
+- **VS Code üslubu:** Ctrl+P ilə fayl, Ctrl+Shift+P komandalar, naviqasiya zolağı, struktur paneli, formatlama (Shift+Alt+F), minimap, iş düzənləri
+- **Ghost Agents + Agent Observatory, Docs Vault, Contract Radar, Data Journey, Network Simulator, Upgrade Theater, State Matrix, Blackbox, qısayol redaktoru**
 - **Ghost Mentor (Ctrl+J)** — öyrədən AI köməkçi: Ollama ilə internetsiz və ya öz API açarınla (OpenAI, Anthropic, Gemini)
 - **Project Factory, Developer Utilities, Ghost Lab, Reverse Engineering Studio, Visual Timeline, Theme Creator, Mini HUD, Ghost Pulse, canlı panel vidjetləri, ehtiyat nüsxə/bərpa, yeniləmə yoxlanışı**
 - **AI İdarəetmə Mərkəzi** — kompüterdəki AI proqramlarını, CLI agentlərini və lokal modelləri tapır və işə salır; Ollama modellərini yükləyir/silir; CPU/RAM; agent rollarına model təyini

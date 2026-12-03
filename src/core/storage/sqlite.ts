@@ -11,7 +11,9 @@ interface SqlDb {
 
 export async function createSqliteStorage(): Promise<Storage> {
   const { default: Database } = await import("@tauri-apps/plugin-sql");
-  const db: SqlDb = await Database.load("sqlite:user.db");
+  // Portable build: the database lives next to the .exe (the backend decides, from the exe name).
+  const url = await import("@tauri-apps/api/core").then((c) => c.invoke<[boolean, string]>("portable_info")).then((r) => r[1], () => "sqlite:user.db");
+  const db: SqlDb = await Database.load(url);
   const [{ v }] = await db.select<{ v: number }[]>("SELECT COALESCE(MAX(version), 0) AS v FROM _sqlx_migrations");
 
   return {

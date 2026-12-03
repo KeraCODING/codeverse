@@ -66,7 +66,7 @@ export function paletteFor(color: RainColor, light: boolean, accent?: string, cu
 
 /** Modules that stay visually clean (editors, forms, detailed working areas). */
 const QUIET = new Set([
-  "studio", "utilities", "themes", "codelab", "notes", "library", "dbstudio", "apistudio", "archbuilder", "settings", "workspace", "projects",
+  "studio", "utilities", "docsvault", "blackbox", "statematrix", "contracts", "journey", "upgrades", "agents", "themes", "codelab", "notes", "library", "dbstudio", "apistudio", "archbuilder", "settings", "workspace", "projects",
   "compare", "explain", "errors", "company", "incidents", "codereading", "breakcode", "whatif", "lessons",
 ]);
 /** Showcase screens where the effect is fully visible. */

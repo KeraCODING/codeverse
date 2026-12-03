@@ -11,14 +11,14 @@ export const MODE_MODULES: Record<Exclude<WorkMode, "all">, readonly string[]> =
     "dashboard", "progress", "roadmap",
     "lessons", "languages", "fields", "frameworks", "interactive", "visual", "flashcards", "cheatsheets", "security",
     "algoviz", "animations", "compiler", "browser", "knowledge", "galaxy", "mathphys",
-    "codereading", "breakcode", "whatif", "company", "notes",
+    "codereading", "breakcode", "whatif", "company", "notes", "netsim", "docsvault",
   ],
   build: [
     "dashboard", "studio", "factory", "devtools", "utilities", "codelab", "projects", "dbstudio", "apistudio", "archbuilder", "git", "gitviz",
-    "aicenter", "library", "notes", "workspace", "timeline",
+    "aicenter", "agents", "observatory", "upgrades", "docsvault", "library", "notes", "workspace", "timeline",
   ],
   analyze: [
-    "dashboard", "aicenter", "ghostlab", "craft", "timeline", "explain", "errors", "compare", "search", "archviz", "incidents", "knowledge", "progress",
+    "dashboard", "aicenter", "observatory", "ghostlab", "craft", "contracts", "journey", "upgrades", "netsim", "timeline", "explain", "errors", "compare", "search", "archviz", "incidents", "knowledge", "progress",
   ],
 };
 

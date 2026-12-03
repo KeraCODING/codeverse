@@ -1,0 +1,1880 @@
+{
+ "common.off": [
+  "Söndürülüb",
+  "Off",
+  "Kapalı",
+  "Выключено"
+ ],
+ "common.save": [
+  "Saxla",
+  "Save",
+  "Kaydet",
+  "Сохранить"
+ ],
+ "module.agents.title": [
+  "Ghost Agents",
+  "Ghost Agents",
+  "Ghost Agents",
+  "Ghost Agents"
+ ],
+ "module.agents.desc": [
+  "Məqsədi yaz: AI agentləri onu addımlara bölür, hər addımı uyğun rol (arxitekt, proqramçı, test, rəyçi) yerinə yetirir.",
+  "Describe a goal: AI agents split it into steps and each step is done by the right role (architect, coder, tester, reviewer).",
+  "Hedefi yaz: AI ajanları onu adımlara böler, her adımı uygun rol (mimar, geliştirici, testçi, inceleyici) yapar.",
+  "Опишите цель: ИИ-агенты разбивают её на шаги, каждый шаг выполняет нужная роль (архитектор, разработчик, тестировщик, ревьюер)."
+ ],
+ "module.observatory.title": [
+  "Agent Observatory",
+  "Agent Observatory",
+  "Agent Gözlemevi",
+  "Обсерватория агентов"
+ ],
+ "module.observatory.desc": [
+  "Agentlərin canlı işi: addımlar, vaxt xətti, modellər, rollar, sürət və xətalar.",
+  "What the agents are doing, live: steps, timeline, models, roles, speed and failures.",
+  "Ajanların canlı çalışması: adımlar, zaman çizelgesi, modeller, roller, hız ve hatalar.",
+  "Работа агентов вживую: шаги, хронология, модели, роли, скорость и ошибки."
+ ],
+ "module.blackbox.title": [
+  "Ghost Blackbox",
+  "Ghost Blackbox",
+  "Ghost Kara Kutu",
+  "Ghost Blackbox"
+ ],
+ "module.blackbox.desc": [
+  "Proqramın uçuş yazıcısı: hadisələr, keçidlər və xətalar — problemi sonradan izləmək üçün.",
+  "The app's flight recorder: events, navigation and errors — to trace a problem afterwards.",
+  "Uygulamanın uçuş kaydedicisi: olaylar, gezinme ve hatalar — bir sorunu sonradan izlemek için.",
+  "Бортовой самописец приложения: события, переходы и ошибки — чтобы разобрать проблему позже."
+ ],
+ "module.statematrix.title": [
+  "State Matrix",
+  "State Matrix",
+  "Durum Matrisi",
+  "Матрица состояний"
+ ],
+ "module.statematrix.desc": [
+  "Bütün alt sistemlərin canlı vəziyyəti bir cədvəldə: backend, layihə, Git, AI, yaddaş, interfeys.",
+  "Every subsystem's live state in one table: backend, project, Git, AI, storage, interface.",
+  "Tüm alt sistemlerin canlı durumu tek tabloda: backend, proje, Git, AI, depolama, arayüz.",
+  "Живое состояние всех подсистем в одной таблице: бэкенд, проект, Git, ИИ, хранилище, интерфейс."
+ ],
+ "module.docsvault.title": [
+  "Docs Vault",
+  "Docs Vault",
+  "Doküman Kasası",
+  "Хранилище документации"
+ ],
+ "module.docsvault.desc": [
+  "Öz offline sənəd kitabxanan: Markdown, HTML, mətn və kod fayllarını idxal et, qeyd yaz, teq qoy və hamısında axtar.",
+  "Your offline documentation library: import Markdown, HTML, text and code files, write notes, tag them and search everything.",
+  "Çevrimdışı doküman kütüphanen: Markdown, HTML, metin ve kod dosyalarını içe aktar, not yaz, etiketle ve hepsinde ara.",
+  "Ваша офлайн-библиотека документации: импорт Markdown, HTML, текста и кода, заметки, теги и поиск по всему."
+ ],
+ "module.contracts.title": [
+  "Contract Radar",
+  "Contract Radar",
+  "Sözleşme Radarı",
+  "Радар контрактов"
+ ],
+ "module.contracts.desc": [
+  "Serverdəki API marşrutlarını və klientdəki çağırışları tapır, uyğunsuzluqları göstərir.",
+  "Finds the API routes in the server code and the calls in the client code, and shows what does not match.",
+  "Sunucudaki API rotalarını ve istemcideki çağrıları bulur, uyuşmayanları gösterir.",
+  "Находит API-маршруты на сервере и вызовы на клиенте и показывает несоответствия."
+ ],
+ "module.journey.title": [
+  "Data Journey",
+  "Data Journey",
+  "Veri Yolculuğu",
+  "Путь данных"
+ ],
+ "module.journey.desc": [
+  "Bir adı (dəyişən, sahə, açar) layihə boyu izlə: harada yaranır, dəyişir, göstərilir, saxlanılır, göndərilir.",
+  "Follow a name (variable, field, key) through the project: where it is born, changed, shown, stored and sent.",
+  "Bir adı (değişken, alan, anahtar) proje boyunca izle: nerede doğar, değişir, gösterilir, saklanır, gönderilir.",
+  "Проследите имя (переменную, поле, ключ) по проекту: где создаётся, меняется, отображается, хранится и отправляется."
+ ],
+ "module.netsim.title": [
+  "Network Simulator",
+  "Network Simulator",
+  "Ağ Simülatörü",
+  "Симулятор сети"
+ ],
+ "module.netsim.desc": [
+  "Gecikmə, sürət, paket itkisi və protokolu dəyiş — səhifənin necə yükləndiyini mərhələ-mərhələ gör.",
+  "Change latency, bandwidth, packet loss and protocol — see how a page loads, phase by phase.",
+  "Gecikme, hız, paket kaybı ve protokolü değiştir — sayfanın nasıl yüklendiğini adım adım gör.",
+  "Меняйте задержку, скорость, потери и протокол — смотрите, как загружается страница, по фазам."
+ ],
+ "module.upgrades.title": [
+  "Upgrade Theater",
+  "Upgrade Theater",
+  "Yükseltme Sahnesi",
+  "Театр обновлений"
+ ],
+ "module.upgrades.desc": [
+  "Layihənin asılılıqları: hansı yeniləmə təhlükəsizdir, hansı sındıra bilər — əmrlər və plan ilə.",
+  "Your project's dependencies: which upgrades are safe and which may break — with commands and a plan.",
+  "Projenin bağımlılıkları: hangi yükseltme güvenli, hangisi bozabilir — komutlar ve planla.",
+  "Зависимости проекта: какие обновления безопасны, а какие могут сломать — с командами и планом."
+ ],
+ "ag.safety": [
+  "Agentlər faylları özü dəyişmir və əmr işə salmır: nəticə mətn və koddur, onu sən kopyalayır və ya saxlayırsan.",
+  "Agents never change files or run commands on their own: the result is text and code that you copy or save.",
+  "Ajanlar dosyaları kendileri değiştirmez ve komut çalıştırmaz: sonuç, senin kopyaladığın veya kaydettiğin metin ve koddur.",
+  "Агенты сами не меняют файлы и не запускают команды: результат — текст и код, которые вы копируете или сохраняете."
+ ],
+ "ag.goal": [
+  "Məqsəd",
+  "Goal",
+  "Hedef",
+  "Цель"
+ ],
+ "ag.goalPh": [
+  "Məs.: istifadəçi qeydiyyatı üçün REST API və testlər yaz",
+  "E.g. write a REST API for user sign-up, with tests",
+  "Örn.: kullanıcı kaydı için REST API ve testler yaz",
+  "Напр.: напиши REST API регистрации пользователей с тестами"
+ ],
+ "ag.lead": [
+  "Əsas rol",
+  "Lead role",
+  "Ana rol",
+  "Ведущая роль"
+ ],
+ "ag.team": [
+  "Komanda: arxitekt addımlara bölsün",
+  "Team: an architect splits it into steps",
+  "Ekip: mimar adımlara bölsün",
+  "Команда: архитектор разобьёт на шаги"
+ ],
+ "ag.review": [
+  "Sonda rəyçi yoxlasın",
+  "A reviewer checks at the end",
+  "Sonunda inceleyici kontrol etsin",
+  "В конце проверит ревьюер"
+ ],
+ "ag.withTree": [
+  "{name} layihəsinin fayl siyahısını əlavə et",
+  "Include the file list of {name}",
+  "{name} dosya listesini ekle",
+  "Добавить список файлов {name}"
+ ],
+ "ag.extra": [
+  "Əlavə kontekst (kod, xəta, tələblər)",
+  "Extra context (code, errors, requirements)",
+  "Ek bağlam (kod, hata, gereksinimler)",
+  "Дополнительный контекст (код, ошибки, требования)"
+ ],
+ "ag.extraPh": [
+  "Buraya kod və ya xəta mətnini yapışdır…",
+  "Paste code or an error here…",
+  "Buraya kod veya hata metnini yapıştır…",
+  "Вставьте сюда код или текст ошибки…"
+ ],
+ "ag.start": [
+  "Agentləri başlat",
+  "Start agents",
+  "Ajanları başlat",
+  "Запустить агентов"
+ ],
+ "ag.using": [
+  "Model: {provider} · {model} (Ghost Mentor parametrləri)",
+  "Model: {provider} · {model} (Ghost Mentor settings)",
+  "Model: {provider} · {model} (Ghost Mentor ayarları)",
+  "Модель: {provider} · {model} (настройки Ghost Mentor)"
+ ],
+ "ag.none": [
+  "Hələ agent işi yoxdur.",
+  "No agent runs yet.",
+  "Henüz ajan çalışması yok.",
+  "Запусков агентов пока нет."
+ ],
+ "ag.planning": [
+  "Plan hazırlanır…",
+  "Planning…",
+  "Planlanıyor…",
+  "Планирование…"
+ ],
+ "ag.save": [
+  "Layihədə saxla…",
+  "Save to project…",
+  "Projeye kaydet…",
+  "Сохранить в проект…"
+ ],
+ "ag.savePath": [
+  "Faylın layihədəki yolu",
+  "File path in the project",
+  "Projedeki dosya yolu",
+  "Путь файла в проекте"
+ ],
+ "ag.overwrite": [
+  "{path} artıq var. Əvəz edilsin?",
+  "{path} already exists. Overwrite it?",
+  "{path} zaten var. Üzerine yazılsın mı?",
+  "{path} уже существует. Перезаписать?"
+ ],
+ "ag.role.architect": [
+  "Arxitekt",
+  "Architect",
+  "Mimar",
+  "Архитектор"
+ ],
+ "ag.role.coder": [
+  "Proqramçı",
+  "Coder",
+  "Geliştirici",
+  "Разработчик"
+ ],
+ "ag.role.reviewer": [
+  "Rəyçi",
+  "Reviewer",
+  "İnceleyici",
+  "Ревьюер"
+ ],
+ "ag.role.tester": [
+  "Test mühəndisi",
+  "Tester",
+  "Testçi",
+  "Тестировщик"
+ ],
+ "ag.role.debugger": [
+  "Xəta axtaran",
+  "Debugger",
+  "Hata ayıklayıcı",
+  "Отладчик"
+ ],
+ "ag.role.writer": [
+  "Sənədləşdirən",
+  "Writer",
+  "Yazar",
+  "Техписатель"
+ ],
+ "ag.status.planning": [
+  "Planlanır",
+  "Planning",
+  "Planlanıyor",
+  "Планирование"
+ ],
+ "ag.status.running": [
+  "İşləyir",
+  "Running",
+  "Çalışıyor",
+  "Выполняется"
+ ],
+ "ag.status.done": [
+  "Bitdi",
+  "Done",
+  "Tamamlandı",
+  "Готово"
+ ],
+ "ag.status.failed": [
+  "Uğursuz",
+  "Failed",
+  "Başarısız",
+  "Ошибка"
+ ],
+ "ag.status.cancelled": [
+  "Dayandırıldı",
+  "Cancelled",
+  "İptal edildi",
+  "Отменено"
+ ],
+ "ag.step.waiting": [
+  "gözləyir",
+  "waiting",
+  "bekliyor",
+  "ожидает"
+ ],
+ "ag.step.running": [
+  "işləyir",
+  "running",
+  "çalışıyor",
+  "выполняется"
+ ],
+ "ag.step.done": [
+  "bitdi",
+  "done",
+  "tamam",
+  "готово"
+ ],
+ "ag.step.failed": [
+  "uğursuz",
+  "failed",
+  "başarısız",
+  "ошибка"
+ ],
+ "ag.step.skipped": [
+  "keçildi",
+  "skipped",
+  "atlandı",
+  "пропущено"
+ ],
+ "obs.runs": [
+  "İş",
+  "Runs",
+  "Çalışma",
+  "Запусков"
+ ],
+ "obs.live": [
+  "Canlı",
+  "Live",
+  "Canlı",
+  "Активно"
+ ],
+ "obs.success": [
+  "Uğur",
+  "Success",
+  "Başarı",
+  "Успех"
+ ],
+ "obs.avg": [
+  "Orta müddət",
+  "Average time",
+  "Ortalama süre",
+  "Среднее время"
+ ],
+ "obs.calls": [
+  "AI sorğusu",
+  "AI calls",
+  "AI çağrısı",
+  "Вызовов ИИ"
+ ],
+ "obs.chars": [
+  "Yaradılan simvol",
+  "Characters generated",
+  "Üretilen karakter",
+  "Символов создано"
+ ],
+ "obs.mentor": [
+  "Mentor cavabı",
+  "Mentor answers",
+  "Mentor cevabı",
+  "Ответов Mentor"
+ ],
+ "obs.liveTitle": [
+  "İndi işləyənlər",
+  "Running now",
+  "Şu an çalışanlar",
+  "Сейчас выполняются"
+ ],
+ "obs.idle": [
+  "Hazırda işləyən agent yoxdur.",
+  "No agent is running right now.",
+  "Şu an çalışan ajan yok.",
+  "Сейчас агенты не работают."
+ ],
+ "obs.models": [
+  "Modellər",
+  "Models",
+  "Modeller",
+  "Модели"
+ ],
+ "obs.roles": [
+  "Rollar (bitmiş addımlar)",
+  "Roles (finished steps)",
+  "Roller (biten adımlar)",
+  "Роли (завершённые шаги)"
+ ],
+ "obs.timeline": [
+  "İşlərin vaxt xətti",
+  "Run timeline",
+  "Çalışma zaman çizelgesi",
+  "Хронология запусков"
+ ],
+ "obs.clearTitle": [
+  "Bütün agent işləri silinsin?",
+  "Delete all agent runs?",
+  "Tüm ajan çalışmaları silinsin mi?",
+  "Удалить все запуски агентов?"
+ ],
+ "obs.charsShort": [
+  "simvol",
+  "chars",
+  "karakter",
+  "симв."
+ ],
+ "obs.callsShort": [
+  "sorğu",
+  "calls",
+  "çağrı",
+  "вызовов"
+ ],
+ "bb.entries": [
+  "Qeyd",
+  "Entries",
+  "Kayıt",
+  "Записей"
+ ],
+ "bb.errors": [
+  "Xəta",
+  "Errors",
+  "Hata",
+  "Ошибок"
+ ],
+ "bb.sessions": [
+  "Sessiya",
+  "Sessions",
+  "Oturum",
+  "Сессий"
+ ],
+ "bb.recording": [
+  "Yazmaq aktivdir",
+  "Recording on",
+  "Kayıt açık",
+  "Запись включена"
+ ],
+ "bb.privacy": [
+  "Yalnız bu kompüterdə saxlanılır, son 1500 qeyd. Parol və fayl məzmunu yazılmır.",
+  "Stored only on this computer, last 1500 entries. Passwords and file contents are never recorded.",
+  "Yalnızca bu bilgisayarda, son 1500 kayıt. Parolalar ve dosya içerikleri kaydedilmez.",
+  "Хранится только на этом компьютере, последние 1500 записей. Пароли и содержимое файлов не записываются."
+ ],
+ "bb.empty": [
+  "Qeyd yoxdur.",
+  "No entries.",
+  "Kayıt yok.",
+  "Записей нет."
+ ],
+ "bb.details": [
+  "Ətraflı",
+  "Details",
+  "Ayrıntılar",
+  "Подробнее"
+ ],
+ "bb.clearTitle": [
+  "Blackbox təmizlənsin?",
+  "Clear the Blackbox?",
+  "Kara kutu temizlensin mi?",
+  "Очистить Blackbox?"
+ ],
+ "bb.errorsN": [
+  "{n} xəta",
+  "{n} errors",
+  "{n} hata",
+  "Ошибок: {n}"
+ ],
+ "bb.kind.session": [
+  "Başlanğıc",
+  "Start",
+  "Başlangıç",
+  "Запуск"
+ ],
+ "bb.kind.event": [
+  "Hadisə",
+  "Event",
+  "Olay",
+  "Событие"
+ ],
+ "bb.kind.nav": [
+  "Keçid",
+  "Navigation",
+  "Gezinme",
+  "Переход"
+ ],
+ "bb.kind.error": [
+  "Xəta",
+  "Error",
+  "Hata",
+  "Ошибка"
+ ],
+ "bb.kind.rejection": [
+  "Promise xətası",
+  "Promise error",
+  "Promise hatası",
+  "Ошибка Promise"
+ ],
+ "bb.kind.console": [
+  "Konsol xətası",
+  "Console error",
+  "Konsol hatası",
+  "Ошибка консоли"
+ ],
+ "sm.open": [
+  "Aç",
+  "Open",
+  "Aç",
+  "Открыть"
+ ],
+ "sm.custom": [
+  "{n} dəyişdirilib",
+  "{n} customised",
+  "{n} özelleştirildi",
+  "Изменено: {n}"
+ ],
+ "sm.level.ok": [
+  "Qaydasındadır",
+  "OK",
+  "Tamam",
+  "Норма"
+ ],
+ "sm.level.warn": [
+  "Diqqət",
+  "Attention",
+  "Dikkat",
+  "Внимание"
+ ],
+ "sm.level.error": [
+  "Xəta",
+  "Error",
+  "Hata",
+  "Ошибка"
+ ],
+ "sm.level.off": [
+  "Söndürülüb / yoxdur",
+  "Off / none",
+  "Kapalı / yok",
+  "Выкл. / нет"
+ ],
+ "sm.group.runtime": [
+  "İş mühiti",
+  "Runtime",
+  "Çalışma ortamı",
+  "Среда"
+ ],
+ "sm.group.project": [
+  "Layihə",
+  "Project",
+  "Proje",
+  "Проект"
+ ],
+ "sm.group.ai": [
+  "AI",
+  "AI",
+  "AI",
+  "ИИ"
+ ],
+ "sm.group.data": [
+  "Məlumat",
+  "Data",
+  "Veri",
+  "Данные"
+ ],
+ "sm.group.ui": [
+  "İnterfeys",
+  "Interface",
+  "Arayüz",
+  "Интерфейс"
+ ],
+ "sm.row.backend": [
+  "Rust backend",
+  "Rust backend",
+  "Rust backend",
+  "Rust-бэкенд"
+ ],
+ "sm.row.network": [
+  "Şəbəkə",
+  "Network",
+  "Ağ",
+  "Сеть"
+ ],
+ "sm.row.workspace": [
+  "Açıq layihə",
+  "Open project",
+  "Açık proje",
+  "Открытый проект"
+ ],
+ "sm.row.git": [
+  "Git",
+  "Git",
+  "Git",
+  "Git"
+ ],
+ "sm.row.toolchain": [
+  "Build alətləri",
+  "Build tools",
+  "Derleme araçları",
+  "Инструменты сборки"
+ ],
+ "sm.row.terminals": [
+  "Terminallar",
+  "Terminals",
+  "Terminaller",
+  "Терминалы"
+ ],
+ "sm.row.ollama": [
+  "Lokal AI (Ollama)",
+  "Local AI (Ollama)",
+  "Yerel AI (Ollama)",
+  "Локальный ИИ (Ollama)"
+ ],
+ "sm.row.mentor": [
+  "Ghost Mentor",
+  "Ghost Mentor",
+  "Ghost Mentor",
+  "Ghost Mentor"
+ ],
+ "sm.row.agents": [
+  "Agentlər (canlı / hamısı)",
+  "Agents (live / all)",
+  "Ajanlar (canlı / tümü)",
+  "Агенты (активно / всего)"
+ ],
+ "sm.row.storage": [
+  "Lokal yaddaş",
+  "Local storage",
+  "Yerel depolama",
+  "Локальное хранилище"
+ ],
+ "sm.row.backup": [
+  "Avtomatik ehtiyat (son)",
+  "Auto backup (last)",
+  "Otomatik yedek (son)",
+  "Автокопия (последняя)"
+ ],
+ "sm.row.updates": [
+  "Yeniləmə yoxlaması (son)",
+  "Update check (last)",
+  "Güncelleme denetimi (son)",
+  "Проверка обновлений (последняя)"
+ ],
+ "sm.row.timeline": [
+  "Vaxt xətti hadisələri",
+  "Timeline events",
+  "Zaman çizelgesi olayları",
+  "События хронологии"
+ ],
+ "sm.row.blackbox": [
+  "Blackbox qeydləri",
+  "Blackbox entries",
+  "Kara kutu kayıtları",
+  "Записи Blackbox"
+ ],
+ "sm.row.locale": [
+  "Dil",
+  "Language",
+  "Dil",
+  "Язык"
+ ],
+ "sm.row.theme": [
+  "Tema",
+  "Theme",
+  "Tema",
+  "Тема"
+ ],
+ "sm.row.motion": [
+  "Animasiya",
+  "Motion",
+  "Animasyon",
+  "Анимация"
+ ],
+ "sm.row.coderain": [
+  "Code Rain",
+  "Code Rain",
+  "Code Rain",
+  "Code Rain"
+ ],
+ "sm.row.shortcuts": [
+  "Qısayollar",
+  "Shortcuts",
+  "Kısayollar",
+  "Сочетания клавиш"
+ ],
+ "dv.search": [
+  "Sənədlərdə və bələdçilərdə axtar…",
+  "Search your docs and the cheat sheets…",
+  "Dokümanlarda ve kopya kağıtlarında ara…",
+  "Поиск по документам и шпаргалкам…"
+ ],
+ "dv.newNote": [
+  "Yeni qeyd",
+  "New note",
+  "Yeni not",
+  "Новая заметка"
+ ],
+ "dv.importFiles": [
+  "Fayl idxal et…",
+  "Import files…",
+  "Dosya içe aktar…",
+  "Импорт файлов…"
+ ],
+ "dv.importFolder": [
+  "Qovluq idxal et…",
+  "Import folder…",
+  "Klasör içe aktar…",
+  "Импорт папки…"
+ ],
+ "dv.imported": [
+  "{n} sənəd əlavə edildi, {skipped} keçildi (dəstəklənməyən və ya 5 MB-dan böyük).",
+  "{n} documents added, {skipped} skipped (unsupported or over 5 MB).",
+  "{n} doküman eklendi, {skipped} atlandı (desteklenmeyen veya 5 MB üstü).",
+  "Добавлено: {n}, пропущено: {skipped} (не поддерживается или больше 5 МБ)."
+ ],
+ "dv.note": [
+  "Qeyd",
+  "Note",
+  "Not",
+  "Заметка"
+ ],
+ "dv.tags": [
+  "Teqlər (vergüllə)",
+  "Tags (comma separated)",
+  "Etiketler (virgülle)",
+  "Теги (через запятую)"
+ ],
+ "dv.empty": [
+  "Hələ sənəd yoxdur. Fayl idxal et və ya qeyd yaz.",
+  "No documents yet. Import files or write a note.",
+  "Henüz doküman yok. Dosya içe aktar veya not yaz.",
+  "Документов пока нет. Импортируйте файлы или напишите заметку."
+ ],
+ "dv.pick": [
+  "Soldan sənəd seç.",
+  "Pick a document on the left.",
+  "Soldan bir doküman seç.",
+  "Выберите документ слева."
+ ],
+ "dv.deleteTitle": [
+  "Sənəd silinsin?",
+  "Delete document?",
+  "Doküman silinsin mi?",
+  "Удалить документ?"
+ ],
+ "cr.scan": [
+  "{name} layihəsini skan et",
+  "Scan {name}",
+  "{name} projesini tara",
+  "Сканировать {name}"
+ ],
+ "cr.scanning": [
+  "Skan edilir… {n} fayl",
+  "Scanning… {n} files",
+  "Taranıyor… {n} dosya",
+  "Сканирование… файлов: {n}"
+ ],
+ "cr.ask": [
+  "Bu API uyğunsuzluqlarını izah et və necə düzəldiləcəyini göstər.",
+  "Explain these API mismatches and show how to fix them.",
+  "Bu API uyumsuzluklarını açıkla ve nasıl düzeltileceğini göster.",
+  "Объясни эти несоответствия API и покажи, как исправить."
+ ],
+ "cr.routes": [
+  "Marşrut",
+  "Routes",
+  "Rota",
+  "Маршрутов"
+ ],
+ "cr.calls": [
+  "Çağırış",
+  "Calls",
+  "Çağrı",
+  "Вызовов"
+ ],
+ "cr.broken": [
+  "Marşrutu olmayan çağırışlar",
+  "Calls without a route",
+  "Rotası olmayan çağrılar",
+  "Вызовы без маршрута"
+ ],
+ "cr.brokenHelp": [
+  "Klient bu ünvanlara müraciət edir, amma serverdə belə marşrut tapılmadı (404 riski).",
+  "The client calls these addresses but no such route was found on the server (404 risk).",
+  "İstemci bu adreslere istek atıyor ama sunucuda böyle bir rota bulunamadı (404 riski).",
+  "Клиент обращается к этим адресам, но на сервере такого маршрута нет (риск 404)."
+ ],
+ "cr.wrong": [
+  "Yanlış HTTP metodu",
+  "Wrong HTTP method",
+  "Yanlış HTTP metodu",
+  "Неверный HTTP-метод"
+ ],
+ "cr.allowed": [
+  "serverdə",
+  "server has",
+  "sunucuda",
+  "на сервере"
+ ],
+ "cr.unused": [
+  "Çağırılmayan marşrut",
+  "Unused routes",
+  "Kullanılmayan rota",
+  "Неиспользуемых маршрутов"
+ ],
+ "cr.dupes": [
+  "Təkrarlanan marşrutlar",
+  "Duplicate routes",
+  "Yinelenen rotalar",
+  "Повторяющиеся маршруты"
+ ],
+ "cr.noRoutes": [
+  "Server marşrutu tapılmadı. Dəstəklənir: Express, Fastify, FastAPI, Flask, NestJS, Spring, ASP.NET, Go, Axum, Actix.",
+  "No server routes found. Supported: Express, Fastify, FastAPI, Flask, NestJS, Spring, ASP.NET, Go, Axum, Actix.",
+  "Sunucu rotası bulunamadı. Desteklenen: Express, Fastify, FastAPI, Flask, NestJS, Spring, ASP.NET, Go, Axum, Actix.",
+  "Серверные маршруты не найдены. Поддерживаются: Express, Fastify, FastAPI, Flask, NestJS, Spring, ASP.NET, Go, Axum, Actix."
+ ],
+ "cr.map": [
+  "API xəritəsi",
+  "API map",
+  "API haritası",
+  "Карта API"
+ ],
+ "cr.method": [
+  "Metod",
+  "Method",
+  "Metot",
+  "Метод"
+ ],
+ "cr.path": [
+  "Yol",
+  "Path",
+  "Yol",
+  "Путь"
+ ],
+ "cr.framework": [
+  "Freymvork",
+  "Framework",
+  "Çatı",
+  "Фреймворк"
+ ],
+ "cr.where": [
+  "Harada",
+  "Where",
+  "Nerede",
+  "Где"
+ ],
+ "cr.used": [
+  "İstifadə",
+  "Used",
+  "Kullanılıyor",
+  "Используется"
+ ],
+ "dj.placeholder": [
+  "Ad: məs. userEmail, total, orders",
+  "Name: e.g. userEmail, total, orders",
+  "Ad: örn. userEmail, total, orders",
+  "Имя: напр. userEmail, total, orders"
+ ],
+ "dj.trace": [
+  "İzlə",
+  "Trace",
+  "İzle",
+  "Проследить"
+ ],
+ "dj.summary": [
+  "\"{name}\": {files} faylda {n} yer.",
+  "\"{name}\": {n} places in {files} files.",
+  "\"{name}\": {files} dosyada {n} yer.",
+  "«{name}»: {n} мест в {files} файлах."
+ ],
+ "dj.ask": [
+  "\"{name}\" məlumatının layihədəki yolunu izah et: harada yaranır, necə dəyişir, risklər nələrdir?",
+  "Explain the journey of \"{name}\" in this project: where it is created, how it changes, and what the risks are.",
+  "\"{name}\" verisinin projedeki yolculuğunu açıkla: nerede oluşur, nasıl değişir, riskler neler?",
+  "Объясни путь «{name}» в проекте: где создаётся, как меняется и какие есть риски."
+ ],
+ "dj.stage.define": [
+  "Yaranır",
+  "Defined",
+  "Tanımlanır",
+  "Объявление"
+ ],
+ "dj.stage.import": [
+  "İdxal",
+  "Imported",
+  "İçe aktarılır",
+  "Импорт"
+ ],
+ "dj.stage.write": [
+  "Dəyişir",
+  "Changed",
+  "Değişir",
+  "Изменение"
+ ],
+ "dj.stage.read": [
+  "Oxunur",
+  "Read",
+  "Okunur",
+  "Чтение"
+ ],
+ "dj.stage.render": [
+  "Göstərilir",
+  "Shown",
+  "Gösterilir",
+  "Отображение"
+ ],
+ "dj.stage.storage": [
+  "Saxlanılır",
+  "Stored",
+  "Saklanır",
+  "Хранение"
+ ],
+ "dj.stage.network": [
+  "Göndərilir",
+  "Sent",
+  "Gönderilir",
+  "Отправка"
+ ],
+ "dj.stage.test": [
+  "Test",
+  "Test",
+  "Test",
+  "Тест"
+ ],
+ "ns.rttMs": [
+  "Gecikmə (RTT)",
+  "Latency (RTT)",
+  "Gecikme (RTT)",
+  "Задержка (RTT)"
+ ],
+ "ns.mbps": [
+  "Sürət",
+  "Bandwidth",
+  "Bant genişliği",
+  "Скорость"
+ ],
+ "ns.lossPct": [
+  "Paket itkisi",
+  "Packet loss",
+  "Paket kaybı",
+  "Потери пакетов"
+ ],
+ "ns.serverMs": [
+  "Server cavab vaxtı",
+  "Server time",
+  "Sunucu süresi",
+  "Время сервера"
+ ],
+ "ns.htmlKb": [
+  "HTML ölçüsü",
+  "HTML size",
+  "HTML boyutu",
+  "Размер HTML"
+ ],
+ "ns.resources": [
+  "Resurs sayı (JS, CSS, şəkil)",
+  "Resources (JS, CSS, images)",
+  "Kaynak sayısı (JS, CSS, görsel)",
+  "Ресурсов (JS, CSS, картинки)"
+ ],
+ "ns.resourceKb": [
+  "Resurs ölçüsü",
+  "Resource size",
+  "Kaynak boyutu",
+  "Размер ресурса"
+ ],
+ "ns.proto": [
+  "Protokol",
+  "Protocol",
+  "Protokol",
+  "Протокол"
+ ],
+ "ns.noTls": [
+  "Şifrəsiz (HTTP)",
+  "No encryption (HTTP)",
+  "Şifresiz (HTTP)",
+  "Без шифрования (HTTP)"
+ ],
+ "ns.dnsCached": [
+  "DNS keşdədir",
+  "DNS cached",
+  "DNS önbellekte",
+  "DNS в кэше"
+ ],
+ "ns.total": [
+  "Ümumi yüklənmə",
+  "Total load time",
+  "Toplam yükleme",
+  "Общая загрузка"
+ ],
+ "ns.rts": [
+  "Gediş-gəliş (RTT)",
+  "Round trips",
+  "Gidiş-dönüş",
+  "Круговых задержек"
+ ],
+ "ns.bytes": [
+  "Həcm",
+  "Data",
+  "Veri",
+  "Объём"
+ ],
+ "ns.waterfall": [
+  "Yüklənmə şəlaləsi",
+  "Load waterfall",
+  "Yükleme şelalesi",
+  "Водопад загрузки"
+ ],
+ "ns.more": [
+  "+{n} resurs daha (eyni qayda ilə)",
+  "+{n} more resources (same pattern)",
+  "+{n} kaynak daha (aynı düzen)",
+  "Ещё {n} ресурсов (по той же схеме)"
+ ],
+ "ns.model": [
+  "Model: DNS/TCP/TLS gediş-gəlişləri, TCP slow start (10 seqment), sürət limiti, itki üçün əlavə RTT. Təhsil üçün sadələşdirilmiş, paket səviyyəsində emulyasiya deyil.",
+  "Model: DNS/TCP/TLS round trips, TCP slow start (10 segments), bandwidth limit, one extra RTT per loss. Simplified for learning, not a packet-level emulation.",
+  "Model: DNS/TCP/TLS gidiş-dönüşleri, TCP yavaş başlangıç (10 segment), bant sınırı, kayıp başına ek RTT. Öğrenme için basitleştirilmiş; paket düzeyinde emülasyon değil.",
+  "Модель: круги DNS/TCP/TLS, медленный старт TCP (10 сегментов), предел скорости, +1 RTT на потерю. Упрощено для обучения, не эмуляция пакетов."
+ ],
+ "ns.learn": [
+  "Nə öyrənirik",
+  "What to notice",
+  "Neye dikkat etmeli",
+  "На что обратить внимание"
+ ],
+ "ns.tip.rtt": [
+  "Gecikmə sürətdən çox vacibdir: kiçik fayllar üçün hər gediş-gəliş saniyənin hissəsidir.",
+  "Latency matters more than bandwidth: for small files every round trip counts.",
+  "Gecikme hızdan daha önemlidir: küçük dosyalarda her gidiş-dönüş önemlidir.",
+  "Задержка важнее скорости: для мелких файлов важен каждый круг."
+ ],
+ "ns.tip.slowstart": [
+  "TCP slow start: yeni bağlantı yavaş başlayır, ona görə böyük fayl bir neçə RTT çəkir.",
+  "TCP slow start: a new connection starts slowly, so a big file costs several round trips.",
+  "TCP yavaş başlangıç: yeni bağlantı yavaş başlar, büyük dosya birkaç RTT sürer.",
+  "Медленный старт TCP: новое соединение разгоняется постепенно, большой файл — несколько RTT."
+ ],
+ "ns.tip.tls": [
+  "TLS 1.3 əl sıxmanı bir RTT-yə endirir (TLS 1.2 — iki).",
+  "TLS 1.3 cuts the handshake to one round trip (TLS 1.2 needs two).",
+  "TLS 1.3 el sıkışmayı tek RTT'ye indirir (TLS 1.2 iki).",
+  "TLS 1.3 сокращает рукопожатие до одного RTT (TLS 1.2 — два)."
+ ],
+ "ns.tip.h2": [
+  "HTTP/2 bütün faylları bir bağlantıda göndərir; HTTP/1.1 ən çox 6 paralel bağlantı açır.",
+  "HTTP/2 sends every file over one connection; HTTP/1.1 opens at most 6 parallel connections.",
+  "HTTP/2 tüm dosyaları tek bağlantıda gönderir; HTTP/1.1 en fazla 6 paralel bağlantı açar.",
+  "HTTP/2 передаёт всё по одному соединению; HTTP/1.1 открывает до 6 параллельных."
+ ],
+ "ns.tip.h3": [
+  "HTTP/3 (QUIC) UDP üzərində işləyir: əl sıxma bir RTT, itki yalnız öz axınını dayandırır.",
+  "HTTP/3 (QUIC) runs over UDP: one-RTT handshake, and a loss only stalls its own stream.",
+  "HTTP/3 (QUIC) UDP üzerinde çalışır: tek RTT el sıkışma, kayıp yalnızca kendi akışını durdurur.",
+  "HTTP/3 (QUIC) работает поверх UDP: рукопожатие за 1 RTT, потеря тормозит только свой поток."
+ ],
+ "ns.tip.loss": [
+  "İtki olanda HTTP/2 bütün axınları gözlədir (head-of-line blocking) — itkini artırıb HTTP/2 ilə HTTP/3-ü müqayisə et.",
+  "With loss HTTP/2 stalls every stream (head-of-line blocking) — raise loss and compare HTTP/2 with HTTP/3.",
+  "Kayıpta HTTP/2 tüm akışları bekletir (head-of-line blocking) — kaybı artırıp HTTP/2 ile HTTP/3'ü karşılaştır.",
+  "При потерях HTTP/2 тормозит все потоки (head-of-line blocking) — увеличьте потери и сравните с HTTP/3."
+ ],
+ "ns.phase.dns": [
+  "DNS",
+  "DNS",
+  "DNS",
+  "DNS"
+ ],
+ "ns.phase.tcp": [
+  "TCP əl sıxma",
+  "TCP handshake",
+  "TCP el sıkışma",
+  "TCP-рукопожатие"
+ ],
+ "ns.phase.tls": [
+  "TLS",
+  "TLS",
+  "TLS",
+  "TLS"
+ ],
+ "ns.phase.quic": [
+  "QUIC + TLS",
+  "QUIC + TLS",
+  "QUIC + TLS",
+  "QUIC + TLS"
+ ],
+ "ns.phase.wait": [
+  "Cavab gözləmə",
+  "Waiting (TTFB)",
+  "Bekleme (TTFB)",
+  "Ожидание (TTFB)"
+ ],
+ "ns.phase.download": [
+  "Yükləmə",
+  "Download",
+  "İndirme",
+  "Загрузка"
+ ],
+ "ns.preset.fiber": [
+  "Fiber",
+  "Fibre",
+  "Fiber",
+  "Оптоволокно"
+ ],
+ "ns.preset.wifi": [
+  "Ev Wi-Fi",
+  "Home Wi-Fi",
+  "Ev Wi-Fi",
+  "Домашний Wi-Fi"
+ ],
+ "ns.preset.fourG": [
+  "4G",
+  "4G",
+  "4G",
+  "4G"
+ ],
+ "ns.preset.threeG": [
+  "3G",
+  "3G",
+  "3G",
+  "3G"
+ ],
+ "ns.preset.satellite": [
+  "Peyk",
+  "Satellite",
+  "Uydu",
+  "Спутник"
+ ],
+ "ns.preset.bad": [
+  "Pis şəbəkə",
+  "Bad network",
+  "Kötü ağ",
+  "Плохая сеть"
+ ],
+ "up.scan": [
+  "{name}: asılılıqları oxu",
+  "{name}: read dependencies",
+  "{name}: bağımlılıkları oku",
+  "{name}: прочитать зависимости"
+ ],
+ "up.check": [
+  "Ən son versiyaları yoxla ({n})",
+  "Check latest versions ({n})",
+  "En son sürümleri denetle ({n})",
+  "Проверить последние версии ({n})"
+ ],
+ "up.checking": [
+  "Yoxlanılır {n}/{total}…",
+  "Checking {n}/{total}…",
+  "Denetleniyor {n}/{total}…",
+  "Проверка {n}/{total}…"
+ ],
+ "up.dev": [
+  "Dev asılılıqları da göstər",
+  "Include dev dependencies",
+  "Dev bağımlılıklarını da göster",
+  "Показывать dev-зависимости"
+ ],
+ "up.privacy": [
+  "Yalnız paket adları npm, crates.io, PyPI və Go proxy reyestrlərinə göndərilir, yalnız düyməni basanda. Heç nə quraşdırılmır.",
+  "Only package names are sent to the npm, crates.io, PyPI and Go proxy registries, only when you press the button. Nothing is installed.",
+  "Yalnızca paket adları npm, crates.io, PyPI ve Go proxy kayıtlarına, yalnızca düğmeye bastığında gönderilir. Hiçbir şey kurulmaz.",
+  "В реестры npm, crates.io, PyPI и Go proxy отправляются только имена пакетов и только по кнопке. Ничего не устанавливается."
+ ],
+ "up.offline": [
+  "İnternet yoxdur: versiyaları yoxlamaq üçün qoşul.",
+  "No internet: connect to check versions.",
+  "İnternet yok: sürümleri denetlemek için bağlan.",
+  "Нет интернета: подключитесь для проверки версий."
+ ],
+ "up.found": [
+  "{n} asılılıq tapıldı",
+  "{n} dependencies found",
+  "{n} bağımlılık bulundu",
+  "Найдено зависимостей: {n}"
+ ],
+ "up.bump.major": [
+  "Böyük (sındıra bilər)",
+  "Major (may break)",
+  "Büyük (bozabilir)",
+  "Мажорные (могут сломать)"
+ ],
+ "up.bump.minor": [
+  "Yeni imkanlar",
+  "Minor (features)",
+  "Küçük (özellikler)",
+  "Минорные (функции)"
+ ],
+ "up.bump.patch": [
+  "Düzəlişlər (təhlükəsiz)",
+  "Patch (safe)",
+  "Yama (güvenli)",
+  "Патчи (безопасно)"
+ ],
+ "up.bump.same": [
+  "Ən son",
+  "Up to date",
+  "Güncel",
+  "Актуальные"
+ ],
+ "up.bump.unknown": [
+  "Naməlum",
+  "Unknown",
+  "Bilinmiyor",
+  "Неизвестно"
+ ],
+ "up.help.patch": [
+  "Xəta düzəlişləri: adətən dərhal yeniləmək olar.",
+  "Bug fixes: usually safe to apply right away.",
+  "Hata düzeltmeleri: genelde hemen uygulanabilir.",
+  "Исправления ошибок: обычно можно сразу."
+ ],
+ "up.help.minor": [
+  "Yeni imkanlar, uyğunluq saxlanılır: yenilə və testləri işə sal.",
+  "New features, compatible: upgrade and run the tests.",
+  "Yeni özellikler, uyumlu: yükselt ve testleri çalıştır.",
+  "Новые функции, совместимо: обновите и запустите тесты."
+ ],
+ "up.help.major": [
+  "Uyğunsuz dəyişikliklər ola bilər: dəyişiklik qeydlərini oxu, ayrıca budaqda yenilə.",
+  "May contain breaking changes: read the changelog and upgrade on a separate branch.",
+  "Uyumsuz değişiklikler olabilir: değişiklik günlüğünü oku, ayrı bir dalda yükselt.",
+  "Возможны несовместимые изменения: прочитайте changelog и обновляйте в отдельной ветке."
+ ],
+ "up.copyCmds": [
+  "Əmrləri kopyala",
+  "Copy commands",
+  "Komutları kopyala",
+  "Копировать команды"
+ ],
+ "up.ask": [
+  "Bu böyük versiya yeniləmələrində nə dəyişir və koda necə uyğunlaşdırmaq lazımdır?",
+  "What changes in these major upgrades and how should the code be adapted?",
+  "Bu büyük sürüm yükseltmelerinde neler değişiyor ve kod nasıl uyarlanmalı?",
+  "Что меняется в этих мажорных обновлениях и как адаптировать код?"
+ ],
+ "up.errors": [
+  "{n} paket yoxlanmadı",
+  "{n} packages could not be checked",
+  "{n} paket denetlenemedi",
+  "Не удалось проверить: {n}"
+ ],
+ "up.plan": [
+  "Təhlükəsiz yeniləmə planı",
+  "Safe upgrade plan",
+  "Güvenli yükseltme planı",
+  "План безопасного обновления"
+ ],
+ "up.planHelp": [
+  "Düzəlişlər və yeni imkanlar. Terminalda işə sal, sonra build və testləri yoxla.",
+  "Patches and minor upgrades. Run them in the terminal, then build and test.",
+  "Yamalar ve küçük yükseltmeler. Terminalde çalıştır, sonra derle ve test et.",
+  "Патчи и минорные обновления. Запустите в терминале, затем сборка и тесты."
+ ],
+ "settings.shortcuts.title": [
+  "Klaviatura qısayolları",
+  "Keyboard shortcuts",
+  "Klavye kısayolları",
+  "Сочетания клавиш"
+ ],
+ "sc.intro": [
+  "Qısayolu dəyişmək üçün üstünə bas və yeni düymələri sıx. Düymələr klaviatura dilindən asılı deyil.",
+  "Click a shortcut and press the new keys. Keys work the same on every keyboard layout.",
+  "Bir kısayola tıkla ve yeni tuşlara bas. Tuşlar her klavye düzeninde aynı çalışır.",
+  "Нажмите на сочетание и введите новые клавиши. Работает одинаково на любой раскладке."
+ ],
+ "sc.filter": [
+  "Qısayol axtar…",
+  "Filter shortcuts…",
+  "Kısayol ara…",
+  "Фильтр сочетаний…"
+ ],
+ "sc.press": [
+  "Düymələri sıx… (Esc — ləğv)",
+  "Press keys… (Esc to cancel)",
+  "Tuşlara bas… (Esc iptal)",
+  "Нажмите клавиши… (Esc — отмена)"
+ ],
+ "sc.conflict": [
+  "Artıq istifadə olunur: {names}",
+  "Already used by: {names}",
+  "Zaten kullanılıyor: {names}",
+  "Уже используется: {names}"
+ ],
+ "sc.disable": [
+  "Söndür",
+  "Disable",
+  "Devre dışı",
+  "Отключить"
+ ],
+ "sc.reset": [
+  "Standarta qaytar",
+  "Reset",
+  "Sıfırla",
+  "Сбросить"
+ ],
+ "sc.resetAll": [
+  "Hamısını standarta qaytar",
+  "Reset all",
+  "Tümünü sıfırla",
+  "Сбросить все"
+ ],
+ "sc.fixed": [
+  "Redaktorun daxili qısayolları (dəyişmir)",
+  "Built-in editor keys (fixed)",
+  "Düzenleyici yerleşik tuşları (sabit)",
+  "Встроенные клавиши редактора (фиксированы)"
+ ],
+ "sc.globalNote": [
+  "Ctrl+Shift+G (proqramı göstər/gizlət) sistem səviyyəsində qeydiyyatdadır və burada dəyişmir.",
+  "Ctrl+Shift+G (show/hide the app) is registered system-wide and cannot be changed here.",
+  "Ctrl+Shift+G (uygulamayı göster/gizle) sistem genelinde kayıtlıdır ve burada değiştirilemez.",
+  "Ctrl+Shift+G (показать/скрыть приложение) зарегистрировано в системе и здесь не меняется."
+ ],
+ "sc.edit": [
+  "Qısayolları dəyiş",
+  "Edit shortcuts",
+  "Kısayolları düzenle",
+  "Изменить сочетания"
+ ],
+ "sc.scope.global": [
+  "hər yerdə",
+  "everywhere",
+  "her yerde",
+  "везде"
+ ],
+ "sc.scope.studio": [
+  "Code Studio",
+  "Code Studio",
+  "Code Studio",
+  "Code Studio"
+ ],
+ "sc.palette": [
+  "Komanda paneli",
+  "Command palette",
+  "Komut paleti",
+  "Палитра команд"
+ ],
+ "sc.mentor": [
+  "Ghost Mentor",
+  "Ghost Mentor",
+  "Ghost Mentor",
+  "Ghost Mentor"
+ ],
+ "sc.sidebar": [
+  "Yan menyunu yığ/aç",
+  "Toggle sidebar",
+  "Kenar çubuğunu aç/kapat",
+  "Свернуть меню"
+ ],
+ "sc.favorite": [
+  "Sevimlilərə əlavə et",
+  "Add to favourites",
+  "Favorilere ekle",
+  "В избранное"
+ ],
+ "sc.notifications": [
+  "Bildirişlər",
+  "Notifications",
+  "Bildirimler",
+  "Уведомления"
+ ],
+ "sc.theme": [
+  "Tünd/açıq tema",
+  "Dark/light theme",
+  "Koyu/açık tema",
+  "Тёмная/светлая тема"
+ ],
+ "sc.home": [
+  "Ana səhifə",
+  "Home",
+  "Ana sayfa",
+  "Главная"
+ ],
+ "sc.quickOpen": [
+  "Faylı tez aç",
+  "Quick open file",
+  "Dosyayı hızlı aç",
+  "Быстро открыть файл"
+ ],
+ "sc.commands": [
+  "Studio komandaları",
+  "Studio commands",
+  "Studio komutları",
+  "Команды Studio"
+ ],
+ "sc.saveAll": [
+  "Hamısını saxla",
+  "Save all",
+  "Tümünü kaydet",
+  "Сохранить всё"
+ ],
+ "sc.terminal": [
+  "Terminal paneli",
+  "Terminal panel",
+  "Terminal paneli",
+  "Панель терминала"
+ ],
+ "sc.search": [
+  "Layihədə axtar",
+  "Search in project",
+  "Projede ara",
+  "Поиск по проекту"
+ ],
+ "sc.explorer": [
+  "Fayllar paneli",
+  "Explorer",
+  "Gezgin",
+  "Проводник"
+ ],
+ "sc.outline": [
+  "Simvola keç",
+  "Go to symbol",
+  "Sembole git",
+  "Перейти к символу"
+ ],
+ "sc.split": [
+  "Ekranı böl",
+  "Split editor",
+  "Düzenleyiciyi böl",
+  "Разделить редактор"
+ ],
+ "sc.closeTab": [
+  "Tabı bağla",
+  "Close tab",
+  "Sekmeyi kapat",
+  "Закрыть вкладку"
+ ],
+ "sc.nextTab": [
+  "Növbəti tab",
+  "Next tab",
+  "Sonraki sekme",
+  "Следующая вкладка"
+ ],
+ "sc.prevTab": [
+  "Əvvəlki tab",
+  "Previous tab",
+  "Önceki sekme",
+  "Предыдущая вкладка"
+ ],
+ "sc.format": [
+  "Kodu formatla",
+  "Format document",
+  "Belgeyi biçimlendir",
+  "Форматировать документ"
+ ],
+ "sc.wrap": [
+  "Sətir sürüşdürmə",
+  "Word wrap",
+  "Satır kaydırma",
+  "Перенос строк"
+ ],
+ "sc.minimap": [
+  "Minimap",
+  "Minimap",
+  "Mini harita",
+  "Мини-карта"
+ ],
+ "sc.zoomIn": [
+  "Böyüt",
+  "Zoom in",
+  "Yakınlaştır",
+  "Увеличить"
+ ],
+ "sc.zoomOut": [
+  "Kiçilt",
+  "Zoom out",
+  "Uzaklaştır",
+  "Уменьшить"
+ ],
+ "sc.zoomReset": [
+  "Ölçünü sıfırla",
+  "Reset zoom",
+  "Yakınlaştırmayı sıfırla",
+  "Сбросить масштаб"
+ ],
+ "studio.key.replace": [
+  "Əvəz et",
+  "Replace",
+  "Değiştir",
+  "Заменить"
+ ],
+ "studio.key.goto": [
+  "Sətrə keç",
+  "Go to line",
+  "Satıra git",
+  "Перейти к строке"
+ ],
+ "studio.key.nextMatch": [
+  "Növbəti eyni sözü seç",
+  "Select next occurrence",
+  "Sonraki eşleşmeyi seç",
+  "Выбрать следующее вхождение"
+ ],
+ "studio.key.moveLine": [
+  "Sətri yuxarı/aşağı daşı",
+  "Move line up/down",
+  "Satırı yukarı/aşağı taşı",
+  "Переместить строку"
+ ],
+ "studio.key.fold": [
+  "Blok yığ",
+  "Fold block",
+  "Bloğu katla",
+  "Свернуть блок"
+ ],
+ "studio.key.unfold": [
+  "Blok aç",
+  "Unfold block",
+  "Bloğu aç",
+  "Развернуть блок"
+ ],
+ "studio.key.undo": [
+  "Geri al / təkrarla",
+  "Undo / redo",
+  "Geri al / yinele",
+  "Отменить / повторить"
+ ],
+ "studio.side.outline": [
+  "Struktur",
+  "Outline",
+  "Ana hat",
+  "Структура"
+ ],
+ "studio.outline.none": [
+  "Bu faylda simvol tapılmadı.",
+  "No symbols found in this file.",
+  "Bu dosyada sembol bulunamadı.",
+  "В этом файле нет символов."
+ ],
+ "studio.breadcrumbs": [
+  "Naviqasiya zolağı",
+  "Breadcrumbs",
+  "İçerik haritası",
+  "Навигационная цепочка"
+ ],
+ "studio.wrapShort": [
+  "Sürüşdürmə",
+  "Wrap",
+  "Kaydır",
+  "Перенос"
+ ],
+ "studio.format.done": [
+  "Formatlandı",
+  "Formatted",
+  "Biçimlendirildi",
+  "Отформатировано"
+ ],
+ "studio.format.failed": [
+  "Formatlamaq alınmadı: {msg}",
+  "Could not format: {msg}",
+  "Biçimlendirilemedi: {msg}",
+  "Не удалось отформатировать: {msg}"
+ ],
+ "studio.format.unsupported": [
+  "{lang} üçün formatlayıcı yoxdur (JS, TS, JSON, CSS, HTML, Markdown, YAML dəstəklənir).",
+  "No formatter for {lang} (JS, TS, JSON, CSS, HTML, Markdown and YAML are supported).",
+  "{lang} için biçimlendirici yok (JS, TS, JSON, CSS, HTML, Markdown, YAML desteklenir).",
+  "Нет форматтера для {lang} (поддерживаются JS, TS, JSON, CSS, HTML, Markdown, YAML)."
+ ],
+ "studio.layout.name": [
+  "Düzənin adı",
+  "Layout name",
+  "Düzen adı",
+  "Имя макета"
+ ],
+ "studio.layout.default": [
+  "Düzən",
+  "Layout",
+  "Düzen",
+  "Макет"
+ ],
+ "studio.layout.saved": [
+  "Düzən saxlandı: {name}",
+  "Layout saved: {name}",
+  "Düzen kaydedildi: {name}",
+  "Макет сохранён: {name}"
+ ],
+ "studio.layout.files": [
+  "{n} fayl",
+  "{n} files",
+  "{n} dosya",
+  "Файлов: {n}"
+ ],
+ "studio.layout.delete": [
+  "Düzəni sil",
+  "Delete layout",
+  "Düzeni sil",
+  "Удалить макет"
+ ],
+ "studio.pick.files": [
+  "Fayl adı yaz… (> komandalar, @ simvollar, :sətir)",
+  "Type a file name… (> commands, @ symbols, :line)",
+  "Dosya adı yaz… (> komutlar, @ semboller, :satır)",
+  "Имя файла… (> команды, @ символы, :строка)"
+ ],
+ "studio.pick.commands": [
+  "Komanda yaz…",
+  "Type a command…",
+  "Komut yaz…",
+  "Введите команду…"
+ ],
+ "studio.pick.symbols": [
+  "Simvola keç…",
+  "Go to symbol…",
+  "Sembole git…",
+  "Перейти к символу…"
+ ],
+ "studio.pick.layouts": [
+  "Düzən seç…",
+  "Pick a layout…",
+  "Düzen seç…",
+  "Выберите макет…"
+ ],
+ "studio.pick.none": [
+  "Heç nə tapılmadı",
+  "Nothing found",
+  "Hiçbir şey bulunamadı",
+  "Ничего не найдено"
+ ],
+ "studio.sym.class": [
+  "sinif",
+  "class",
+  "sınıf",
+  "класс"
+ ],
+ "studio.sym.function": [
+  "funksiya",
+  "function",
+  "fonksiyon",
+  "функция"
+ ],
+ "studio.sym.method": [
+  "metod",
+  "method",
+  "metot",
+  "метод"
+ ],
+ "studio.sym.type": [
+  "tip",
+  "type",
+  "tip",
+  "тип"
+ ],
+ "studio.sym.const": [
+  "sabit",
+  "constant",
+  "sabit",
+  "константа"
+ ],
+ "studio.sym.heading": [
+  "başlıq",
+  "heading",
+  "başlık",
+  "заголовок"
+ ],
+ "studio.sym.section": [
+  "bölmə",
+  "section",
+  "bölüm",
+  "раздел"
+ ],
+ "studio.cmd.title": [
+  "Studio komandaları",
+  "Studio commands",
+  "Studio komutları",
+  "Команды Studio"
+ ],
+ "studio.cmd.quickOpen": [
+  "Fayl aç…",
+  "Go to file…",
+  "Dosyaya git…",
+  "Перейти к файлу…"
+ ],
+ "studio.cmd.save": [
+  "Saxla",
+  "Save",
+  "Kaydet",
+  "Сохранить"
+ ],
+ "studio.cmd.saveAll": [
+  "Hamısını saxla",
+  "Save all",
+  "Tümünü kaydet",
+  "Сохранить всё"
+ ],
+ "studio.cmd.format": [
+  "Kodu formatla",
+  "Format document",
+  "Belgeyi biçimlendir",
+  "Форматировать документ"
+ ],
+ "studio.cmd.goSymbol": [
+  "Simvola keç…",
+  "Go to symbol…",
+  "Sembole git…",
+  "Перейти к символу…"
+ ],
+ "studio.cmd.gotoLine": [
+  "Sətrə keç…",
+  "Go to line…",
+  "Satıra git…",
+  "Перейти к строке…"
+ ],
+ "studio.cmd.find": [
+  "Faylda axtar / əvəz et",
+  "Find / replace",
+  "Bul / değiştir",
+  "Найти / заменить"
+ ],
+ "studio.cmd.searchProject": [
+  "Layihədə axtar",
+  "Search in project",
+  "Projede ara",
+  "Поиск по проекту"
+ ],
+ "studio.cmd.newFile": [
+  "Yeni fayl…",
+  "New file…",
+  "Yeni dosya…",
+  "Новый файл…"
+ ],
+ "studio.cmd.newFolder": [
+  "Yeni qovluq…",
+  "New folder…",
+  "Yeni klasör…",
+  "Новая папка…"
+ ],
+ "studio.cmd.closeTab": [
+  "Tabı bağla",
+  "Close tab",
+  "Sekmeyi kapat",
+  "Закрыть вкладку"
+ ],
+ "studio.cmd.closeAll": [
+  "Saxlanmış tabları bağla",
+  "Close saved tabs",
+  "Kaydedilmiş sekmeleri kapat",
+  "Закрыть сохранённые вкладки"
+ ],
+ "studio.cmd.split": [
+  "Ekranı böl / birləşdir",
+  "Split / unsplit editor",
+  "Böl / birleştir",
+  "Разделить / объединить"
+ ],
+ "studio.cmd.toggleSide": [
+  "Yan paneli göstər/gizlət",
+  "Toggle side panel",
+  "Yan paneli aç/kapat",
+  "Показать/скрыть боковую панель"
+ ],
+ "studio.cmd.explorer": [
+  "Göstər: Fayllar",
+  "Show: Explorer",
+  "Göster: Gezgin",
+  "Показать: Проводник"
+ ],
+ "studio.cmd.git": [
+  "Göstər: Git",
+  "Show: Git",
+  "Göster: Git",
+  "Показать: Git"
+ ],
+ "studio.cmd.build": [
+  "Göstər: Build",
+  "Show: Build",
+  "Göster: Derleme",
+  "Показать: Сборка"
+ ],
+ "studio.cmd.outline": [
+  "Göstər: Struktur",
+  "Show: Outline",
+  "Göster: Ana hat",
+  "Показать: Структура"
+ ],
+ "studio.cmd.terminal": [
+  "Terminal panelini aç",
+  "Open terminal panel",
+  "Terminal panelini aç",
+  "Открыть терминал"
+ ],
+ "studio.cmd.newTerminal": [
+  "Yeni terminal",
+  "New terminal",
+  "Yeni terminal",
+  "Новый терминал"
+ ],
+ "studio.cmd.problems": [
+  "Problemləri göstər",
+  "Show problems",
+  "Sorunları göster",
+  "Показать проблемы"
+ ],
+ "studio.cmd.wrap": [
+  "Sətir sürüşdürməni aç/bağla",
+  "Toggle word wrap",
+  "Satır kaydırmayı aç/kapat",
+  "Перенос строк вкл/выкл"
+ ],
+ "studio.cmd.minimap": [
+  "Minimap aç/bağla",
+  "Toggle minimap",
+  "Mini haritayı aç/kapat",
+  "Мини-карта вкл/выкл"
+ ],
+ "studio.cmd.zoomIn": [
+  "Böyüt",
+  "Zoom in",
+  "Yakınlaştır",
+  "Увеличить"
+ ],
+ "studio.cmd.zoomOut": [
+  "Kiçilt",
+  "Zoom out",
+  "Uzaklaştır",
+  "Уменьшить"
+ ],
+ "studio.cmd.zoomReset": [
+  "Ölçünü sıfırla",
+  "Reset zoom",
+  "Yakınlaştırmayı sıfırla",
+  "Сбросить масштаб"
+ ],
+ "studio.cmd.indent": [
+  "Girinti: 2 ↔ 4 boşluq",
+  "Indentation: 2 ↔ 4 spaces",
+  "Girinti: 2 ↔ 4 boşluk",
+  "Отступ: 2 ↔ 4 пробела"
+ ],
+ "studio.cmd.layoutSave": [
+  "İş düzənini saxla…",
+  "Save workspace layout…",
+  "Çalışma düzenini kaydet…",
+  "Сохранить макет…"
+ ],
+ "studio.cmd.layoutLoad": [
+  "İş düzənini aç…",
+  "Open workspace layout…",
+  "Çalışma düzenini aç…",
+  "Открыть макет…"
+ ],
+ "studio.cmd.reveal": [
+  "Faylı qovluqda göstər",
+  "Reveal file in folder",
+  "Dosyayı klasörde göster",
+  "Показать файл в папке"
+ ],
+ "studio.cmd.copyPath": [
+  "Faylın yolunu kopyala",
+  "Copy file path",
+  "Dosya yolunu kopyala",
+  "Копировать путь"
+ ],
+ "studio.cmd.askExplain": [
+  "AI: bu kodu izah et",
+  "AI: explain this code",
+  "AI: bu kodu açıkla",
+  "ИИ: объяснить код"
+ ],
+ "studio.cmd.askFix": [
+  "AI: xətanı tap və düzəlt",
+  "AI: find and fix the bug",
+  "AI: hatayı bul ve düzelt",
+  "ИИ: найти и исправить ошибку"
+ ],
+ "studio.cmd.askReview": [
+  "AI: koda rəy ver",
+  "AI: review this code",
+  "AI: kodu incele",
+  "ИИ: ревью кода"
+ ],
+ "studio.cmd.mentor": [
+  "Ghost Mentor-u aç",
+  "Open Ghost Mentor",
+  "Ghost Mentor'u aç",
+  "Открыть Ghost Mentor"
+ ],
+ "studio.cmd.shortcuts": [
+  "Qısayolları dəyiş",
+  "Edit keyboard shortcuts",
+  "Kısayolları düzenle",
+  "Изменить сочетания клавиш"
+ ],
+ "studio.cmd.closeFolder": [
+  "Qovluğu bağla",
+  "Close folder",
+  "Klasörü kapat",
+  "Закрыть папку"
+ ]
+}

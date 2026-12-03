@@ -2,6 +2,7 @@ mod ai_commands;
 mod aicenter;
 mod studio;
 mod studio_commands;
+mod portable;
 
 use tauri_plugin_sql::{Migration, MigrationKind};
 
@@ -102,6 +103,12 @@ mod desktop {
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
+    portable::prepare();
+    let db_url = portable::db_url();
+    let mut sql = tauri_plugin_sql::Builder::default().add_migrations("sqlite:user.db", user_db_migrations());
+    if db_url != "sqlite:user.db" {
+        sql = sql.add_migrations(&db_url, user_db_migrations());
+    }
     tauri::Builder::default()
         // API Studio: HTTP and WebSocket requests the learner sends explicitly (see capabilities).
         .plugin(tauri_plugin_http::init())
@@ -111,11 +118,7 @@ pub fn run() {
         .plugin(tauri_plugin_opener::init())
         // Remembers size and position of the main window and the Mini HUD between sessions.
         .plugin(tauri_plugin_window_state::Builder::default().build())
-        .plugin(
-            tauri_plugin_sql::Builder::default()
-                .add_migrations("sqlite:user.db", user_db_migrations())
-                .build(),
-        )
+        .plugin(sql.build())
         // AI Control Center: detection of AI tools, launch by scan id, CPU/RAM snapshot.
         .manage(aicenter::AiState::default())
         .manage(studio::StudioState::default())
@@ -167,7 +170,8 @@ pub fn run() {
             studio_commands::hud_toggle,
             studio_commands::backup_write,
             studio_commands::backup_read,
-            studio_commands::backup_auto
+            studio_commands::backup_auto,
+            portable::portable_info
         ])
         .build(tauri::generate_context!())
         .expect("error while building GhostCoder")

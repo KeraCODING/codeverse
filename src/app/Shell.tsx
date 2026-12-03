@@ -1,4 +1,7 @@
 import { matches } from "../core/shortcuts";
+import { installBlackbox } from "../core/blackbox";
+
+installBlackbox();
 import { lazy, Suspense, useEffect, useRef, useState, type ComponentType, type LazyExoticComponent } from "react";
 import { Sidebar } from "./Sidebar";
 import { findModule, MODULES } from "./modules";
