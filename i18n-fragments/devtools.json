@@ -1,0 +1,260 @@
+{
+ "module.devtools.title": [
+  "Developer Tools",
+  "Developer Tools",
+  "Developer Tools",
+  "Developer Tools"
+ ],
+ "module.devtools.desc": [
+  "Kompüterdəki Visual Studio, VS Code, PowerShell, CMD, Windows Terminal və WSL (Kali daxil) — bir kliklə, istədiyin qovluqda.",
+  "Visual Studio, VS Code, PowerShell, CMD, Windows Terminal and WSL (incl. Kali) on this computer — one click, in the folder you choose.",
+  "Bilgisayardaki Visual Studio, VS Code, PowerShell, CMD, Windows Terminal ve WSL (Kali dahil) — tek tıkla, seçtiğin klasörde.",
+  "Visual Studio, VS Code, PowerShell, CMD, Windows Terminal и WSL (включая Kali) на этом компьютере — одним щелчком, в выбранной папке."
+ ],
+ "devtools.intro": [
+  "Quraşdırılmış alətlər real yoxlama ilə tapılır (vswhere, reyestr yolları, PATH, WSL siyahısı). GhostCoder yalnız pəncərəni açır — heç bir əmri özü işə salmır və hüquqları yüksəltmir.",
+  "Installed tools are found by real checks (vswhere, known paths, PATH, the WSL list). GhostCoder only opens the window — it never runs commands on its own and never elevates rights.",
+  "Kurulu araçlar gerçek kontrollerle bulunur (vswhere, bilinen yollar, PATH, WSL listesi). GhostCoder yalnızca pencereyi açar — kendi başına komut çalıştırmaz ve yetki yükseltmez.",
+  "Установленные инструменты находятся реальной проверкой (vswhere, известные пути, PATH, список WSL). GhostCoder только открывает окно — сам не выполняет команды и не повышает права."
+ ],
+ "devtools.desktopOnly": [
+  "Alətlərin tapılması və açılması yalnız Windows masaüstü proqramında işləyir.",
+  "Finding and opening tools works only in the desktop app.",
+  "Araçları bulma ve açma yalnızca masaüstü uygulamada çalışır.",
+  "Поиск и запуск инструментов работает только в настольном приложении."
+ ],
+ "devtools.refresh": [
+  "Yenidən yoxla",
+  "Detect again",
+  "Tekrar algıla",
+  "Обнаружить снова"
+ ],
+ "devtools.detecting": [
+  "Yoxlanılır…",
+  "Detecting…",
+  "Algılanıyor…",
+  "Поиск…"
+ ],
+ "devtools.showMissing": [
+  "Quraşdırılmayanları da göstər",
+  "Show missing tools",
+  "Eksik araçları da göster",
+  "Показывать отсутствующие"
+ ],
+ "devtools.summary": [
+  "{total} alətdən {n}-i quraşdırılıb",
+  "{n} of {total} tools installed",
+  "{total} araçtan {n} tanesi kurulu",
+  "Установлено {n} из {total}"
+ ],
+ "devtools.empty": [
+  "Göstəriləcək alət yoxdur. \"Quraşdırılmayanları da göstər\" seçimini aç.",
+  "Nothing to show. Turn on \"Show missing tools\".",
+  "Gösterilecek araç yok. \"Eksik araçları da göster\" seçeneğini aç.",
+  "Нечего показать. Включите «Показывать отсутствующие»."
+ ],
+ "devtools.cwd.title": [
+  "İşçi qovluq",
+  "Working folder",
+  "Çalışma klasörü",
+  "Рабочая папка"
+ ],
+ "devtools.cwd.none": [
+  "Seçilməyib — terminallar ev qovluğunda açılır",
+  "None — terminals open in your home folder",
+  "Seçilmedi — terminaller ana klasörde açılır",
+  "Не выбрана — терминалы откроются в домашней папке"
+ ],
+ "devtools.cwd.pick": [
+  "Qovluq seç…",
+  "Choose folder…",
+  "Klasör seç…",
+  "Выбрать папку…"
+ ],
+ "devtools.cwd.clear": [
+  "Təmizlə",
+  "Clear",
+  "Temizle",
+  "Сбросить"
+ ],
+ "devtools.cwd.recent": [
+  "Son qovluqlar",
+  "Recent folders",
+  "Son klasörler",
+  "Недавние папки"
+ ],
+ "devtools.cwd.home": [
+  "— ev qovluğu —",
+  "— home folder —",
+  "— ana klasör —",
+  "— домашняя папка —"
+ ],
+ "devtools.kind.ide": [
+  "IDE",
+  "IDE",
+  "IDE",
+  "IDE"
+ ],
+ "devtools.kind.editor": [
+  "Kod redaktoru",
+  "Code editor",
+  "Kod düzenleyici",
+  "Редактор кода"
+ ],
+ "devtools.kind.shell": [
+  "Shell",
+  "Shell",
+  "Kabuk",
+  "Оболочка"
+ ],
+ "devtools.kind.terminal": [
+  "Terminal",
+  "Terminal",
+  "Terminal",
+  "Терминал"
+ ],
+ "devtools.kind.wsl": [
+  "WSL paylaması",
+  "WSL distribution",
+  "WSL dağıtımı",
+  "Дистрибутив WSL"
+ ],
+ "devtools.installed": [
+  "Quraşdırılıb",
+  "Installed",
+  "Kurulu",
+  "Установлено"
+ ],
+ "devtools.missing": [
+  "Tapılmadı",
+  "Not found",
+  "Bulunamadı",
+  "Не найдено"
+ ],
+ "devtools.launch": [
+  "Aç",
+  "Open",
+  "Aç",
+  "Открыть"
+ ],
+ "devtools.openHere": [
+  "Qovluqda aç",
+  "Open in folder",
+  "Klasörde aç",
+  "Открыть в папке"
+ ],
+ "devtools.openFolder": [
+  "Qovluğu aç",
+  "Open folder",
+  "Klasörü aç",
+  "Открыть папку"
+ ],
+ "devtools.openSolution": [
+  "Solution aç…",
+  "Open solution…",
+  "Çözüm aç…",
+  "Открыть решение…"
+ ],
+ "devtools.launched": [
+  "{name} açıldı.",
+  "{name} opened.",
+  "{name} açıldı.",
+  "{name} открыт."
+ ],
+ "devtools.launchFailed": [
+  "{name} açılmadı:",
+  "Could not open {name}:",
+  "{name} açılamadı:",
+  "Не удалось открыть {name}:"
+ ],
+ "devtools.howToInstall": [
+  "Necə quraşdırmalı",
+  "How to install",
+  "Nasıl kurulur",
+  "Как установить"
+ ],
+ "devtools.copy": [
+  "Kopyala",
+  "Copy",
+  "Kopyala",
+  "Копировать"
+ ],
+ "devtools.copied": [
+  "Kopyalandı",
+  "Copied",
+  "Kopyalandı",
+  "Скопировано"
+ ],
+ "devtools.help.vs": [
+  "Visual Studio-nu rəsmi saytdan yüklə (Community pulsuzdur). Quraşdırandan sonra \"Yenidən yoxla\" bas.",
+  "Download Visual Studio from the official site (Community is free). Then press \"Detect again\".",
+  "Visual Studio'yu resmi siteden indir (Community ücretsizdir). Ardından \"Tekrar algıla\"ya bas.",
+  "Скачайте Visual Studio с официального сайта (Community бесплатна), затем нажмите «Обнаружить снова»."
+ ],
+ "devtools.help.vscode": [
+  "VS Code-u rəsmi saytdan yüklə və quraşdır.",
+  "Download and install VS Code from the official site.",
+  "VS Code'u resmi siteden indir ve kur.",
+  "Скачайте и установите VS Code с официального сайта."
+ ],
+ "devtools.help.pwsh": [
+  "PowerShell 7-ni winget ilə və ya rəsmi səhifədən quraşdır. Windows PowerShell 5.1 ehtiyat olaraq işləyir.",
+  "Install PowerShell 7 with winget or from the official page. Windows PowerShell 5.1 works as a fallback.",
+  "PowerShell 7'yi winget ile veya resmi sayfadan kur. Windows PowerShell 5.1 yedek olarak çalışır.",
+  "Установите PowerShell 7 через winget или с официальной страницы. Windows PowerShell 5.1 работает как запасной вариант."
+ ],
+ "devtools.help.wt": [
+  "Windows Terminal-ı Microsoft Store və ya winget ilə quraşdır. Olmasa, shell-lər öz pəncərələrində açılır.",
+  "Install Windows Terminal from the Microsoft Store or with winget. Without it, shells open in their own windows.",
+  "Windows Terminal'i Microsoft Store veya winget ile kur. Yoksa kabuklar kendi pencerelerinde açılır.",
+  "Установите Windows Terminal из Microsoft Store или через winget. Без него оболочки открываются в своих окнах."
+ ],
+ "devtools.help.kali": [
+  "Kali Linux WSL-də qeydiyyatda deyil. İstəsən, PowerShell-də aşağıdakı əmri özün işə sal (WSL və internet lazımdır), sonra \"Yenidən yoxla\" bas.",
+  "Kali Linux is not registered in WSL. If you want it, run the command below yourself in PowerShell (needs WSL and internet), then press \"Detect again\".",
+  "Kali Linux WSL'de kayıtlı değil. İstersen aşağıdaki komutu PowerShell'de kendin çalıştır (WSL ve internet gerekir), sonra \"Tekrar algıla\"ya bas.",
+  "Kali Linux не зарегистрирован в WSL. При желании выполните команду ниже в PowerShell сами (нужны WSL и интернет), затем нажмите «Обнаружить снова»."
+ ],
+ "devtools.help.note": [
+  "GhostCoder heç nəyi avtomatik quraşdırmır.",
+  "GhostCoder never installs anything automatically.",
+  "GhostCoder hiçbir şeyi otomatik kurmaz.",
+  "GhostCoder ничего не устанавливает автоматически."
+ ],
+ "devtools.footer": [
+  "Daxili terminal tabları (GhostCoder pəncərəsinin içində) növbəti mərhələdədir; hələlik terminallar Windows Terminal-da və ya öz pəncərəsində açılır.",
+  "Embedded terminal tabs (inside the GhostCoder window) are in the next phase; for now terminals open in Windows Terminal or their own window.",
+  "Gömülü terminal sekmeleri (GhostCoder penceresinin içinde) bir sonraki aşamada; şimdilik terminaller Windows Terminal'de veya kendi penceresinde açılır.",
+  "Встроенные вкладки терминала (внутри окна GhostCoder) — в следующей фазе; пока терминалы открываются в Windows Terminal или в своём окне."
+ ],
+ "palette.mode": [
+  "Rejim: {mode}",
+  "Mode: {mode}",
+  "Mod: {mode}",
+  "Режим: {mode}"
+ ],
+ "palette.cyberTheme": [
+  "Cyber temasına keç",
+  "Switch to the Cyber theme",
+  "Cyber temaya geç",
+  "Включить тему Cyber"
+ ],
+ "palette.rainOn": [
+  "Ghost Code Rain-i aç",
+  "Turn on Ghost Code Rain",
+  "Ghost Code Rain'i aç",
+  "Включить Ghost Code Rain"
+ ],
+ "palette.rainOff": [
+  "Ghost Code Rain-i söndür",
+  "Turn off Ghost Code Rain",
+  "Ghost Code Rain'i kapat",
+  "Выключить Ghost Code Rain"
+ ],
+ "palette.openTool": [
+  "Aç: {name}",
+  "Open {name}",
+  "Aç: {name}",
+  "Открыть {name}"
+ ]
+}

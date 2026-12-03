@@ -8,6 +8,7 @@ import { useContent } from "../content/useContent";
 import { normalize } from "../knowledge/normalize";
 import { resolveTheme, systemPrefersDark } from "../core/theme/theme";
 import type { DocType, SearchHit } from "../knowledge/search";
+import { cachedTools, detectTools, isTauri, launchTool, loadRecent, type DevTool } from "../modules/devtools/api";
 
 const TYPE_ICON: Record<DocType, IconName> = {
   language: "code", lesson: "book", term: "spark", technology: "box", field: "layers", error: "alert", comparison: "columns",
@@ -53,6 +54,16 @@ export default function CommandPalette({ onClose }: { onClose: () => void }) {
       clearTimeout(id);
     };
   }, [query]);
+  // Developer tools for "Open …" commands (desktop only; uses the last detection when available).
+  const [tools, setTools] = useState<DevTool[]>(() => cachedTools() ?? []);
+  useEffect(() => {
+    if (!isTauri() || cachedTools()) return;
+    let live = true;
+    detectTools().then((l) => live && setTools(l), () => {});
+    return () => {
+      live = false;
+    };
+  }, []);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
 
@@ -64,6 +75,17 @@ export default function CommandPalette({ onClose }: { onClose: () => void }) {
       { id: "a-ts", group: "actions", icon: "code", label: t("palette.runTs"), run: () => go("codelab?lang=typescript") },
       { id: "a-note", group: "actions", icon: "note", label: t("palette.newNote"), run: () => go("notes") },
       { id: "a-theme", group: "actions", icon: dark ? "sun" : "moon", label: dark ? t("palette.lightTheme") : t("palette.darkTheme"), run: () => void update({ theme: dark ? "light" : "dark" }) },
+      ...(["learn", "build", "analyze", "all"] as const).map<Item>((m) => ({
+        id: `a-mode-${m}`, group: "actions", icon: "layers", label: t("palette.mode", { mode: t(`mode.${m}`) }), hint: t("mode.label"),
+        run: () => void update({ workMode: m }),
+      })),
+      { id: "a-cyber", group: "actions", icon: "spark", label: t("palette.cyberTheme"), run: () => void update({ theme: "cyber" }) },
+      { id: "a-rain", group: "actions", icon: "eye", label: settings.codeRain ? t("palette.rainOff") : t("palette.rainOn"), run: () => void update({ codeRain: !settings.codeRain }) },
+      ...tools.filter((x) => x.installed).map<Item>((x) => ({
+        id: `a-tool-${x.id}`, group: "actions", icon: "terminal", label: t("palette.openTool", { name: x.name }), hint: t("module.devtools.title"),
+        // Opens in the working folder chosen in Developer Tools (validated by the backend).
+        run: () => void launchTool(x.id, x.opensDir && x.kind !== "ide" ? loadRecent()[0] ?? null : null).catch(() => go("devtools")),
+      })),
       { id: "a-side", group: "actions", icon: "menu", label: settings.sidebarCollapsed ? t("nav.expand") : t("nav.collapse"), run: () => void update({ sidebarCollapsed: !settings.sidebarCollapsed }) },
     ];
     const sections: Item[] = MODULES.filter((m) => m.status === "done" && !m.hidden).map((m) => ({
@@ -83,7 +105,7 @@ export default function CommandPalette({ onClose }: { onClose: () => void }) {
       run: () => go(`languages/${l.language}/${l.id}`),
     }));
     return [...actions, ...sections, ...lessons];
-  }, [t, tx, settings.theme, settings.sidebarCollapsed, update]);
+  }, [t, tx, settings.theme, settings.sidebarCollapsed, settings.codeRain, update, tools]);
 
   const items = useMemo(() => {
     const q = normalize(query.trim());

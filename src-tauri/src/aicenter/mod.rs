@@ -4,6 +4,7 @@
 //! a detected tool. Launching is only possible by the id of an item from the latest scan,
 //! so the frontend can never ask the backend to run an arbitrary path or command line.
 pub mod detection;
+pub mod devtools;
 pub mod error;
 pub mod launch;
 pub mod system;
@@ -53,6 +54,7 @@ pub struct AiState {
     pub sys: Mutex<Option<sysinfo::System>>,
     pub last_scan: Mutex<Vec<DetectedApp>>,
     pub scan_lock: tokio::sync::Mutex<()>,
+    pub devtools: Mutex<Vec<devtools::DevTool>>,
 }
 
 /// Stable, path-based id (FNV-1a), so favorites survive rescans.
@@ -138,6 +140,17 @@ pub fn launch_by_id(state: &AiState, id: &str) -> AppResult<Option<u32>> {
         });
     }
     Ok(spawned.pid)
+}
+
+pub async fn devtools_detect(state: &AiState) -> Vec<devtools::DevTool> {
+    let tools = devtools::detect().await;
+    *state.devtools.lock().unwrap_or_else(|e| e.into_inner()) = tools.clone();
+    tools
+}
+
+pub fn devtools_launch(state: &AiState, req: &devtools::LaunchRequest) -> AppResult<u32> {
+    let tools = state.devtools.lock().unwrap_or_else(|e| e.into_inner()).clone();
+    devtools::launch(&tools, req)
 }
 
 pub fn system_snapshot(state: &AiState) -> system::SystemSnapshot {

@@ -11,9 +11,13 @@ Last updated: 2026-12-03 · Version 0.6.0
 | Cyber skin default for new installs; Ghost accent; legacy settings still valid | tests + browser |
 | Motion levels full/balanced/reduced/none; legacy reduce-motion switch honoured | tests |
 | Work modes All/Learn/Build/Analyze; every module in at least one mode; active module always shown | tests + browser |
+| Developer Tools: VS (vswhere), VS Code, pwsh, Windows PowerShell, CMD, Windows Terminal, WSL distros + Kali guide; launch by id, validated folder/solution, no auto-run, no elevation | Rust: 9 tests (plan, validation, vswhere parsing) on Linux; UI with mocked backend; **launching on Windows not yet verified by hand** |
+| Ghost Code Rain + settings, per-module/mode intensity, static fallback, pause when hidden | tests + browser (60 fps) |
+| Interaction layer: spotlight, tilt, reveals, direction-aware transitions, scroll memory, foldable nav | browser |
+| Ctrl+K: modes, Cyber theme, Code Rain, open developer tools | browser (mocked tools) |
 | About: team GhostPact, developer Knownns | browser |
 | Four-language check for all new keys | test |
-| `npm test`: **397 passed** | |
+| `npm test`: **406 passed**; Rust (aicenter crate on Linux): **31 passed** | |
 
 ## 0.5.1 — Brand identity and application icon (2026-12-03)
 

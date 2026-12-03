@@ -1,0 +1,46 @@
+/* Developer Tools center — glass cards with live status */
+.dvt .mono { font-family: var(--code-font); }
+.dvt-head-actions { gap: 12px; align-items: center; }
+.dvt-head-actions label { gap: 8px; align-items: center; color: var(--text-2); }
+
+.dvt-cwd { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.dvt-cwd-main { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1 1 280px; }
+.dvt-cwd-main > div { display: grid; min-width: 0; }
+.dvt-cwd-main span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dvt-cwd svg { color: var(--accent); flex: none; }
+.dvt-cwd select { max-width: 280px; padding: 6px 8px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--bg-2); color: var(--text); }
+
+.dvt-grid { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+.dvt-card { min-width: 0; display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; border-radius: var(--radius-lg, 12px); border: 1px solid var(--border); background: var(--card); }
+:root[data-skin="cyber"] .dvt-card {
+  background: linear-gradient(160deg, rgb(255 255 255 / 0.04), rgb(255 255 255 / 0) 45%), rgb(17 15 29 / 0.82);
+  border-color: var(--line);
+}
+@supports (backdrop-filter: blur(1px)) {
+  :root[data-skin="cyber"]:not([data-motion="none"]) .dvt-card { backdrop-filter: blur(6px); }
+}
+.dvt-card[data-installed="false"] { opacity: 0.72; border-style: dashed; }
+.dvt-card[data-installed="false"]:hover { opacity: 1; }
+
+.dvt-top { display: flex; align-items: center; gap: 12px; }
+.dvt-title { display: grid; min-width: 0; flex: 1 1 auto; }
+.dvt-title b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dvt-glyph {
+  width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: 11px;
+  color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 28%, transparent);
+  transition: transform var(--dur-slow) var(--ease-spring), box-shadow var(--dur) var(--ease);
+}
+.dvt-glyph[data-kind="shell"], .dvt-glyph[data-kind="terminal"] { color: var(--accent-2); background: color-mix(in srgb, var(--accent-2) 14%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-2) 28%, transparent); }
+.dvt-glyph[data-kind="kali"] { color: #5aa0ff; }
+.dvt-card:hover .dvt-glyph { transform: translateY(-1px) rotate(-4deg); box-shadow: inset 0 0 0 1px var(--accent), 0 0 18px -6px var(--glow, transparent); }
+
+.dvt-status { font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+.dvt-status.ok { color: var(--success); background: color-mix(in srgb, var(--success) 14%, transparent); }
+.dvt-status.off { color: var(--text-2); background: color-mix(in srgb, var(--border) 60%, transparent); }
+.dvt-path { margin: 0; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dvt-actions { gap: 8px; margin-top: auto; }
+.dvt-help { min-width: 0; grid-template-columns: minmax(0, 1fr); display: grid; gap: 8px; padding: 10px 12px; border-radius: var(--radius); background: var(--bg-2); border: 1px solid var(--border); animation: gc-pop var(--dur) var(--ease-spring) both; }
+.dvt-help p { margin: 0; }
+.dvt-copy { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.dvt-copy code { flex: 1 1 auto; min-width: 0; overflow-x: auto; white-space: nowrap; padding: 5px 8px; border-radius: 6px; background: var(--card); border: 1px solid var(--border); font-family: var(--code-font); font-size: 12px; }

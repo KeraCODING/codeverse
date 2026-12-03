@@ -40,6 +40,8 @@ pub fn run() {
         // API Studio: HTTP and WebSocket requests the learner sends explicitly (see capabilities).
         .plugin(tauri_plugin_http::init())
         .plugin(tauri_plugin_websocket::init())
+        // Developer Tools: native folder / solution picker (the user chooses; the backend validates).
+        .plugin(tauri_plugin_dialog::init())
         .plugin(
             tauri_plugin_sql::Builder::default()
                 .add_migrations("sqlite:user.db", user_db_migrations())
@@ -50,7 +52,9 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             ai_commands::ai_scan,
             ai_commands::ai_launch,
-            ai_commands::ai_system
+            ai_commands::ai_system,
+            ai_commands::devtools_detect,
+            ai_commands::devtools_launch
         ])
         .run(tauri::generate_context!())
         .expect("error while running GhostCoder");

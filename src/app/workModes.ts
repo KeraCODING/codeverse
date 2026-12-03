@@ -14,7 +14,7 @@ export const MODE_MODULES: Record<Exclude<WorkMode, "all">, readonly string[]> =
     "codereading", "breakcode", "whatif", "company", "notes",
   ],
   build: [
-    "dashboard", "codelab", "projects", "dbstudio", "apistudio", "archbuilder", "git", "gitviz",
+    "dashboard", "devtools", "codelab", "projects", "dbstudio", "apistudio", "archbuilder", "git", "gitviz",
     "aicenter", "library", "notes", "workspace",
   ],
   analyze: [

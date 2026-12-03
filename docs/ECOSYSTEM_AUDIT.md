@@ -79,6 +79,9 @@ These map onto many items of section 9 of the brief (e.g. "SQL Query Plan Visual
 | **Cyber UI** skin (default for new installs), Ghost violet accent for all themes | ✅ implemented; existing users keep their theme |
 | **Motion system**: Full / Balanced / Reduced / No animations, OS reduced-motion respected, spring easing, page/dialog/tab/mode transitions using transform+opacity only | ✅ implemented; remembered in settings |
 | **Work modes**: All / Learn / Build / Analyze sidebar switcher (animated) | ✅ implemented; modules stay reachable from search and Ctrl+K |
+| **Developer Tools** center (VS, VS Code, PowerShell 7/5.1, CMD, Windows Terminal, WSL + Kali) with validated folder/solution launch | ✅ implemented · ◐ embedded terminal tabs planned (needs a PTY backend) |
+| **Ghost Code Rain** animated background + settings | ✅ implemented |
+| **Interactive motion** (spotlight, tilt, reveals, direction-aware transitions, scroll memory, foldable nav) | ✅ implemented |
 | Four languages for every new string (AZ, EN, TR, RU) | ✅ test-enforced |
 | Brand identity and icons | ✅ (0.5.1) |
 

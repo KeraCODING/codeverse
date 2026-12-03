@@ -52,6 +52,7 @@ export const MODULES: ModuleDef[] = [
   { id: "incidents", icon: "alert", group: "practice", phase: 9, status: "done", load: () => import("../modules/incidents/IncidentsPage") },
   // PRACTICE_PLACEHOLDER
 
+  { id: "devtools", icon: "terminal", group: "tools", phase: 10, status: "done", load: () => import("../modules/devtools/DevToolsPage") },
   { id: "aicenter", icon: "gauge", group: "tools", phase: 10, status: "done", load: () => import("../modules/aicenter/AiCenterPage") },
   { id: "explain", icon: "spark", group: "tools", phase: 3, status: "done", load: () => import("../modules/explain/ExplainPage") },
   { id: "search", icon: "search", group: "tools", phase: 3, status: "done", load: () => import("../modules/search/SearchPage") },

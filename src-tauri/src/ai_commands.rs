@@ -17,3 +17,15 @@ pub async fn ai_launch(state: State<'_, AiState>, id: String) -> AppResult<Optio
 pub fn ai_system(state: State<'_, AiState>) -> SystemSnapshot {
     aicenter::system_snapshot(&state)
 }
+
+/// Developer Tools: detect the allowlisted developer applications on this computer.
+#[tauri::command]
+pub async fn devtools_detect(state: State<'_, AiState>) -> Result<Vec<aicenter::devtools::DevTool>, ()> {
+    Ok(aicenter::devtools_detect(&state).await)
+}
+
+/// Developer Tools: open a detected tool, optionally in a validated folder or with a solution file.
+#[tauri::command]
+pub async fn devtools_launch(state: State<'_, AiState>, req: aicenter::devtools::LaunchRequest) -> AppResult<u32> {
+    aicenter::devtools_launch(&state, &req)
+}
