@@ -54,7 +54,7 @@ pub struct ScanResult {
 
 #[derive(Default)]
 pub struct AiState {
-    pub sys: Mutex<Option<sysinfo::System>>,
+    pub sys: Mutex<Option<system::Sys>>,
     pub last_scan: Mutex<Vec<DetectedApp>>,
     pub scan_lock: tokio::sync::Mutex<()>,
     pub devtools: Mutex<Vec<devtools::DevTool>>,
@@ -158,7 +158,7 @@ pub fn devtools_launch(state: &AiState, req: &devtools::LaunchRequest) -> AppRes
 
 pub fn system_snapshot(state: &AiState) -> system::SystemSnapshot {
     let mut guard = state.sys.lock().unwrap_or_else(|e| e.into_inner());
-    let sys = guard.get_or_insert_with(sysinfo::System::new);
+    let sys = guard.get_or_insert_with(system::Sys::new);
     system::snapshot(sys)
 }
 

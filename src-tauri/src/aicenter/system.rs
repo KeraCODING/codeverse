@@ -1,7 +1,20 @@
 // Ported from KeraCODING/ai-hub 0.2.0 (same author); adapted for GhostCoder.
 //! Live host information (OS, CPU, memory) read through `sysinfo`.
 use serde::Serialize;
+#[cfg(not(target_os = "ios"))]
 use sysinfo::System;
+/// The host-information source; iOS does not allow reading other processes, so it has its own.
+#[cfg(not(target_os = "ios"))]
+pub type Sys = System;
+#[cfg(target_os = "ios")]
+#[derive(Default)]
+pub struct Sys;
+#[cfg(target_os = "ios")]
+impl Sys {
+    pub fn new() -> Self {
+        Sys
+    }
+}
 
 #[derive(Debug, Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -33,6 +46,25 @@ pub fn platform() -> &'static str {
 
 /// Refreshes CPU and memory and returns a snapshot. CPU usage is computed
 /// against the previous refresh, so the first call after startup may read 0.
+#[cfg(target_os = "ios")]
+pub fn snapshot(_sys: &mut Sys) -> SystemSnapshot {
+    SystemSnapshot {
+        os_name: Some("iOS".into()),
+        os_version: None,
+        kernel_version: None,
+        host_name: None,
+        arch: std::env::consts::ARCH.to_string(),
+        platform: "ios".into(),
+        cpu_count: std::thread::available_parallelism().map(|n| n.get()).unwrap_or(1),
+        cpu_usage_percent: 0.0,
+        memory_total_bytes: 0,
+        memory_used_bytes: 0,
+        uptime_secs: 0,
+        app_version: env!("CARGO_PKG_VERSION").to_string(),
+    }
+}
+
+#[cfg(not(target_os = "ios"))]
 pub fn snapshot(sys: &mut System) -> SystemSnapshot {
     sys.refresh_cpu_usage();
     sys.refresh_memory();
