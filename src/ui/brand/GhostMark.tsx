@@ -101,6 +101,11 @@ export function BrandLoader({ label }: { label: string }) {
     <div className="brand-loader" role="status" aria-live="polite">
       <GhostMark size={40} />
       <span>{label}</span>
+      <div className="skeleton" aria-hidden="true">
+        <span />
+        <span />
+        <span />
+      </div>
     </div>
   );
 }

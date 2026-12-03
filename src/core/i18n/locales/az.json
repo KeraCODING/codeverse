@@ -1807,5 +1807,22 @@
   "motion.none": "Animasiyasız",
   "brand.about.team": "Komanda",
   "brand.about.developer": "Developer",
-  "brand.about.credits": "Yaradıcılar"
+  "brand.about.credits": "Yaradıcılar",
+  "settings.coderain.title": "Ghost Code Rain",
+  "settings.coderain.intro": "Arxa fonda axan proqram kodu. İnterfeysin arxasında çəkilir; redaktorlar, formalar və iş sahələri təmiz qalır.",
+  "settings.coderain.enabled": "Ghost Code Rain-i göstər",
+  "settings.coderain.opacity": "Görünmə dərəcəsi",
+  "settings.coderain.speed": "Sürət",
+  "settings.coderain.density": "Kod sıxlığı",
+  "settings.coderain.color": "Rəng",
+  "settings.coderain.style": "Görünüş üslubu",
+  "settings.coderain.glow": "İşıqlanma effekti",
+  "settings.coderain.note": "\"Animasiyasız\" və ya \"Azaldılmış\" rejimdə, həmçinin sistemdə \"hərəkəti azalt\" açıq olanda sabit şəkil göstərilir. Pəncərə gizləndikdə animasiya dayanır. Zəif kompüter rejimində söndürülür. İntensivlik bölməyə və iş rejiminə görə dəyişir.",
+  "coderain.color.purple": "Bənövşəyi",
+  "coderain.color.blue": "Mavi",
+  "coderain.color.cyan": "Firuzəyi",
+  "coderain.color.accent": "Vurğu rəngi",
+  "coderain.style.code": "Kod parçaları",
+  "coderain.style.glyphs": "Simvollar",
+  "coderain.style.binary": "İkilik (0/1)"
 }

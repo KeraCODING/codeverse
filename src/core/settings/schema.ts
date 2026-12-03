@@ -18,6 +18,8 @@ export type MotionLevel = (typeof MOTION_LEVELS)[number];
 /** Work modes filter the sidebar; every module stays reachable from search and Ctrl+K. */
 export const WORK_MODES = ["all", "learn", "build", "analyze"] as const;
 export type WorkMode = (typeof WORK_MODES)[number];
+export const RAIN_COLOR_VALUES = ["purple", "blue", "cyan", "accent"] as const;
+export const RAIN_STYLE_VALUES = ["code", "glyphs", "binary"] as const;
 export const SKILL_LEVELS = ["absolute", "beginner", "intermediate", "advanced", "professional"] as const;
 export const HINT_MODES = ["progressive", "onRequest", "off"] as const;
 export const SOLUTION_MODES = ["afterAttempts", "onRequest", "never"] as const;
@@ -39,6 +41,14 @@ export interface Settings {
   reduceMotion: boolean; // legacy switch (≤ 0.5.1); still honoured
   motion: MotionLevel;
   workMode: WorkMode;
+  // Ghost Code Rain (animated background)
+  codeRain: boolean;
+  codeRainOpacity: number; // %
+  codeRainSpeed: number; // 1..10
+  codeRainDensity: number; // 1..10
+  codeRainColor: (typeof RAIN_COLOR_VALUES)[number];
+  codeRainGlow: boolean;
+  codeRainStyle: (typeof RAIN_STYLE_VALUES)[number];
   // Language
   uiLocale: Locale;
   lessonLocale: Locale;
@@ -76,6 +86,13 @@ export const DEFAULT_SETTINGS: Readonly<Settings> = Object.freeze({
   reduceMotion: false,
   motion: "balanced",
   workMode: "all",
+  codeRain: true,
+  codeRainOpacity: 35,
+  codeRainSpeed: 4,
+  codeRainDensity: 5,
+  codeRainColor: "purple",
+  codeRainGlow: true,
+  codeRainStyle: "code",
   uiLocale: "az",
   lessonLocale: "az",
   searchLocale: "az",
@@ -114,6 +131,13 @@ export const RULES: { [K in keyof Settings]: Rule } = {
   reduceMotion: { kind: "bool" },
   motion: { kind: "enum", values: MOTION_LEVELS },
   workMode: { kind: "enum", values: WORK_MODES },
+  codeRain: { kind: "bool" },
+  codeRainOpacity: { kind: "int", min: 5, max: 60 },
+  codeRainSpeed: { kind: "int", min: 1, max: 10 },
+  codeRainDensity: { kind: "int", min: 1, max: 10 },
+  codeRainColor: { kind: "enum", values: RAIN_COLOR_VALUES },
+  codeRainGlow: { kind: "bool" },
+  codeRainStyle: { kind: "enum", values: RAIN_STYLE_VALUES },
   uiLocale: { kind: "enum", values: LOCALES },
   lessonLocale: { kind: "enum", values: LOCALES },
   searchLocale: { kind: "enum", values: LOCALES },

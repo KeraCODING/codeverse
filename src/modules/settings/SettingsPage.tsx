@@ -10,6 +10,8 @@ import {
   START_PAGES,
   THEMES,
   MOTION_LEVELS,
+  RAIN_COLOR_VALUES,
+  RAIN_STYLE_VALUES,
   buildSettingsExport,
   parseSettingsExport,
   type Settings,
@@ -24,7 +26,7 @@ import { GhostHero } from "../../ui/brand/GhostMark";
 
 const LOCALE_NAMES: Record<string, string> = { az: "Azərbaycanca", tr: "Türkçe", en: "English", ru: "Русский" };
 
-const SECTIONS = ["general", "appearance", "language", "learning", "editor", "privacy", "data", "performance", "planned", "about"] as const;
+const SECTIONS = ["general", "appearance", "coderain", "language", "learning", "editor", "privacy", "data", "performance", "planned", "about"] as const;
 
 const PLANNED = ["ai", "ide", "notifications", "sync", "updates"];
 
@@ -117,6 +119,19 @@ export default function SettingsPage() {
           options={opts(MOTION_LEVELS, "motion")}
           onChange={(v) => void update({ motion: v as (typeof MOTION_LEVELS)[number], reduceMotion: false })}
         />
+      </div>
+
+      <div className="card section" id="s-coderain">
+        <h2>{t("settings.coderain.title")}</h2>
+        <p className="muted small">{t("settings.coderain.intro")}</p>
+        <ToggleField label={t("settings.coderain.enabled")} value={s.codeRain} onChange={set("codeRain")} />
+        <RangeField label={t("settings.coderain.opacity")} value={s.codeRainOpacity} min={5} max={60} unit="%" onChange={set("codeRainOpacity")} />
+        <RangeField label={t("settings.coderain.speed")} value={s.codeRainSpeed} min={1} max={10} onChange={set("codeRainSpeed")} />
+        <RangeField label={t("settings.coderain.density")} value={s.codeRainDensity} min={1} max={10} onChange={set("codeRainDensity")} />
+        <SelectField label={t("settings.coderain.color")} value={s.codeRainColor} options={opts(RAIN_COLOR_VALUES, "coderain.color")} onChange={set("codeRainColor")} />
+        <SelectField label={t("settings.coderain.style")} value={s.codeRainStyle} options={opts(RAIN_STYLE_VALUES, "coderain.style")} onChange={set("codeRainStyle")} />
+        <ToggleField label={t("settings.coderain.glow")} value={s.codeRainGlow} onChange={set("codeRainGlow")} />
+        <p className="muted small">{t("settings.coderain.note")}</p>
       </div>
 
       <div className="card section" id="s-language">

@@ -18,6 +18,25 @@ export function Sidebar({ active }: { active: string }) {
   const [indicator, setIndicator] = useState<{ y: number; h: number } | null>(null);
   const [filter, setFilter] = useState("");
   const favs = useFavorites();
+  // Collapsed navigation categories, remembered on this computer.
+  const [closed, setClosed] = useState<string[]>(() => {
+    try {
+      const v = JSON.parse(localStorage.getItem("gc.nav.closed") ?? "[]") as unknown;
+      return Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : [];
+    } catch {
+      return [];
+    }
+  });
+  const toggleGroup = (g: string) =>
+    setClosed((prev) => {
+      const next = prev.includes(g) ? prev.filter((x) => x !== g) : [...prev, g];
+      try {
+        localStorage.setItem("gc.nav.closed", JSON.stringify(next));
+      } catch {
+        /* storage blocked */
+      }
+      return next;
+    });
   const q = filter.trim().toLocaleLowerCase();
   const mode = settings.workMode;
   const [modeAnim, setModeAnim] = useState(0);
@@ -38,11 +57,17 @@ export function Sidebar({ active }: { active: string }) {
       setIndicator(link && box ? { y: link.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop, h: link.offsetHeight } : null);
     };
     measure();
+    const box = scrollRef.current;
+    // Folding a category moves the links below it: re-measure when its transition ends.
+    box?.addEventListener("transitionend", measure);
     // Width changes (collapse animation, font size) move links: re-measure on resize only.
     const ro = typeof ResizeObserver === "function" ? new ResizeObserver(measure) : null;
     if (scrollRef.current) ro?.observe(scrollRef.current);
-    return () => ro?.disconnect();
-  }, [active, collapsed, settings.fontSize, settings.density, q, favs.length, mode]);
+    return () => {
+      ro?.disconnect();
+      box?.removeEventListener("transitionend", measure);
+    };
+  }, [active, collapsed, settings.fontSize, settings.density, q, favs.length, mode, closed]);
 
   const dark = resolveTheme(settings.theme, systemPrefersDark()) === "dark";
   const toggleTheme = () => void update({ theme: dark ? "light" : "dark" });
@@ -123,9 +148,20 @@ export function Sidebar({ active }: { active: string }) {
           </div>
         )}
         {indicator && <span className="nav-indicator" aria-hidden="true" style={{ transform: `translateY(${indicator.y}px)`, height: indicator.h }} />}
-        {GROUPS.filter((g) => MODULES.some((m) => m.group === g && !m.hidden && matches(m))).map((g) => (
-          <div className="nav-group" key={g} role="group" aria-label={t(`nav.group.${g}`)}>
-            {!collapsed && <div className="nav-group-title">{t(`nav.group.${g}`)}</div>}
+        {GROUPS.filter((g) => MODULES.some((m) => m.group === g && !m.hidden && matches(m))).map((g) => {
+          // A category with the open page, or while filtering, is never folded.
+          const shut = !collapsed && !q && closed.includes(g) && !MODULES.some((m) => m.group === g && m.id === active);
+          return (
+          <div className="nav-group" key={g} role="group" aria-label={t(`nav.group.${g}`)} data-closed={shut}>
+            {!collapsed && (
+              <div className="nav-group-title">
+                <button type="button" className="nav-group-toggle" aria-expanded={!shut} onClick={() => toggleGroup(g)}>
+                  <span>{t(`nav.group.${g}`)}</span>
+                  <svg className="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                </button>
+              </div>
+            )}
+            <div className="nav-group-body" inert={shut || undefined}>
             <ul>
               {MODULES.filter((m) => m.group === g && !m.hidden && matches(m)).map((m) => {
                 const label = t(`module.${m.id}.title`);
@@ -148,8 +184,10 @@ export function Sidebar({ active }: { active: string }) {
                 );
               })}
             </ul>
+            </div>
           </div>
-        ))}
+          );
+        })}
       </div>
       <div className="sidebar-foot">
         <button type="button" className={`foot-btn${collapsed ? " icon-only" : ""}`} onClick={openPalette} title={`${t("palette.open")} (Ctrl+K)`} aria-label={t("palette.open")}>

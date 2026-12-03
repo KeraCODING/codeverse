@@ -178,3 +178,106 @@
 .nav-mode-anim > .nav-group:nth-child(3) { animation-delay: 60ms; }
 .nav-mode-anim > .nav-group:nth-child(4) { animation-delay: 90ms; }
 @keyframes gc-nav-in { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: none; } }
+
+/* ======================= Interactive motion system ======================= */
+/* Motion tokens (shared by every interaction below). */
+:root { --hover-scale: 1.02; --press-scale: 0.97; --lift: -2px; }
+:root[data-motion="full"] { --hover-scale: 1.03; --lift: -3px; }
+:root[data-motion="reduced"], :root[data-motion="none"] { --hover-scale: 1; --press-scale: 1; --lift: 0px; }
+
+/* ---- Ghost Code Rain layer: behind everything, never interactive ---- */
+.code-rain {
+  position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none;
+  transition: opacity 420ms var(--ease-out);
+}
+.shell > .sidebar, .shell > .main { position: relative; z-index: 1; }
+/* Readability guard: working surfaces stay opaque, so code is only visible in the gaps. */
+:root[data-skin="cyber"] .card, :root[data-skin="cyber"] .hero { background-color: var(--card); }
+
+/* ---- Viewport reveal (added by installReveal; plays once) ---- */
+.rv { opacity: 0; transform: translateY(14px); }
+.rv.rv-in {
+  opacity: 1; transform: none;
+  transition: opacity 420ms var(--ease-out), transform 520ms var(--ease-out);
+  transition-delay: calc(var(--rv-i, 0) * 45ms);
+}
+:root[data-motion="reduced"] .rv, :root[data-motion="none"] .rv { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .rv { opacity: 1 !important; transform: none !important; } }
+
+/* ---- Cards: lift, gentle scale, pointer spotlight, luminous edge ---- */
+.quick a, .tile, .hero-stat, .aic-chip, .aic-fav, .aic-list li {
+  position: relative; isolation: isolate;
+  transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(0) scale(1);
+  transition: transform var(--dur-slow) var(--ease-spring), border-color var(--dur) var(--ease), box-shadow var(--dur-slow) var(--ease);
+}
+.quick a:hover, .tile:hover, .hero-stat:hover, .aic-chip:hover:not(:disabled), .aic-fav:hover {
+  transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift)) scale(var(--hover-scale));
+}
+.quick a:active, .tile:active, .aic-chip:active, .aic-fav:active { transform: translateY(0) scale(var(--press-scale)); transition-duration: 90ms; }
+/* Spotlight: a soft light under the cursor, drawn by a pseudo-element (no layout change). */
+.card, .quick a, .tile, .hero-stat, .aic-list li, .aic-chip, .aic-fav { --mx: 50%; --my: 50%; }
+.card { position: relative; isolation: isolate; }
+.card::after, .quick a::after, .tile::after, .hero-stat::after, .aic-list li::after, .aic-chip::after, .aic-fav::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1; opacity: 0;
+  background: radial-gradient(260px circle at var(--mx) var(--my), color-mix(in srgb, var(--accent) 14%, transparent), transparent 65%);
+  transition: opacity var(--dur-slow) var(--ease);
+}
+.card:hover::after, .quick a:hover::after, .tile:hover::after, .hero-stat:hover::after, .aic-list li:hover::after, .aic-chip:hover::after, .aic-fav:hover::after { opacity: 1; }
+:root[data-skin="cyber"] .quick a:hover, :root[data-skin="cyber"] .tile:hover, :root[data-skin="cyber"] .hero-stat:hover {
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 18%, transparent), 0 14px 34px -16px var(--glow, rgb(0 0 0 / 0.4));
+}
+/* Icons nudge toward the action. */
+.quick a .quick-icon, .btn svg, .nav-link svg { transition: transform var(--dur-slow) var(--ease-spring); }
+.quick a:hover .quick-icon { transform: translateY(-1px) rotate(-6deg) scale(1.06); }
+.btn:hover svg { transform: translateX(1px); }
+
+/* ---- Buttons and controls ---- */
+.btn, .icon-btn, .foot-btn, .aic-tab, .mode-switch button {
+  transition: transform 120ms var(--ease), background-color var(--dur) var(--ease), border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.btn:active:not(:disabled), .icon-btn:active, .foot-btn:active, .mode-switch button:active { transform: scale(var(--press-scale)); }
+.switch::after { transition: transform var(--dur-slow) var(--ease-spring), background-color var(--dur) var(--ease), width var(--dur) var(--ease); }
+.switch:active::after { width: 18px; }
+.switch:checked:active::after { transform: translateX(12px); }
+:root[data-skin="cyber"] .switch:checked { box-shadow: 0 0 12px -2px var(--glow); }
+input[type="checkbox"]:not(.switch), input[type="radio"] { accent-color: var(--accent); transition: transform 120ms var(--ease-spring); }
+input[type="checkbox"]:not(.switch):active, input[type="radio"]:active { transform: scale(0.88); }
+input[type="range"] { accent-color: var(--accent); }
+input[type="range"]::-webkit-slider-thumb { transition: transform var(--dur) var(--ease-spring); }
+input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.25); }
+select, input[type="search"], input[type="text"], textarea { transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
+
+/* ---- Direction-aware module transitions ---- */
+:root:not([data-motion="none"]):not([data-motion="reduced"]) .page-enter[data-dir="fwd"] { animation: gc-in-right var(--dur-slow) var(--ease-out) both; }
+:root:not([data-motion="none"]):not([data-motion="reduced"]) .page-enter[data-dir="back"] { animation: gc-in-left var(--dur-slow) var(--ease-out) both; }
+@keyframes gc-in-right { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
+@keyframes gc-in-left { from { opacity: 0; transform: translateX(-16px); } to { opacity: 1; transform: none; } }
+
+/* ---- Collapsible navigation categories ---- */
+.nav-group-toggle {
+  display: flex; align-items: center; justify-content: space-between; width: 100%;
+  background: none; border: 0; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; text-align: left;
+  text-transform: inherit; letter-spacing: inherit;
+}
+.nav-group-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.nav-group-toggle .chev { transition: transform var(--dur-slow) var(--ease-spring); opacity: 0.6; }
+.nav-group[data-closed="true"] .chev { transform: rotate(-90deg); }
+.nav-group-body { display: grid; grid-template-rows: 1fr; transition: grid-template-rows var(--dur-slow) var(--ease-out); }
+.nav-group-body > ul { overflow: hidden; min-height: 0; }
+.nav-group[data-closed="true"] .nav-group-body { grid-template-rows: 0fr; }
+
+/* ---- Loading: shimmer skeleton under the brand loader (real wait only, no fake progress) ---- */
+.skeleton { display: grid; gap: 10px; width: min(560px, 90%); margin: 8px auto 0; }
+.skeleton span { height: 12px; border-radius: 6px; background: linear-gradient(90deg, var(--bg-2) 0%, color-mix(in srgb, var(--accent) 14%, var(--bg-2)) 40%, var(--bg-2) 80%); background-size: 200% 100%; animation: gc-shimmer 1.4s linear infinite; }
+.skeleton span:nth-child(2) { width: 82%; }
+.skeleton span:nth-child(3) { width: 64%; }
+@keyframes gc-shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+:root[data-motion="reduced"] .skeleton span, :root[data-motion="none"] .skeleton span { animation: none; }
+
+/* ---- Empty states breathe slowly (full motion only) ---- */
+:root[data-motion="full"] .empty-state svg { animation: gc-breathe 4s ease-in-out infinite; }
+@keyframes gc-breathe { 50% { transform: translateY(-3px); opacity: 0.95; } }
+
+/* ---- Pause everything decorative while the app is in the background ---- */
+:root[data-app-hidden="true"] * { animation-play-state: paused !important; }

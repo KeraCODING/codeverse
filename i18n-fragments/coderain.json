@@ -1,0 +1,19 @@
+{
+ "settings.coderain.title": ["Ghost Code Rain", "Ghost Code Rain", "Ghost Code Rain", "Ghost Code Rain"],
+ "settings.coderain.intro": ["Arxa fonda axan proqram kodu. İnterfeysin arxasında çəkilir; redaktorlar, formalar və iş sahələri təmiz qalır.", "Flowing programming code in the background. Drawn behind the interface; editors, forms and working areas stay clean.", "Arka planda akan program kodu. Arayüzün arkasında çizilir; düzenleyiciler, formlar ve çalışma alanları temiz kalır.", "Текущий программный код на фоне. Рисуется позади интерфейса; редакторы, формы и рабочие области остаются чистыми."],
+ "settings.coderain.enabled": ["Ghost Code Rain-i göstər", "Show Ghost Code Rain", "Ghost Code Rain'i göster", "Показывать Ghost Code Rain"],
+ "settings.coderain.opacity": ["Görünmə dərəcəsi", "Opacity", "Opaklık", "Непрозрачность"],
+ "settings.coderain.speed": ["Sürət", "Speed", "Hız", "Скорость"],
+ "settings.coderain.density": ["Kod sıxlığı", "Code density", "Kod yoğunluğu", "Плотность кода"],
+ "settings.coderain.color": ["Rəng", "Colour", "Renk", "Цвет"],
+ "settings.coderain.style": ["Görünüş üslubu", "Visual style", "Görünüm stili", "Стиль"],
+ "settings.coderain.glow": ["İşıqlanma effekti", "Glow effect", "Parlama efekti", "Эффект свечения"],
+ "settings.coderain.note": ["\"Animasiyasız\" və ya \"Azaldılmış\" rejimdə, həmçinin sistemdə \"hərəkəti azalt\" açıq olanda sabit şəkil göstərilir. Pəncərə gizləndikdə animasiya dayanır. Zəif kompüter rejimində söndürülür. İntensivlik bölməyə və iş rejiminə görə dəyişir.", "With \"No animations\" or \"Reduced\" motion, or when the system's reduce-motion is on, a still frame is shown. Animation stops while the window is hidden and is off in low-resource mode. Intensity follows the section and the work mode.", "\"Animasyon yok\" veya \"Azaltılmış\" modda, ya da sistemde \"hareketi azalt\" açıkken sabit bir kare gösterilir. Pencere gizliyken animasyon durur; düşük kaynak modunda kapalıdır. Yoğunluk bölüme ve çalışma moduna göre değişir.", "В режимах «Без анимации» и «Уменьшенная», а также при системном «уменьшении движения» показывается статичный кадр. Анимация останавливается, когда окно скрыто, и отключена в экономном режиме. Интенсивность зависит от раздела и режима работы."],
+ "coderain.color.purple": ["Bənövşəyi", "Purple", "Mor", "Фиолетовый"],
+ "coderain.color.blue": ["Mavi", "Blue", "Mavi", "Синий"],
+ "coderain.color.cyan": ["Firuzəyi", "Cyan", "Camgöbeği", "Бирюзовый"],
+ "coderain.color.accent": ["Vurğu rəngi", "Accent colour", "Vurgu rengi", "Цвет акцента"],
+ "coderain.style.code": ["Kod parçaları", "Code fragments", "Kod parçaları", "Фрагменты кода"],
+ "coderain.style.glyphs": ["Simvollar", "Symbols", "Semboller", "Символы"],
+ "coderain.style.binary": ["İkilik (0/1)", "Binary (0/1)", "İkili (0/1)", "Двоичный (0/1)"]
+}

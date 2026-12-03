@@ -31,6 +31,11 @@ function hideSplash() {
   window.setTimeout(() => el.remove(), 320);
 }
 
+// Pause decorative CSS animations while the window is minimized or hidden.
+document.addEventListener("visibilitychange", () => {
+  document.documentElement.dataset.appHidden = String(document.hidden);
+});
+
 async function boot() {
   const { storage, fallbackReason } = await openStorage();
   const { settings, rejected } = sanitizeSettings(await storage.getSettings());

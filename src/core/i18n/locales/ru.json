@@ -1807,5 +1807,22 @@
   "motion.none": "Без анимации",
   "brand.about.team": "Команда",
   "brand.about.developer": "Разработчик",
-  "brand.about.credits": "Создатели"
+  "brand.about.credits": "Создатели",
+  "settings.coderain.title": "Ghost Code Rain",
+  "settings.coderain.intro": "Текущий программный код на фоне. Рисуется позади интерфейса; редакторы, формы и рабочие области остаются чистыми.",
+  "settings.coderain.enabled": "Показывать Ghost Code Rain",
+  "settings.coderain.opacity": "Непрозрачность",
+  "settings.coderain.speed": "Скорость",
+  "settings.coderain.density": "Плотность кода",
+  "settings.coderain.color": "Цвет",
+  "settings.coderain.style": "Стиль",
+  "settings.coderain.glow": "Эффект свечения",
+  "settings.coderain.note": "В режимах «Без анимации» и «Уменьшенная», а также при системном «уменьшении движения» показывается статичный кадр. Анимация останавливается, когда окно скрыто, и отключена в экономном режиме. Интенсивность зависит от раздела и режима работы.",
+  "coderain.color.purple": "Фиолетовый",
+  "coderain.color.blue": "Синий",
+  "coderain.color.cyan": "Бирюзовый",
+  "coderain.color.accent": "Цвет акцента",
+  "coderain.style.code": "Фрагменты кода",
+  "coderain.style.glyphs": "Символы",
+  "coderain.style.binary": "Двоичный (0/1)"
 }

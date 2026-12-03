@@ -1807,5 +1807,22 @@
   "motion.none": "Animasyon yok",
   "brand.about.team": "Ekip",
   "brand.about.developer": "Geliştirici",
-  "brand.about.credits": "Geliştirenler"
+  "brand.about.credits": "Geliştirenler",
+  "settings.coderain.title": "Ghost Code Rain",
+  "settings.coderain.intro": "Arka planda akan program kodu. Arayüzün arkasında çizilir; düzenleyiciler, formlar ve çalışma alanları temiz kalır.",
+  "settings.coderain.enabled": "Ghost Code Rain'i göster",
+  "settings.coderain.opacity": "Opaklık",
+  "settings.coderain.speed": "Hız",
+  "settings.coderain.density": "Kod yoğunluğu",
+  "settings.coderain.color": "Renk",
+  "settings.coderain.style": "Görünüm stili",
+  "settings.coderain.glow": "Parlama efekti",
+  "settings.coderain.note": "\"Animasyon yok\" veya \"Azaltılmış\" modda, ya da sistemde \"hareketi azalt\" açıkken sabit bir kare gösterilir. Pencere gizliyken animasyon durur; düşük kaynak modunda kapalıdır. Yoğunluk bölüme ve çalışma moduna göre değişir.",
+  "coderain.color.purple": "Mor",
+  "coderain.color.blue": "Mavi",
+  "coderain.color.cyan": "Camgöbeği",
+  "coderain.color.accent": "Vurgu rengi",
+  "coderain.style.code": "Kod parçaları",
+  "coderain.style.glyphs": "Semboller",
+  "coderain.style.binary": "İkili (0/1)"
 }

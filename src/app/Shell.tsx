@@ -9,6 +9,13 @@ import { useStudyTracker } from "../core/study/useStudy";
 import { onPaletteOpen, openPalette } from "./paletteBus";
 import { TopBar } from "./TopBar";
 import { BrandLoader } from "../ui/brand/GhostMark";
+import { CodeRain } from "../ui/fx/CodeRain";
+import { intensityFor } from "../ui/fx/codeRain";
+import { installPointerEffects, installReveal } from "../ui/fx/interactions";
+import { motionLevel, resolveTheme, systemPrefersDark } from "../core/theme/theme";
+
+// Scroll position per module for this session, restored when you come back to a section.
+const scrollMemory = new Map<string, number>();
 
 const CommandPalette = lazy(() => import("./CommandPalette"));
 
@@ -77,9 +84,70 @@ export function Shell({ storageWarning }: { storageWarning?: string }) {
   useEffect(() => onPaletteOpen(() => setPaletteOpen(true)), []);
 
   const Comp = lazyFor(id);
+  const motion = motionLevel(settings);
+  const motionRef = useRef(motion);
+  motionRef.current = motion;
+
+  // Direction-aware page transition: forward in the module order slides in from the right.
+  const order = useRef<string | null>(null);
+  const dir = (() => {
+    const prev = order.current;
+    if (!prev || prev === id) return "none";
+    return MODULES.findIndex((m) => m.id === id) >= MODULES.findIndex((m) => m.id === prev) ? "fwd" : "back";
+  })();
+  useEffect(() => {
+    order.current = id;
+  }, [id]);
+
+  // Remember and restore the scroll position of each section.
+  useEffect(() => {
+    const main = mainRef.current;
+    if (!main) return;
+    const saved = scrollMemory.get(id) ?? 0;
+    let tries = 0;
+    let raf = 0;
+    // Lazy pages grow over a few frames: retry until the saved offset fits (max ~0.5 s).
+    const restore = () => {
+      if (main.scrollHeight - main.clientHeight >= saved || tries++ > 30) main.scrollTop = saved;
+      else raf = requestAnimationFrame(restore);
+    };
+    restore();
+    const onScroll = () => scrollMemory.set(id, main.scrollTop);
+    main.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(raf);
+      main.removeEventListener("scroll", onScroll);
+    };
+  }, [id]);
+
+  // Pointer light/tilt and viewport reveals, installed once for the whole app.
+  useEffect(() => {
+    const main = mainRef.current;
+    if (!main) return;
+    const offPointer = installPointerEffects(document.body, () => motionRef.current);
+    const offReveal = installReveal(main, () => motionRef.current === "full" || motionRef.current === "balanced");
+    return () => {
+      offPointer();
+      offReveal();
+    };
+  }, []);
+
+  const light = resolveTheme(settings.theme, systemPrefersDark()) === "light";
 
   return (
     <div className="shell">
+      <CodeRain
+        enabled={settings.codeRain && !settings.lowResourceMode}
+        intensity={intensityFor(id, settings.workMode)}
+        opacity={settings.codeRainOpacity}
+        speed={settings.codeRainSpeed}
+        density={settings.codeRainDensity}
+        color={settings.codeRainColor}
+        glow={settings.codeRainGlow}
+        style={settings.codeRainStyle}
+        motion={motion}
+        light={light}
+      />
       <a className="skip-link" href="#main">
         {t("nav.skip")}
       </a>
@@ -93,7 +161,7 @@ export function Shell({ storageWarning }: { storageWarning?: string }) {
         <TopBar moduleId={id} />
         {/* The boundary stays mounted across pages, so a transition can keep the old page visible. */}
         <Suspense fallback={<BrandLoader label={t("common.loading")} />}>
-          <div className="page-enter" key={id}>
+          <div className="page-enter" data-dir={dir} key={id}>
             {Comp ? <Comp /> : <ModuleStatusPage id={id} />}
           </div>
         </Suspense>

@@ -1807,5 +1807,22 @@
   "motion.none": "No animations",
   "brand.about.team": "Team",
   "brand.about.developer": "Developer",
-  "brand.about.credits": "Created by"
+  "brand.about.credits": "Created by",
+  "settings.coderain.title": "Ghost Code Rain",
+  "settings.coderain.intro": "Flowing programming code in the background. Drawn behind the interface; editors, forms and working areas stay clean.",
+  "settings.coderain.enabled": "Show Ghost Code Rain",
+  "settings.coderain.opacity": "Opacity",
+  "settings.coderain.speed": "Speed",
+  "settings.coderain.density": "Code density",
+  "settings.coderain.color": "Colour",
+  "settings.coderain.style": "Visual style",
+  "settings.coderain.glow": "Glow effect",
+  "settings.coderain.note": "With \"No animations\" or \"Reduced\" motion, or when the system's reduce-motion is on, a still frame is shown. Animation stops while the window is hidden and is off in low-resource mode. Intensity follows the section and the work mode.",
+  "coderain.color.purple": "Purple",
+  "coderain.color.blue": "Blue",
+  "coderain.color.cyan": "Cyan",
+  "coderain.color.accent": "Accent colour",
+  "coderain.style.code": "Code fragments",
+  "coderain.style.glyphs": "Symbols",
+  "coderain.style.binary": "Binary (0/1)"
 }
