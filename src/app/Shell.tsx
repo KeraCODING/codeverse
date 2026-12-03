@@ -10,7 +10,7 @@ import { onPaletteOpen, openPalette } from "./paletteBus";
 import { TopBar } from "./TopBar";
 import { BrandLoader } from "../ui/brand/GhostMark";
 import { CodeRain } from "../ui/fx/CodeRain";
-import { intensityFor } from "../ui/fx/codeRain";
+import { intensityFor } from "../ui/fx/rainConfig";
 import { installPointerEffects, installReveal } from "../ui/fx/interactions";
 import { motionLevel, resolveTheme, systemPrefersDark } from "../core/theme/theme";
 

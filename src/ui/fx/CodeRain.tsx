@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import type { MotionLevel } from "../../core/settings/schema";
-import { columnCount, columnWidth, fpsFor, paletteFor, pxPerSecond, sourceFor, type RainColor, type RainStyle } from "./codeRain";
+import { columnCount, columnWidth, fpsFor, paletteFor, pxPerSecond, sourceFor, type RainColor, type RainStyle } from "./rainConfig";
 
 export interface CodeRainProps {
   enabled: boolean;

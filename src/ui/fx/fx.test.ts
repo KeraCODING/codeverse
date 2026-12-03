@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { columnCount, columnWidth, fpsFor, intensityFor, paletteFor, pxPerSecond, sourceFor, RAIN_COLORS, RAIN_STYLES } from "./codeRain";
+import { columnCount, columnWidth, fpsFor, intensityFor, paletteFor, pxPerSecond, sourceFor, RAIN_COLORS, RAIN_STYLES } from "./rainConfig";
 import { RAIN_COLOR_VALUES, RAIN_STYLE_VALUES, sanitizeSettings, DEFAULT_SETTINGS } from "../../core/settings/schema";
 import { MODULES } from "../../app/modules";
 
@@ -37,5 +37,29 @@ describe("Ghost Code Rain", () => {
     expect(DEFAULT_SETTINGS.codeRain).toBe(true);
     const { rejected } = sanitizeSettings({ codeRainOpacity: 99, codeRainSpeed: 0, codeRainColor: "red", codeRainStyle: "matrix", codeRainGlow: "yes" });
     expect(rejected.sort()).toEqual(["codeRainColor", "codeRainGlow", "codeRainOpacity", "codeRainSpeed", "codeRainStyle"]);
+  });
+});
+
+import { readdirSync, statSync } from "node:fs";
+import { join } from "node:path";
+
+describe("source tree", () => {
+  // Windows and macOS file systems ignore case: "CodeRain.tsx" and "codeRain.ts" collide there
+  // as module "./CodeRain", which broke the Windows build once.
+  it("has no module paths that differ only in letter case", () => {
+    const seen = new Map<string, string>();
+    const walk = (dir: string) => {
+      for (const name of readdirSync(dir)) {
+        const p = join(dir, name);
+        if (statSync(p).isDirectory()) walk(p);
+        else {
+          const key = p.replace(/\.(tsx?|jsx?|css|json)$/, "").toLowerCase();
+          const prev = seen.get(key);
+          expect(prev === undefined || prev === p, `${prev} vs ${p}`).toBe(true);
+          seen.set(key, p);
+        }
+      }
+    };
+    walk(join(__dirname, "..", ".."));
   });
 });
