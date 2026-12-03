@@ -1,3 +1,6 @@
+mod ai_commands;
+mod aicenter;
+
 use tauri_plugin_sql::{Migration, MigrationKind};
 
 /// Ordered, append-only list of user.db migrations. Never edit a shipped migration;
@@ -42,6 +45,13 @@ pub fn run() {
                 .add_migrations("sqlite:user.db", user_db_migrations())
                 .build(),
         )
+        // AI Control Center: detection of AI tools, launch by scan id, CPU/RAM snapshot.
+        .manage(aicenter::AiState::default())
+        .invoke_handler(tauri::generate_handler![
+            ai_commands::ai_scan,
+            ai_commands::ai_launch,
+            ai_commands::ai_system
+        ])
         .run(tauri::generate_context!())
         .expect("error while running GhostCoder");
 }

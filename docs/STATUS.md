@@ -1,6 +1,19 @@
 # GhostCoder — Development Status
 
-Last updated: 2026-12-03 · Version 0.5.1
+Last updated: 2026-12-03 · Version 0.6.0
+
+## 0.6.0 — Cyber UI, motion system, work modes, AI Control Center (2026-12-03)
+
+| Item | Evidence |
+|---|---|
+| Repository audit and integration matrix (ai-hub, ubi-studio, Software-Library; COSMOS excluded) | `docs/ECOSYSTEM_AUDIT.md` |
+| AI Control Center: detection (Windows Start Menu/Store, registry, PATH, npm, WSL; Linux .desktop/Flatpak/Snap/AppImage), launch by scan id only, CPU/RAM, Ollama list/pull/cancel/delete, RAM-based suggestions, 10 agent roles | Rust: 22 tests on Linux; Windows: CI build · TS: tests + browser |
+| Cyber skin default for new installs; Ghost accent; legacy settings still valid | tests + browser |
+| Motion levels full/balanced/reduced/none; legacy reduce-motion switch honoured | tests |
+| Work modes All/Learn/Build/Analyze; every module in at least one mode; active module always shown | tests + browser |
+| About: team GhostPact, developer Knownns | browser |
+| Four-language check for all new keys | test |
+| `npm test`: **397 passed** | |
 
 ## 0.5.1 — Brand identity and application icon (2026-12-03)
 

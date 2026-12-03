@@ -1,6 +1,6 @@
 [package]
 name = "codeverse"
-version = "0.5.1"
+version = "0.6.0"
 description = "GhostCoder desktop shell"
 edition = "2021"
 rust-version = "1.77"
@@ -19,6 +19,15 @@ tauri-plugin-http = "2"
 tauri-plugin-websocket = "2"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
+# AI Control Center (ported from ai-hub): detectors run helper processes with timeouts.
+tokio = { version = "1", features = ["sync", "macros", "rt-multi-thread", "process", "time"] }
+sysinfo = { version = "0.37", default-features = false, features = ["system"] }
+
+[target.'cfg(windows)'.dependencies]
+winreg = "0.56"
+
+[dev-dependencies]
+tempfile = "3"
 
 # Size-focused release profile (smaller installer, lower memory).
 [profile.release]

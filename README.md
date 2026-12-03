@@ -10,7 +10,7 @@ masaüstü proqramdır. İnterfeys dilləri: Azərbaycan (əsas), Türk, İngili
 ## Yüklə və quraşdır (Windows 10 / 11)
 
 1. [**Releases**](https://github.com/KeraCODING/codeverse/releases/latest) səhifəsindən
-   `GhostCoder_0.5.1_x64-setup.exe` faylını yükləyin. Python daxil olduğu üçün fayl əvvəlkindən böyükdür; internet olmadan işləyir.
+   `GhostCoder_0.6.0_x64-setup.exe` faylını yükləyin. Python daxil olduğu üçün fayl əvvəlkindən böyükdür; internet olmadan işləyir.
 2. Faylı işə salın. Administrator hüququ lazım deyil.
 3. Windows "Windows protected your PC" (SmartScreen) desə: **More info → Run anyway**.
    Bu, quraşdırıcının hələ rəqəmsal imzası olmadığı üçündür.
@@ -20,6 +20,8 @@ Windows Parametrləri → Proqramlar → GhostCoder.
 
 ## Nələr var
 
+- **AI İdarəetmə Mərkəzi** — kompüterdəki AI proqramlarını, CLI agentlərini və lokal modelləri tapır və işə salır; Ollama modellərini yükləyir/silir; CPU/RAM; agent rollarına model təyini
+- **Cyber interfeys** — qara/bənövşəyi GhostCoder teması, 4 səviyyəli animasiya ayarı, Öyrən / Qur / Analiz iş rejimləri
 - **Proqramlaşdırma dilləri, inkişaf sahələri, freymvorklar** — 33 dil, 27 sahə, 47 texnologiya
 - **Dərslər** — sətir-sətir izah, tipik səhvlər, avtomatik yoxlanan tapşırıqlar və bilik yoxlaması
 - **Kod laboratoriyası** — JavaScript, TypeScript, Python 3, SQL və HTML/CSS canlı önizləmə; hamısı təhlükəsiz, təcrid olunmuş mühitdə, internetsiz

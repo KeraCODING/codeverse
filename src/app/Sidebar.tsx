@@ -7,6 +7,8 @@ import { resolveTheme, systemPrefersDark } from "../core/theme/theme";
 import { openPalette } from "./paletteBus";
 import { useFavorites } from "../core/activity/activity";
 import { GhostMark } from "../ui/brand/GhostMark";
+import { WORK_MODES } from "../core/settings/schema";
+import { inMode } from "./workModes";
 
 export function Sidebar({ active }: { active: string }) {
   const { t } = useI18n();
@@ -17,7 +19,10 @@ export function Sidebar({ active }: { active: string }) {
   const [filter, setFilter] = useState("");
   const favs = useFavorites();
   const q = filter.trim().toLocaleLowerCase();
-  const matches = (m: ModuleDef) => !q || `${t(`module.${m.id}.title`)} ${t(`module.${m.id}.desc`)} ${m.id}`.toLocaleLowerCase().includes(q);
+  const mode = settings.workMode;
+  const [modeAnim, setModeAnim] = useState(0);
+  // While filtering by text, search every module regardless of the mode.
+  const matches = (m: ModuleDef) => (q || m.id === active ? true : inMode(m, mode)) && (!q || `${t(`module.${m.id}.title`)} ${t(`module.${m.id}.desc`)} ${m.id}`.toLocaleLowerCase().includes(q));
 
   // Warm the module chunk when the pointer or focus reaches the link (skipped in low-resource mode).
   const prefetch = (m: ModuleDef) => {
@@ -27,15 +32,17 @@ export function Sidebar({ active }: { active: string }) {
   // The active highlight is one element that glides to the current link.
   useLayoutEffect(() => {
     const measure = () => {
-      const link = scrollRef.current?.querySelector<HTMLElement>('.nav-link[aria-current="page"]');
-      setIndicator(link ? { y: link.offsetTop, h: link.offsetHeight } : null);
+      const box = scrollRef.current;
+      const link = box?.querySelector<HTMLElement>('.nav-link[aria-current="page"]');
+      // Measured against the scroll box (not offsetTop): animated groups can become the offsetParent.
+      setIndicator(link && box ? { y: link.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop, h: link.offsetHeight } : null);
     };
     measure();
     // Width changes (collapse animation, font size) move links: re-measure on resize only.
     const ro = typeof ResizeObserver === "function" ? new ResizeObserver(measure) : null;
     if (scrollRef.current) ro?.observe(scrollRef.current);
     return () => ro?.disconnect();
-  }, [active, collapsed, settings.fontSize, settings.density, q, favs.length]);
+  }, [active, collapsed, settings.fontSize, settings.density, q, favs.length, mode]);
 
   const dark = resolveTheme(settings.theme, systemPrefersDark()) === "dark";
   const toggleTheme = () => void update({ theme: dark ? "light" : "dark" });
@@ -79,7 +86,27 @@ export function Sidebar({ active }: { active: string }) {
           />
         </div>
       )}
-      <div className="sidebar-scroll" ref={scrollRef}>
+      {!collapsed && (
+        <div className="mode-switch" role="group" aria-label={t("mode.label")}>
+          <span className="mode-thumb" aria-hidden="true" style={{ transform: `translateX(${WORK_MODES.indexOf(mode) * 100}%)` }} />
+          {WORK_MODES.map((m) => (
+            <button
+              key={m}
+              type="button"
+              aria-pressed={mode === m}
+              title={t(`mode.${m}.hint`)}
+              onClick={() => {
+                if (m === mode) return;
+                setModeAnim((n) => n + 1);
+                void update({ workMode: m });
+              }}
+            >
+              {t(`mode.${m}`)}
+            </button>
+          ))}
+        </div>
+      )}
+      <div className={`sidebar-scroll${modeAnim ? " nav-mode-anim" : ""}`} key={modeAnim} ref={scrollRef}>
         {!collapsed && !q && favs.length > 0 && (
           <div className="nav-group" role="group" aria-label={t("nav.favorites")}>
             <div className="nav-group-title">★ {t("nav.favorites")}</div>

@@ -9,6 +9,7 @@ import {
   SOLUTION_MODES,
   START_PAGES,
   THEMES,
+  MOTION_LEVELS,
   buildSettingsExport,
   parseSettingsExport,
   type Settings,
@@ -109,7 +110,13 @@ export default function SettingsPage() {
         <RangeField label={t("settings.appearance.fontSize")} value={s.fontSize} min={12} max={20} unit="px" onChange={set("fontSize")} />
         <SelectField label={t("settings.appearance.density")} value={s.density} options={opts(DENSITIES, "density")} onChange={set("density")} />
         <RangeField label={t("settings.appearance.sidebarWidth")} value={s.sidebarWidth} min={200} max={360} step={10} unit="px" onChange={set("sidebarWidth")} />
-        <ToggleField label={t("settings.appearance.reduceMotion")} hint={t("settings.appearance.reduceMotionHint")} value={s.reduceMotion} onChange={set("reduceMotion")} />
+        <SelectField
+          label={t("settings.appearance.motion")}
+          hint={t("settings.appearance.motionHint")}
+          value={s.reduceMotion && s.motion !== "none" ? "reduced" : s.motion}
+          options={opts(MOTION_LEVELS, "motion")}
+          onChange={(v) => void update({ motion: v as (typeof MOTION_LEVELS)[number], reduceMotion: false })}
+        />
       </div>
 
       <div className="card section" id="s-language">
@@ -223,6 +230,12 @@ export default function SettingsPage() {
             <p className="muted small">{t("brand.about.body")}</p>
           </div>
         </div>
+        <dl className="kv about-credits" aria-label={t("brand.about.credits")}>
+          <dt>{t("brand.about.team")}</dt>
+          <dd>GhostPact</dd>
+          <dt>{t("brand.about.developer")}</dt>
+          <dd>Knownns</dd>
+        </dl>
         <dl className="kv">
           <dt>{t("settings.about.version")}</dt>
           <dd>{__APP_VERSION__}</dd>

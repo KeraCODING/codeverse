@@ -1,0 +1,180 @@
+/* GhostCoder Cyber skin + motion levels + work-mode switcher.
+   Cyber = deep black / graphite / navy surfaces, neon-violet and electric-blue accents used
+   sparingly: luminous 1px borders, soft glow on focus/active only, no animated backgrounds.
+   Text contrast targets WCAG AA (≥ 4.5:1 for body text on cards). */
+
+/* ---------- "ghost" accent for the classic themes ---------- */
+:root[data-theme="dark"][data-accent="ghost"] { --accent: #a78bfa; --accent-2: #6aa8ff; --on-accent: #0b0716; }
+:root[data-theme="light"][data-accent="ghost"] { --accent: #6d3fe0; --accent-2: #2f6fe0; --on-accent: #ffffff; }
+
+/* ---------- Cyber skin (dark only) ---------- */
+:root[data-skin="cyber"] {
+  color-scheme: dark;
+  --bg: #07060d;
+  --sidebar: #0a0913;
+  --bg-2: #110f1d;
+  --card: #0f0d1a;
+  --text: #ece8f8;
+  --text-2: #b0a9c8;
+  --muted: #9e97b8;
+  --border: #251f3d;
+  --accent: #a78bfa;
+  --accent-2: #5aa0ff;
+  --cyan: #56d4e8;
+  --success: #5fc59a;
+  --warning: #e0b45c;
+  --error: #f07a8a;
+  --on-accent: #0b0716;
+  --glow: rgb(139 92 246 / 0.35);
+  --line: rgb(167 139 250 / 0.14);
+  --line-strong: rgb(167 139 250 / 0.32);
+  --shadow: 0 1px 0 rgb(167 139 250 / 0.06) inset, 0 10px 30px -12px rgb(0 0 0 / 0.7);
+  --shadow-pop: 0 0 0 1px var(--line-strong), 0 24px 70px -10px rgb(0 0 0 / 0.8), 0 0 40px -10px var(--glow);
+}
+:root[data-skin="cyber"][data-accent="sage"] { --accent: #7fd1a8; }
+:root[data-skin="cyber"][data-accent="sand"] { --accent: #e0bf7a; }
+:root[data-skin="cyber"][data-accent="rose"] { --accent: #f08fb0; }
+:root[data-skin="cyber"][data-accent="violet"] { --accent: #c4a8ff; }
+:root[data-skin="cyber"][data-accent="slate"] { --accent: #7fa7ff; }
+
+/* Static atmosphere: two faint light pools, painted once (no animation, no blur filters). */
+:root[data-skin="cyber"] body {
+  background:
+    radial-gradient(900px 520px at 85% -10%, rgb(91 60 200 / 0.16), transparent 70%),
+    radial-gradient(700px 480px at -10% 110%, rgb(40 90 200 / 0.10), transparent 70%),
+    var(--bg);
+  background-attachment: fixed;
+}
+:root[data-skin="cyber"] .main { background: transparent; }
+
+/* Surfaces: hairline luminous border, slightly brighter top edge. */
+:root[data-skin="cyber"] .card,
+:root[data-skin="cyber"] .hero,
+:root[data-skin="cyber"] .hero-stat,
+:root[data-skin="cyber"] .tile,
+:root[data-skin="cyber"] .quick a {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.025), transparent 40%), var(--card);
+  border-color: var(--line);
+  box-shadow: var(--shadow);
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+:root[data-skin="cyber"] a.card:hover,
+:root[data-skin="cyber"] .quick a:hover,
+:root[data-skin="cyber"] .tile:hover {
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow), 0 0 24px -12px var(--glow);
+}
+:root[data-skin="cyber"] .hero {
+  background:
+    radial-gradient(120% 140% at 100% 0%, rgb(139 92 246 / 0.14), transparent 60%),
+    radial-gradient(80% 120% at 0% 100%, rgb(90 160 255 / 0.06), transparent 60%),
+    var(--card);
+}
+
+/* Sidebar: darker panel, gradient hairline on the right, glowing active rail. */
+:root[data-skin="cyber"] .sidebar {
+  background: var(--sidebar);
+  border-right: 1px solid transparent;
+  border-image: linear-gradient(180deg, rgb(167 139 250 / 0.35), rgb(90 160 255 / 0.12) 40%, rgb(167 139 250 / 0.05)) 1;
+}
+:root[data-skin="cyber"] .nav-indicator {
+  background: linear-gradient(90deg, rgb(139 92 246 / 0.22), rgb(139 92 246 / 0.04));
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+:root[data-skin="cyber"] .nav-link[aria-current="page"] { color: #fff; }
+:root[data-skin="cyber"] .nav-link[aria-current="page"] svg { color: var(--accent); filter: drop-shadow(0 0 6px var(--glow)); }
+:root[data-skin="cyber"] .nav-group-title { color: #7d76a0; letter-spacing: 0.1em; }
+
+/* Controls. */
+:root[data-skin="cyber"] .btn { border-color: var(--line-strong); background: rgb(255 255 255 / 0.02); }
+:root[data-skin="cyber"] .btn:hover { border-color: var(--accent); background: rgb(139 92 246 / 0.08); }
+:root[data-skin="cyber"] .btn.primary {
+  background: linear-gradient(135deg, #8b5cf6, #6366f1 60%, #4f7cff);
+  border-color: transparent; color: #fff;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08) inset, 0 6px 20px -8px var(--glow);
+}
+:root[data-skin="cyber"] .btn.primary:hover { box-shadow: 0 0 0 1px rgb(255 255 255 / 0.14) inset, 0 8px 28px -6px rgb(139 92 246 / 0.55); }
+:root[data-skin="cyber"] input,
+:root[data-skin="cyber"] select,
+:root[data-skin="cyber"] textarea { background-color: #0c0a16; border-color: var(--line-strong); color: var(--text); }
+:root[data-skin="cyber"] input:focus-visible,
+:root[data-skin="cyber"] select:focus-visible,
+:root[data-skin="cyber"] textarea:focus-visible,
+:root[data-skin="cyber"] .btn:focus-visible {
+  outline: none; border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgb(139 92 246 / 0.25);
+}
+:root[data-skin="cyber"] kbd { background: #14112a; border-color: var(--line-strong); color: var(--text-2); }
+:root[data-skin="cyber"] .badge { border-color: var(--line-strong); }
+:root[data-skin="cyber"] .topbar { background: rgb(7 6 13 / 0.72); border-bottom-color: var(--line); }
+@supports (backdrop-filter: blur(1px)) {
+  :root[data-skin="cyber"]:not([data-motion="none"]) .topbar { backdrop-filter: saturate(140%) blur(10px); }
+}
+:root[data-skin="cyber"] ::selection { background: rgb(139 92 246 / 0.4); color: #fff; }
+:root[data-skin="cyber"] * { scrollbar-color: #2b2450 transparent; }
+:root[data-skin="cyber"] .cm-editor { background: #0b0915; }
+:root[data-skin="cyber"] .cm-gutters { background: #0b0915; border-right-color: var(--line); }
+
+/* ---------- Motion levels ---------- */
+:root { --ease-spring: cubic-bezier(0.34, 1.32, 0.5, 1); --ease-out: cubic-bezier(0.16, 1, 0.3, 1); }
+:root[data-motion="full"] { --dur: 170ms; --dur-slow: 300ms; }
+:root[data-motion="balanced"] { --dur: 140ms; --dur-slow: 230ms; --ease-spring: var(--ease-out); }
+:root[data-motion="reduced"] { --ease-spring: linear; }
+:root[data-motion="none"] { --dur: 0ms; --dur-slow: 0ms; --ease-spring: linear; }
+:root[data-motion="none"] *,
+:root[data-motion="none"] *::before,
+:root[data-motion="none"] *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+
+/* Module switch: direction-aware slide + fade (only transform/opacity). */
+.page-enter { animation: gc-page-in var(--dur-slow) var(--ease-out) both; }
+:root[data-motion="full"] .page-enter { animation-name: gc-page-in-full; }
+:root[data-motion="reduced"] .page-enter { animation: gc-fade var(--dur-slow, 160ms) linear both; }
+@keyframes gc-page-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes gc-page-in-full { from { opacity: 0; transform: translateY(10px) scale(0.992); } to { opacity: 1; transform: none; } }
+@keyframes gc-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* Dialogs and popovers scale in from 98 %. */
+:root:not([data-motion="none"]) .dialog,
+:root:not([data-motion="none"]) .palette { animation: gc-pop var(--dur) var(--ease-spring) both; }
+@keyframes gc-pop { from { opacity: 0; transform: translateY(4px) scale(0.98); } to { opacity: 1; transform: none; } }
+
+/* Sidebar collapse uses the slow duration and the spring curve. */
+.sidebar { transition: width var(--dur-slow) var(--ease-spring); }
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter, .dialog, .palette { animation-name: gc-fade !important; }
+}
+
+/* ---------- Work-mode switcher ---------- */
+.mode-switch {
+  position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+  margin: 0 10px 8px; padding: 3px; border-radius: 10px;
+  background: var(--bg-2); border: 1px solid var(--border);
+}
+:root[data-skin="cyber"] .mode-switch { background: #0c0a17; border-color: var(--line); }
+.mode-switch button {
+  position: relative; z-index: 1; border: 0; background: none; color: var(--text-2);
+  font: inherit; font-size: 11.5px; font-weight: 600; padding: 6px 2px; border-radius: 7px; cursor: pointer;
+  transition: color var(--dur) var(--ease);
+}
+.mode-switch button:hover { color: var(--text); }
+.mode-switch button[aria-pressed="true"] { color: var(--on-accent); }
+:root[data-skin="cyber"] .mode-switch button[aria-pressed="true"] { color: #fff; }
+.mode-switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.mode-thumb {
+  position: absolute; z-index: 0; top: 3px; bottom: 3px; left: 3px; width: calc((100% - 6px) / 4);
+  border-radius: 7px; background: var(--accent);
+  transition: transform var(--dur-slow) var(--ease-spring);
+}
+:root[data-skin="cyber"] .mode-thumb {
+  background: linear-gradient(135deg, #8b5cf6, #5b6cf6);
+  box-shadow: 0 0 16px -4px var(--glow), 0 0 0 1px rgb(255 255 255 / 0.1) inset;
+}
+.sidebar[data-collapsed="true"] .mode-switch { display: none; }
+
+/* Nav groups fade in when the mode changes. */
+.nav-mode-anim > .nav-group { animation: gc-nav-in var(--dur-slow) var(--ease-out) backwards; }
+.nav-mode-anim > .nav-group:nth-child(2) { animation-delay: 30ms; }
+.nav-mode-anim > .nav-group:nth-child(3) { animation-delay: 60ms; }
+.nav-mode-anim > .nav-group:nth-child(4) { animation-delay: 90ms; }
+@keyframes gc-nav-in { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: none; } }

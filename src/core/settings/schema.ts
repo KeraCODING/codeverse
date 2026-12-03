@@ -5,13 +5,19 @@
 export const LOCALES = ["az", "tr", "en", "ru"] as const;
 export type Locale = (typeof LOCALES)[number];
 
-export const THEMES = ["dark", "light", "system", "hologram"] as const;
+export const THEMES = ["cyber", "dark", "light", "system", "hologram"] as const;
 export type ThemeMode = (typeof THEMES)[number];
 
-export const ACCENTS = ["slate", "sage", "sand", "rose", "violet"] as const;
+export const ACCENTS = ["ghost", "slate", "sage", "sand", "rose", "violet"] as const;
 export type Accent = (typeof ACCENTS)[number];
 
 export const DENSITIES = ["comfortable", "compact"] as const;
+/** Animation intensity. "reduced" keeps state feedback, "none" turns every animation off. */
+export const MOTION_LEVELS = ["full", "balanced", "reduced", "none"] as const;
+export type MotionLevel = (typeof MOTION_LEVELS)[number];
+/** Work modes filter the sidebar; every module stays reachable from search and Ctrl+K. */
+export const WORK_MODES = ["all", "learn", "build", "analyze"] as const;
+export type WorkMode = (typeof WORK_MODES)[number];
 export const SKILL_LEVELS = ["absolute", "beginner", "intermediate", "advanced", "professional"] as const;
 export const HINT_MODES = ["progressive", "onRequest", "off"] as const;
 export const SOLUTION_MODES = ["afterAttempts", "onRequest", "never"] as const;
@@ -30,7 +36,9 @@ export interface Settings {
   density: (typeof DENSITIES)[number];
   sidebarWidth: number; // px
   sidebarCollapsed: boolean;
-  reduceMotion: boolean;
+  reduceMotion: boolean; // legacy switch (≤ 0.5.1); still honoured
+  motion: MotionLevel;
+  workMode: WorkMode;
   // Language
   uiLocale: Locale;
   lessonLocale: Locale;
@@ -59,13 +67,15 @@ export interface Settings {
 export const DEFAULT_SETTINGS: Readonly<Settings> = Object.freeze({
   startPage: "dashboard",
   defaultLearningMode: "learn",
-  theme: "system",
-  accent: "slate",
+  theme: "cyber",
+  accent: "ghost",
   fontSize: 14,
   density: "comfortable",
   sidebarWidth: 240,
   sidebarCollapsed: false,
   reduceMotion: false,
+  motion: "balanced",
+  workMode: "all",
   uiLocale: "az",
   lessonLocale: "az",
   searchLocale: "az",
@@ -102,6 +112,8 @@ export const RULES: { [K in keyof Settings]: Rule } = {
   sidebarWidth: { kind: "int", min: 200, max: 360 },
   sidebarCollapsed: { kind: "bool" },
   reduceMotion: { kind: "bool" },
+  motion: { kind: "enum", values: MOTION_LEVELS },
+  workMode: { kind: "enum", values: WORK_MODES },
   uiLocale: { kind: "enum", values: LOCALES },
   lessonLocale: { kind: "enum", values: LOCALES },
   searchLocale: { kind: "enum", values: LOCALES },

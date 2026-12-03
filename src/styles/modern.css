@@ -321,3 +321,6 @@ a.card:hover, button.card:hover { box-shadow: 0 6px 22px rgb(0 0 0 / 0.12); }
 .about-slogan { margin: 2px 0 6px; color: var(--ghost-violet-2); font-weight: 500; }
 :root[data-theme="light"] .about-slogan { color: #6d3fe0; }
 @media (max-width: 520px) { .about-brand { flex-direction: column; align-items: flex-start; } }
+.about-credits { margin-top: 0; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+.about-credits dd { font-weight: 600; }
+:root[data-skin="cyber"] .about-credits dd { color: var(--ghost-violet-2); }
