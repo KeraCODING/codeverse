@@ -1,0 +1,2552 @@
+{
+ "common.close": [
+  "Bağla",
+  "Close",
+  "Kapat",
+  "Закрыть"
+ ],
+ "module.studio.title": [
+  "Ghost Code Studio",
+  "Ghost Code Studio",
+  "Ghost Code Studio",
+  "Ghost Code Studio"
+ ],
+ "module.studio.desc": [
+  "Visual Studio tipli kod redaktoru: fayl ağacı, tablar, bölünmüş ekran, terminal, build, Git, axtarış və AI.",
+  "A Visual Studio-style code editor: file tree, tabs, split view, terminal, build, Git, search and AI.",
+  "Visual Studio tarzı kod düzenleyici: dosya ağacı, sekmeler, bölünmüş görünüm, terminal, derleme, Git, arama ve AI.",
+  "Редактор кода в стиле Visual Studio: дерево файлов, вкладки, разделение, терминал, сборка, Git, поиск и ИИ."
+ ],
+ "module.factory.title": [
+  "Ghost Project Factory",
+  "Ghost Project Factory",
+  "Ghost Project Factory",
+  "Ghost Project Factory"
+ ],
+ "module.factory.desc": [
+  "İdeyadan layihəyə: şablonla yarat, build et, test et, paketlə — canlı jurnalla.",
+  "From idea to project: create from a template, build, test and package — with live logs.",
+  "Fikirden projeye: şablondan oluştur, derle, test et, paketle — canlı günlükle.",
+  "От идеи к проекту: создание из шаблона, сборка, тесты и упаковка — с живым журналом."
+ ],
+ "module.utilities.title": [
+  "Developer Utilities",
+  "Developer Utilities",
+  "Geliştirici Araçları",
+  "Утилиты разработчика"
+ ],
+ "module.utilities.desc": [
+  "JSON, Regex, Base64, JWT, UUID, hash, rəng, cron, vaxt, diff, URL — hamısı internetsiz.",
+  "JSON, Regex, Base64, JWT, UUID, hashes, colours, cron, time, diff, URL — all offline.",
+  "JSON, Regex, Base64, JWT, UUID, hash, renk, cron, zaman, diff, URL — hepsi çevrimdışı.",
+  "JSON, Regex, Base64, JWT, UUID, хэши, цвета, cron, время, diff, URL — всё офлайн."
+ ],
+ "module.ghostlab.title": [
+  "Ghost Lab",
+  "Ghost Lab",
+  "Ghost Lab",
+  "Ghost Lab"
+ ],
+ "module.ghostlab.desc": [
+  "GhostProof proqramın özünü yoxlayır; Ghost Laws layihən üçün öz qaydalarını tətbiq edir.",
+  "GhostProof verifies the app itself; Ghost Laws checks your own rules against your project.",
+  "GhostProof uygulamanın kendisini doğrular; Ghost Laws kendi kurallarını projene uygular.",
+  "GhostProof проверяет само приложение; Ghost Laws применяет ваши правила к проекту."
+ ],
+ "module.craft.title": [
+  "Ghost Reverse Engineering Studio",
+  "Ghost Reverse Engineering Studio",
+  "Ghost Tersine Mühendislik Stüdyosu",
+  "Ghost Reverse Engineering Studio"
+ ],
+ "module.craft.desc": [
+  "Öz proqramını və ya icazəli proqramı öyrən, sübut topla və müstəqil yeni layihə qur: Study → Build → Check → Ready.",
+  "Study software you own or may examine, collect evidence and build an independent new project: Study → Build → Check → Ready.",
+  "Sahip olduğun veya incelemene izin verilen yazılımı incele, kanıt topla ve bağımsız yeni bir proje kur: Study → Build → Check → Ready.",
+  "Изучайте своё ПО или ПО с разрешением, собирайте доказательства и создавайте независимый проект: Study → Build → Check → Ready."
+ ],
+ "module.timeline.title": [
+  "Visual Timeline",
+  "Visual Timeline",
+  "Görsel Zaman Çizelgesi",
+  "Визуальная хронология"
+ ],
+ "module.timeline.desc": [
+  "Real fəaliyyətin: build, test, commit, saxlama, AI — yalnız bu kompüterdə saxlanılır.",
+  "Your real activity: builds, tests, commits, saves, AI — stored only on this computer.",
+  "Gerçek etkinliğin: derleme, test, commit, kaydetme, AI — yalnızca bu bilgisayarda saklanır.",
+  "Ваша реальная активность: сборки, тесты, коммиты, сохранения, ИИ — хранится только на этом компьютере."
+ ],
+ "module.themes.title": [
+  "Theme Creator",
+  "Theme Creator",
+  "Tema Oluşturucu",
+  "Конструктор тем"
+ ],
+ "module.themes.desc": [
+  "Öz temanı yarat: rənglər, işıqlanma, şüşə, künclər; hazır şablonlar, idxal və ixrac.",
+  "Create your own theme: colours, glow, glass, corners; presets, import and export.",
+  "Kendi temanı oluştur: renkler, parlama, cam, köşeler; hazır şablonlar, içe ve dışa aktarma.",
+  "Создайте свою тему: цвета, свечение, стекло, скругления; пресеты, импорт и экспорт."
+ ],
+ "studio.desktopOnly": [
+  "Bu bölmə yalnız Windows masaüstü proqramında işləyir.",
+  "This section works only in the desktop app.",
+  "Bu bölüm yalnızca masaüstü uygulamada çalışır.",
+  "Этот раздел работает только в настольном приложении."
+ ],
+ "studio.welcome": [
+  "Layihə qovluğunu aç və ya şablondan yenisini yarat. Bütün işlər kompüterində, internetsiz.",
+  "Open a project folder or create a new one from a template. Everything runs on your computer, offline.",
+  "Bir proje klasörü aç veya şablondan yenisini oluştur. Her şey bilgisayarında, çevrimdışı.",
+  "Откройте папку проекта или создайте новый из шаблона. Всё работает на вашем компьютере, офлайн."
+ ],
+ "studio.start": [
+  "Başla",
+  "Start",
+  "Başla",
+  "Начать"
+ ],
+ "studio.openFolder": [
+  "Qovluq aç…",
+  "Open folder…",
+  "Klasör aç…",
+  "Открыть папку…"
+ ],
+ "studio.recent": [
+  "Son layihələr",
+  "Recent projects",
+  "Son projeler",
+  "Недавние проекты"
+ ],
+ "studio.recentNone": [
+  "Hələ layihə açılmayıb.",
+  "No projects opened yet.",
+  "Henüz proje açılmadı.",
+  "Проекты ещё не открывались."
+ ],
+ "studio.forget": [
+  "Siyahıdan çıxar",
+  "Remove from list",
+  "Listeden kaldır",
+  "Убрать из списка"
+ ],
+ "studio.views": [
+  "Görünüşlər",
+  "Views",
+  "Görünümler",
+  "Представления"
+ ],
+ "studio.mentor": [
+  "Ghost Mentor (Ctrl+J)",
+  "Ghost Mentor (Ctrl+J)",
+  "Ghost Mentor (Ctrl+J)",
+  "Ghost Mentor (Ctrl+J)"
+ ],
+ "studio.terminal.toggle": [
+  "Terminal paneli (Ctrl+`)",
+  "Terminal panel (Ctrl+`)",
+  "Terminal paneli (Ctrl+`)",
+  "Панель терминала (Ctrl+`)"
+ ],
+ "studio.newFile": [
+  "Yeni fayl",
+  "New file",
+  "Yeni dosya",
+  "Новый файл"
+ ],
+ "studio.newFolder": [
+  "Yeni qovluq",
+  "New folder",
+  "Yeni klasör",
+  "Новая папка"
+ ],
+ "studio.refresh": [
+  "Yenilə",
+  "Refresh",
+  "Yenile",
+  "Обновить"
+ ],
+ "studio.closeFolder": [
+  "Qovluğu bağla",
+  "Close folder",
+  "Klasörü kapat",
+  "Закрыть папку"
+ ],
+ "studio.unsavedLeave": [
+  "Saxlanmamış dəyişikliklər var. Yenə də bağlansın?",
+  "There are unsaved changes. Close anyway?",
+  "Kaydedilmemiş değişiklikler var. Yine de kapatılsın mı?",
+  "Есть несохранённые изменения. Всё равно закрыть?"
+ ],
+ "studio.closeTab": [
+  "Bağla",
+  "Close",
+  "Kapat",
+  "Закрыть"
+ ],
+ "studio.find": [
+  "Faylda axtar (Ctrl+F)",
+  "Find in file (Ctrl+F)",
+  "Dosyada bul (Ctrl+F)",
+  "Найти в файле (Ctrl+F)"
+ ],
+ "studio.split": [
+  "Ekranı böl (Ctrl+\\)",
+  "Split editor (Ctrl+\\)",
+  "Düzenleyiciyi böl (Ctrl+\\)",
+  "Разделить редактор (Ctrl+\\)"
+ ],
+ "studio.ask.explainShort": [
+  "AI-dan soruş",
+  "Ask AI",
+  "AI'ya sor",
+  "Спросить ИИ"
+ ],
+ "studio.ask.explain": [
+  "Bu kodu izah et.",
+  "Explain this code.",
+  "Bu kodu açıkla.",
+  "Объясни этот код."
+ ],
+ "studio.ask.fix": [
+  "Bu koddakı xətanı tap və necə düzəldiləcəyini göstər.",
+  "Find the bug in this code and show how to fix it.",
+  "Bu koddaki hatayı bul ve nasıl düzeltileceğini göster.",
+  "Найди ошибку в этом коде и покажи, как исправить."
+ ],
+ "studio.ask.review": [
+  "Bu koda rəy ver: oxunaqlılıq, təhlükəsizlik, performans.",
+  "Review this code: readability, security, performance.",
+  "Bu kodu incele: okunabilirlik, güvenlik, performans.",
+  "Сделай ревью кода: читаемость, безопасность, производительность."
+ ],
+ "studio.binary": [
+  "{name} mətn faylı deyil və redaktorda açıla bilməz.",
+  "{name} is not a text file and cannot be opened in the editor.",
+  "{name} bir metin dosyası değil, düzenleyicide açılamaz.",
+  "{name} не является текстовым файлом и не может быть открыт."
+ ],
+ "studio.saved": [
+  "Saxlandı: {name}",
+  "Saved: {name}",
+  "Kaydedildi: {name}",
+  "Сохранено: {name}"
+ ],
+ "studio.overwrite": [
+  "Fayl diskdə dəyişib. Sizin versiya ilə əvəz edilsin?",
+  "The file changed on disk. Overwrite it with your version?",
+  "Dosya diskte değişti. Sizin sürümünüzle değiştirilsin mi?",
+  "Файл изменился на диске. Перезаписать вашей версией?"
+ ],
+ "studio.noShell": [
+  "Terminal tapılmadı. Developer Tools bölməsində yoxla.",
+  "No shell found. Check Developer Tools.",
+  "Kabuk bulunamadı. Developer Tools'u kontrol et.",
+  "Оболочка не найдена. Проверьте Developer Tools."
+ ],
+ "studio.emptyEditor": [
+  "Soldakı ağacdan fayl aç və ya yenisini yarat.",
+  "Open a file from the tree or create a new one.",
+  "Ağaçtan bir dosya aç veya yenisini oluştur.",
+  "Откройте файл из дерева или создайте новый."
+ ],
+ "studio.key.save": [
+  "Saxla",
+  "Save",
+  "Kaydet",
+  "Сохранить"
+ ],
+ "studio.key.find": [
+  "Faylda axtar / əvəz et",
+  "Find / replace in file",
+  "Dosyada bul / değiştir",
+  "Найти / заменить в файле"
+ ],
+ "studio.key.search": [
+  "Bütün layihədə axtar",
+  "Search the whole project",
+  "Tüm projede ara",
+  "Поиск по проекту"
+ ],
+ "studio.key.terminal": [
+  "Terminal",
+  "Terminal",
+  "Terminal",
+  "Терминал"
+ ],
+ "studio.key.split": [
+  "Ekranı böl",
+  "Split view",
+  "Bölünmüş görünüm",
+  "Разделить"
+ ],
+ "studio.key.comment": [
+  "Şərh et / aç",
+  "Toggle comment",
+  "Yorum aç / kapat",
+  "Комментарий"
+ ],
+ "studio.key.multi": [
+  "Çoxlu kursor",
+  "Multiple cursors",
+  "Çoklu imleç",
+  "Несколько курсоров"
+ ],
+ "studio.key.mentor": [
+  "Ghost Mentor",
+  "Ghost Mentor",
+  "Ghost Mentor",
+  "Ghost Mentor"
+ ],
+ "studio.bottom.terminal": [
+  "Terminal",
+  "Terminal",
+  "Terminal",
+  "Терминал"
+ ],
+ "studio.bottom.output": [
+  "Çıxış",
+  "Output",
+  "Çıktı",
+  "Вывод"
+ ],
+ "studio.bottom.problems": [
+  "Problemlər",
+  "Problems",
+  "Sorunlar",
+  "Проблемы"
+ ],
+ "studio.side.explorer": [
+  "Fayllar",
+  "Explorer",
+  "Gezgin",
+  "Проводник"
+ ],
+ "studio.side.search": [
+  "Axtarış",
+  "Search",
+  "Arama",
+  "Поиск"
+ ],
+ "studio.side.git": [
+  "Git",
+  "Git",
+  "Git",
+  "Git"
+ ],
+ "studio.side.build": [
+  "Build / Factory",
+  "Build / Factory",
+  "Derleme / Factory",
+  "Сборка / Factory"
+ ],
+ "studio.terminal.rename": [
+  "Terminalın adı",
+  "Terminal name",
+  "Terminal adı",
+  "Имя терминала"
+ ],
+ "studio.terminal.new": [
+  "Yeni terminal",
+  "New terminal",
+  "Yeni terminal",
+  "Новый терминал"
+ ],
+ "studio.terminal.empty": [
+  "Proqramın içində real terminal: PowerShell, CMD, WSL / Kali. Layihə qovluğunda açılır.",
+  "A real terminal inside the app: PowerShell, CMD, WSL / Kali. Opens in the project folder.",
+  "Uygulamanın içinde gerçek terminal: PowerShell, CMD, WSL / Kali. Proje klasöründe açılır.",
+  "Настоящий терминал внутри приложения: PowerShell, CMD, WSL / Kali. Открывается в папке проекта."
+ ],
+ "studio.closePanel": [
+  "Paneli bağla",
+  "Close panel",
+  "Paneli kapat",
+  "Закрыть панель"
+ ],
+ "studio.output.empty": [
+  "Hələ çıxış yoxdur.",
+  "No output yet.",
+  "Henüz çıktı yok.",
+  "Вывода пока нет."
+ ],
+ "studio.problems.none": [
+  "Problem yoxdur.",
+  "No problems.",
+  "Sorun yok.",
+  "Проблем нет."
+ ],
+ "studio.noRepo": [
+  "Git yoxdur",
+  "no Git",
+  "Git yok",
+  "нет Git"
+ ],
+ "studio.lnCol": [
+  "Sət {line}, Sütun {col}",
+  "Ln {line}, Col {col}",
+  "Sat {line}, Süt {col}",
+  "Стр {line}, Стлб {col}"
+ ],
+ "studio.spaces": [
+  "Boşluq: {n}",
+  "Spaces: {n}",
+  "Boşluk: {n}",
+  "Пробелы: {n}"
+ ],
+ "studio.unsavedTitle": [
+  "Saxlanmamış dəyişikliklər",
+  "Unsaved changes",
+  "Kaydedilmemiş değişiklikler",
+  "Несохранённые изменения"
+ ],
+ "studio.unsavedBody": [
+  "{name} faylında saxlanmamış dəyişikliklər var. Onlardan imtina edilsin?",
+  "{name} has unsaved changes. Discard them?",
+  "{name} dosyasında kaydedilmemiş değişiklikler var. Atılsın mı?",
+  "В {name} есть несохранённые изменения. Отменить их?"
+ ],
+ "studio.discard": [
+  "İmtina et",
+  "Discard",
+  "Vazgeç",
+  "Отменить"
+ ],
+ "studio.rename": [
+  "Adını dəyiş",
+  "Rename",
+  "Yeniden adlandır",
+  "Переименовать"
+ ],
+ "studio.reveal": [
+  "Qovluqda göstər",
+  "Show in folder",
+  "Klasörde göster",
+  "Показать в папке"
+ ],
+ "studio.delete": [
+  "Sil",
+  "Delete",
+  "Sil",
+  "Удалить"
+ ],
+ "studio.deleteTitle": [
+  "Zibil qutusuna atılsın?",
+  "Move to the Recycle Bin?",
+  "Geri Dönüşüm Kutusu'na taşınsın mı?",
+  "Переместить в корзину?"
+ ],
+ "studio.deleteBody": [
+  "{name} zibil qutusuna köçürüləcək (oradan bərpa etmək olar).",
+  "{name} will be moved to the Recycle Bin (you can restore it from there).",
+  "{name} Geri Dönüşüm Kutusu'na taşınacak (oradan geri yüklenebilir).",
+  "{name} будет перемещён в корзину (его можно восстановить)."
+ ],
+ "studio.search.placeholder": [
+  "Layihədə axtar… (Enter)",
+  "Search in project… (Enter)",
+  "Projede ara… (Enter)",
+  "Поиск в проекте… (Enter)"
+ ],
+ "studio.search.busy": [
+  "Axtarılır…",
+  "Searching…",
+  "Aranıyor…",
+  "Поиск…"
+ ],
+ "studio.search.count": [
+  "{n} nəticə",
+  "{n} results",
+  "{n} sonuç",
+  "Результатов: {n}"
+ ],
+ "factory.newProject": [
+  "Yeni layihə",
+  "New project",
+  "Yeni proje",
+  "Новый проект"
+ ],
+ "factory.template": [
+  "Şablon",
+  "Template",
+  "Şablon",
+  "Шаблон"
+ ],
+ "factory.name": [
+  "Layihənin adı",
+  "Project name",
+  "Proje adı",
+  "Имя проекта"
+ ],
+ "factory.parent": [
+  "Harada yaradılsın…",
+  "Where to create…",
+  "Nerede oluşturulsun…",
+  "Где создать…"
+ ],
+ "factory.parentNone": [
+  "Qovluq seçilməyib",
+  "No folder chosen",
+  "Klasör seçilmedi",
+  "Папка не выбрана"
+ ],
+ "factory.create": [
+  "Yarat və aç",
+  "Create and open",
+  "Oluştur ve aç",
+  "Создать и открыть"
+ ],
+ "factory.newNote": [
+  "Seçdiyin qovluğun içində yeni qovluq yaradılır; mövcud fayllara toxunulmur. Asılılıqlar quraşdırılmır — bunu Build panelindən özün başladırsan.",
+  "A new folder is created inside the folder you chose; existing files are never touched. Dependencies are not installed — you start that yourself from the Build panel.",
+  "Seçtiğin klasörün içinde yeni bir klasör oluşturulur; mevcut dosyalara dokunulmaz. Bağımlılıklar kurulmaz — bunu Build panelinden kendin başlatırsın.",
+  "Внутри выбранной папки создаётся новая; существующие файлы не трогаются. Зависимости не устанавливаются — вы запускаете это сами в панели сборки."
+ ],
+ "factory.detected": [
+  "Tapıldı: {stacks}",
+  "Detected: {stacks}",
+  "Algılandı: {stacks}",
+  "Обнаружено: {stacks}"
+ ],
+ "factory.none": [
+  "Tanınan build sistemi tapılmadı.",
+  "No known build system found.",
+  "Bilinen bir derleme sistemi bulunamadı.",
+  "Известная система сборки не найдена."
+ ],
+ "factory.missingTool": [
+  "{tool} quraşdırılmayıb",
+  "{tool} is not installed",
+  "{tool} kurulu değil",
+  "{tool} не установлен"
+ ],
+ "factory.toolchain": [
+  "Alətlər",
+  "Toolchain",
+  "Araç zinciri",
+  "Инструменты"
+ ],
+ "factory.notInstalled": [
+  "quraşdırılmayıb",
+  "not installed",
+  "kurulu değil",
+  "не установлен"
+ ],
+ "factory.redetect": [
+  "Yenidən yoxla",
+  "Detect again",
+  "Tekrar algıla",
+  "Обнаружить снова"
+ ],
+ "factory.cancelled": [
+  "Dayandırıldı",
+  "Cancelled",
+  "İptal edildi",
+  "Отменено"
+ ],
+ "factory.exit": [
+  "Bitdi: kod {code}, {s} s",
+  "Finished: code {code}, {s} s",
+  "Bitti: kod {code}, {s} sn",
+  "Завершено: код {code}, {s} с"
+ ],
+ "factory.ok": [
+  "Uğurlu",
+  "Succeeded",
+  "Başarılı",
+  "Успешно"
+ ],
+ "factory.failed": [
+  "Uğursuz",
+  "Failed",
+  "Başarısız",
+  "Ошибка"
+ ],
+ "factory.askFix": [
+  "Build uğursuz oldu. Jurnala bax, səbəbi izah et və düzəlişi göstər.",
+  "The build failed. Read the log, explain the cause and show the fix.",
+  "Derleme başarısız. Günlüğü oku, nedeni açıkla ve düzeltmeyi göster.",
+  "Сборка не удалась. Прочитай журнал, объясни причину и покажи исправление."
+ ],
+ "factory.askMentor": [
+  "Ghost Mentor-dan kömək al",
+  "Ask Ghost Mentor",
+  "Ghost Mentor'a sor",
+  "Спросить Ghost Mentor"
+ ],
+ "factory.approveTitle": [
+  "Layihənin skriptləri işə salınsın?",
+  "Run this project's scripts?",
+  "Bu projenin betikleri çalıştırılsın mı?",
+  "Запустить скрипты проекта?"
+ ],
+ "factory.approveBody": [
+  "\"{cmd}\" layihənin öz build skriptlərini sənin hüquqlarınla {folder} qovluğunda işə salacaq. Yalnız etibar etdiyin layihələr üçün təsdiqlə. Bu layihə üçün bir dəfə soruşulur.",
+  "\"{cmd}\" will run the project's own build scripts with your rights in {folder}. Approve only for projects you trust. You are asked once per project.",
+  "\"{cmd}\" projenin kendi derleme betiklerini senin yetkilerinle {folder} klasöründe çalıştıracak. Yalnızca güvendiğin projeler için onayla. Proje başına bir kez sorulur.",
+  "«{cmd}» запустит собственные скрипты сборки проекта с вашими правами в {folder}. Подтверждайте только для доверенных проектов. Спрашивается один раз для проекта."
+ ],
+ "factory.approve": [
+  "Etibar edirəm, işə sal",
+  "I trust it, run",
+  "Güveniyorum, çalıştır",
+  "Доверяю, запустить"
+ ],
+ "factory.buildTitle": [
+  "Build, test, paketləmə",
+  "Build, test, package",
+  "Derleme, test, paketleme",
+  "Сборка, тесты, упаковка"
+ ],
+ "factory.current": [
+  "Açıq layihə",
+  "Open project",
+  "Açık proje",
+  "Открытый проект"
+ ],
+ "factory.openStudio": [
+  "Code Studio-da aç",
+  "Open in Code Studio",
+  "Code Studio'da aç",
+  "Открыть в Code Studio"
+ ],
+ "factory.toolMissing": [
+  "Bu alət kompüterdə tapılmadı (Developer Tools-a bax).",
+  "That tool was not found on this computer (see Developer Tools).",
+  "Bu araç bilgisayarda bulunamadı (Developer Tools'a bak).",
+  "Инструмент не найден на компьютере (см. Developer Tools)."
+ ],
+ "factory.pipeline": [
+  "Layihə axını",
+  "Project pipeline",
+  "Proje akışı",
+  "Этапы проекта"
+ ],
+ "factory.ideaTitle": [
+  "İdeya",
+  "Idea",
+  "Fikir",
+  "Идея"
+ ],
+ "factory.ideaHelp": [
+  "Nə qurmaq istədiyini yaz. Ghost Mentor plan, arxitektura və fayl strukturu təklif edəcək (AI lazımdır).",
+  "Describe what you want to build. Ghost Mentor will suggest a plan, architecture and file structure (needs AI).",
+  "Ne yapmak istediğini yaz. Ghost Mentor plan, mimari ve dosya yapısı önerecek (AI gerekir).",
+  "Опишите, что хотите создать. Ghost Mentor предложит план, архитектуру и структуру файлов (нужен ИИ)."
+ ],
+ "factory.ideaPlaceholder": [
+  "Məs.: tapşırıqları izləyən masaüstü proqram, SQLite ilə",
+  "E.g. a desktop to-do app with SQLite",
+  "Örn.: SQLite ile bir masaüstü görev uygulaması",
+  "Напр.: настольное приложение задач с SQLite"
+ ],
+ "factory.planWithAi": [
+  "AI ilə planla",
+  "Plan with AI",
+  "AI ile planla",
+  "Спланировать с ИИ"
+ ],
+ "factory.planPrompt": [
+  "Bu ideya üçün plan hazırla: tələblər, texnologiya seçimi, arxitektura, fayl strukturu, addım-addım iş planı və testlər.",
+  "Make a plan for this idea: requirements, technology choice, architecture, file structure, a step-by-step work plan and tests.",
+  "Bu fikir için plan hazırla: gereksinimler, teknoloji seçimi, mimari, dosya yapısı, adım adım iş planı ve testler.",
+  "Составь план для идеи: требования, выбор технологий, архитектура, структура файлов, пошаговый план и тесты."
+ ],
+ "craft.rules": [
+  "Yalnız sənə məxsus və ya araşdırmağa icazən olan proqramlar. DRM, lisenziya və ya giriş qorumasını keçmək, parol/açar çıxarmaq olmaz. Nəticə müstəqil yeni layihədir, kopiya deyil.",
+  "Only software you own or are allowed to examine. No bypassing DRM, licences or access controls, and no extracting passwords or keys. The result is an independent new project, not a copy.",
+  "Yalnızca sahip olduğun veya incelemene izin verilen yazılımlar. DRM, lisans veya erişim korumasını aşmak, parola/anahtar çıkarmak yok. Sonuç bir kopya değil, bağımsız yeni bir projedir.",
+  "Только ваше ПО или ПО, которое вам разрешено изучать. Никакого обхода DRM, лицензий или защиты доступа и извлечения паролей/ключей. Результат — независимый новый проект, а не копия."
+ ],
+ "craft.mode.clean": [
+  "Clean Room",
+  "Clean Room",
+  "Clean Room",
+  "Clean Room"
+ ],
+ "craft.mode.clean.desc": [
+  "Yalnız müşahidə: ekran, davranış, ölçülər.",
+  "Observation only: screens, behaviour, measurements.",
+  "Yalnızca gözlem: ekranlar, davranış, ölçümler.",
+  "Только наблюдение: экраны, поведение, замеры."
+ ],
+ "craft.mode.deep": [
+  "Dərin analiz",
+  "Deep analysis",
+  "Derin analiz",
+  "Глубокий анализ"
+ ],
+ "craft.mode.deep.desc": [
+  "İcazə verdiyin qovluğun mənbə fayllarını oxuyur.",
+  "Reads the source files of a folder you authorize.",
+  "İzin verdiğin klasörün kaynak dosyalarını okur.",
+  "Читает исходные файлы папки, которую вы разрешили."
+ ],
+ "craft.target": [
+  "Hədəf (nəyi öyrənirsən)",
+  "Target (what you are studying)",
+  "Hedef (neyi inceliyorsun)",
+  "Цель (что вы изучаете)"
+ ],
+ "craft.targetPh": [
+  "Məs.: köhnə daxili proqramımız",
+  "E.g. our old in-house tool",
+  "Örn.: eski şirket içi aracımız",
+  "Напр.: наш старый внутренний инструмент"
+ ],
+ "craft.stage.study": [
+  "Öyrən",
+  "Study",
+  "İncele",
+  "Изучение"
+ ],
+ "craft.stage.build": [
+  "Qur",
+  "Build",
+  "Kur",
+  "Сборка"
+ ],
+ "craft.stage.check": [
+  "Yoxla",
+  "Check",
+  "Kontrol",
+  "Проверка"
+ ],
+ "craft.stage.ready": [
+  "Hazır",
+  "Ready",
+  "Hazır",
+  "Готово"
+ ],
+ "craft.evidence": [
+  "Sübutlar",
+  "Evidence",
+  "Kanıtlar",
+  "Доказательства"
+ ],
+ "craft.evidenceHelp": [
+  "Gördüyünü qeyd et: hər qeydin növü və etibarlılıq dərəcəsi olur.",
+  "Record what you observe: each note has a kind and a confidence level.",
+  "Gözlemlediğini kaydet: her notun bir türü ve güven düzeyi vardır.",
+  "Записывайте наблюдения: у каждой записи есть тип и степень уверенности."
+ ],
+ "craft.evidencePh": [
+  "Məs.: yan menyu 240 px, 6 bölmə",
+  "E.g. side menu is 240 px with 6 sections",
+  "Örn.: yan menü 240 px, 6 bölüm",
+  "Напр.: боковое меню 240 px, 6 разделов"
+ ],
+ "craft.kind.observation": [
+  "Müşahidə",
+  "Observation",
+  "Gözlem",
+  "Наблюдение"
+ ],
+ "craft.kind.screenshot": [
+  "Ekran şəkli",
+  "Screenshot",
+  "Ekran görüntüsü",
+  "Скриншот"
+ ],
+ "craft.kind.measurement": [
+  "Ölçü",
+  "Measurement",
+  "Ölçüm",
+  "Замер"
+ ],
+ "craft.kind.behavior": [
+  "Davranış",
+  "Behaviour",
+  "Davranış",
+  "Поведение"
+ ],
+ "craft.conf.high": [
+  "Yüksək",
+  "High",
+  "Yüksek",
+  "Высокая"
+ ],
+ "craft.conf.medium": [
+  "Orta",
+  "Medium",
+  "Orta",
+  "Средняя"
+ ],
+ "craft.conf.low": [
+  "Aşağı",
+  "Low",
+  "Düşük",
+  "Низкая"
+ ],
+ "craft.deepTitle": [
+  "Mənbə analizi",
+  "Source analysis",
+  "Kaynak analizi",
+  "Анализ исходников"
+ ],
+ "craft.authorize": [
+  "{folder} qovluğuna sahibəm və ya onu araşdırmağa icazəm var.",
+  "I own {folder} or I am allowed to examine it.",
+  "{folder} klasörüne sahibim veya incelemeye iznim var.",
+  "Я владею {folder} или мне разрешено её изучать."
+ ],
+ "craft.runStudy": [
+  "Analizi başlat",
+  "Run analysis",
+  "Analizi başlat",
+  "Запустить анализ"
+ ],
+ "craft.files": [
+  "fayl",
+  "files",
+  "dosya",
+  "файлов"
+ ],
+ "craft.lines": [
+  "sətir",
+  "lines",
+  "satır",
+  "строк"
+ ],
+ "craft.findings": [
+  "Tapıntılar",
+  "Findings",
+  "Bulgular",
+  "Находки"
+ ],
+ "craft.entry": [
+  "Giriş nöqtələri",
+  "Entry points",
+  "Giriş noktaları",
+  "Точки входа"
+ ],
+ "craft.deps": [
+  "Asılılıqlar",
+  "Dependencies",
+  "Bağımlılıklar",
+  "Зависимости"
+ ],
+ "craft.buildTitle": [
+  "Yeni layihəni qur",
+  "Build the new project",
+  "Yeni projeyi kur",
+  "Создать новый проект"
+ ],
+ "craft.buildHelp": [
+  "Hədəfi yaz; Ghost Mentor sübutlardan plan çıxarır, sonra Project Factory ilə layihəni yaradırsan.",
+  "Describe the goal; Ghost Mentor turns the evidence into a plan, then you create the project with Project Factory.",
+  "Hedefi yaz; Ghost Mentor kanıtlardan plan çıkarır, sonra Project Factory ile projeyi oluşturursun.",
+  "Опишите цель; Ghost Mentor составит план по доказательствам, затем создайте проект в Project Factory."
+ ],
+ "craft.goalPh": [
+  "Nə qurmaq istəyirsən? Hansı hissələr eyni, hansılar fərqli olmalıdır?",
+  "What do you want to build? Which parts should match and which should differ?",
+  "Ne kurmak istiyorsun? Hangi kısımlar aynı, hangileri farklı olmalı?",
+  "Что вы хотите создать? Что должно совпадать, а что отличаться?"
+ ],
+ "craft.planPrompt": [
+  "Bu sübutlara əsaslanaraq müstəqil yeni layihə üçün plan hazırla: arxitektura, ekranlar, texnologiya, addımlar. Orijinal kodu kopyalama.",
+  "Based on this evidence, plan an independent new project: architecture, screens, technology, steps. Do not copy original code.",
+  "Bu kanıtlara dayanarak bağımsız yeni bir proje planla: mimari, ekranlar, teknoloji, adımlar. Orijinal kodu kopyalama.",
+  "На основе этих доказательств спланируй независимый новый проект: архитектура, экраны, технологии, шаги. Не копируй исходный код."
+ ],
+ "craft.checkTitle": [
+  "Uyğunluq yoxlaması",
+  "Fidelity check",
+  "Uygunluk kontrolü",
+  "Проверка соответствия"
+ ],
+ "craft.checkHelp": [
+  "Hər bəndi özün yoxla və işarələ.",
+  "Check each item yourself and tick it.",
+  "Her maddeyi kendin kontrol et ve işaretle.",
+  "Проверьте каждый пункт сами и отметьте."
+ ],
+ "craft.check.layout": [
+  "Düzən",
+  "Layout",
+  "Yerleşim",
+  "Макет"
+ ],
+ "craft.check.navigation": [
+  "Naviqasiya",
+  "Navigation",
+  "Gezinme",
+  "Навигация"
+ ],
+ "craft.check.typography": [
+  "Tipoqrafiya",
+  "Typography",
+  "Tipografi",
+  "Типографика"
+ ],
+ "craft.check.colors": [
+  "Rənglər",
+  "Colours",
+  "Renkler",
+  "Цвета"
+ ],
+ "craft.check.responsive": [
+  "Ölçüyə uyğunlaşma",
+  "Responsive",
+  "Duyarlı tasarım",
+  "Адаптивность"
+ ],
+ "craft.check.behavior": [
+  "Davranış",
+  "Behaviour",
+  "Davranış",
+  "Поведение"
+ ],
+ "craft.check.tests": [
+  "Testlər keçir",
+  "Tests pass",
+  "Testler geçiyor",
+  "Тесты проходят"
+ ],
+ "craft.check.build": [
+  "Build uğurlu",
+  "Build succeeds",
+  "Derleme başarılı",
+  "Сборка успешна"
+ ],
+ "craft.engineNote": [
+  "Craft Anything xarici mühərrikdir: quraşdırılıbsa Code Studio terminalından işə sala bilərsən. GhostCoder onu daxil etmir.",
+  "Craft Anything is an external engine: if installed, run it from the Code Studio terminal. GhostCoder does not bundle it.",
+  "Craft Anything harici bir motordur: kuruluysa Code Studio terminalinden çalıştırabilirsin. GhostCoder onu içermez.",
+  "Craft Anything — внешний движок: если установлен, запускайте из терминала Code Studio. GhostCoder его не включает."
+ ],
+ "craft.readyTitle": [
+  "Hazırlıq hesabatı",
+  "Readiness report",
+  "Hazırlık raporu",
+  "Отчёт о готовности"
+ ],
+ "craft.readyCount": [
+  "{done}/{total} yoxlama tamamlanıb, {ev} sübut.",
+  "{done}/{total} checks done, {ev} pieces of evidence.",
+  "{done}/{total} kontrol tamam, {ev} kanıt.",
+  "Проверок: {done}/{total}, доказательств: {ev}."
+ ],
+ "craft.copyReport": [
+  "Hesabatı kopyala",
+  "Copy report",
+  "Raporu kopyala",
+  "Копировать отчёт"
+ ],
+ "craft.reportTitle": [
+  "Reverse Engineering hesabatı",
+  "Reverse engineering report",
+  "Tersine mühendislik raporu",
+  "Отчёт обратной разработки"
+ ],
+ "data.title": [
+  "Ehtiyat nüsxə və bərpa",
+  "Backup and restore",
+  "Yedekleme ve geri yükleme",
+  "Резервная копия и восстановление"
+ ],
+ "data.intro": [
+  "Bütün parametrlər, irəliləyiş, qeydlər və temalar bir .json faylına yazılır. API açarları daxil edilmir.",
+  "All settings, progress, notes and themes are written to one .json file. API keys are never included.",
+  "Tüm ayarlar, ilerleme, notlar ve temalar tek bir .json dosyasına yazılır. API anahtarları dahil edilmez.",
+  "Все настройки, прогресс, заметки и темы сохраняются в один .json файл. API-ключи не включаются."
+ ],
+ "data.export": [
+  "Ehtiyat nüsxə yarat…",
+  "Create backup…",
+  "Yedek oluştur…",
+  "Создать копию…"
+ ],
+ "data.import": [
+  "Ehtiyatdan bərpa et…",
+  "Restore from backup…",
+  "Yedekten geri yükle…",
+  "Восстановить из копии…"
+ ],
+ "data.saved": [
+  "Saxlandı: {path}",
+  "Saved: {path}",
+  "Kaydedildi: {path}",
+  "Сохранено: {path}"
+ ],
+ "data.invalid": [
+  "Bu fayl GhostCoder ehtiyat nüsxəsi deyil.",
+  "This file is not a GhostCoder backup.",
+  "Bu dosya bir GhostCoder yedeği değil.",
+  "Этот файл не является копией GhostCoder."
+ ],
+ "data.restoreConfirm": [
+  "{date} tarixli nüsxə bərpa edilsin? Cari məlumatlar əvəz olunacaq.",
+  "Restore the backup from {date}? Current data will be replaced.",
+  "{date} tarihli yedek geri yüklensin mi? Mevcut veriler değiştirilecek.",
+  "Восстановить копию от {date}? Текущие данные будут заменены."
+ ],
+ "data.restored": [
+  "{n} qeyd bərpa edildi. Proqramı yenidən başlat.",
+  "{n} entries restored. Restart the app.",
+  "{n} kayıt geri yüklendi. Uygulamayı yeniden başlat.",
+  "Восстановлено записей: {n}. Перезапустите приложение."
+ ],
+ "data.auto": [
+  "Avtomatik gündəlik ehtiyat",
+  "Automatic daily backup",
+  "Otomatik günlük yedek",
+  "Ежедневная автокопия"
+ ],
+ "data.autoHint": [
+  "Gündə bir dəfə proqram qovluğuna yazılır, son 7 nüsxə saxlanılır.",
+  "Written once a day to the app folder; the last 7 are kept.",
+  "Günde bir kez uygulama klasörüne yazılır; son 7 yedek saklanır.",
+  "Раз в день в папку приложения; хранятся последние 7."
+ ],
+ "update.auto": [
+  "Yeniləmələri yoxla",
+  "Check for updates",
+  "Güncellemeleri denetle",
+  "Проверять обновления"
+ ],
+ "update.autoHint": [
+  "Gündə bir dəfə GitHub-da yeni versiya axtarır. Heç nə avtomatik yüklənmir.",
+  "Looks for a new version on GitHub once a day. Nothing is downloaded automatically.",
+  "Günde bir kez GitHub'da yeni sürüm arar. Hiçbir şey otomatik indirilmez.",
+  "Раз в день ищет новую версию на GitHub. Ничего не скачивается автоматически."
+ ],
+ "update.check": [
+  "İndi yoxla",
+  "Check now",
+  "Şimdi denetle",
+  "Проверить сейчас"
+ ],
+ "update.latest": [
+  "Ən son versiya quraşdırılıb ({v}).",
+  "You have the latest version ({v}).",
+  "En son sürüm kurulu ({v}).",
+  "Установлена последняя версия ({v})."
+ ],
+ "update.available": [
+  "Yeni versiya var: {v}",
+  "New version available: {v}",
+  "Yeni sürüm var: {v}",
+  "Доступна новая версия: {v}"
+ ],
+ "update.availableBody": [
+  "Hazırkı versiya {v}. Yükləmək üçün Releases səhifəsini aç.",
+  "Current version {v}. Open the Releases page to download.",
+  "Mevcut sürüm {v}. İndirmek için Releases sayfasını aç.",
+  "Текущая версия {v}. Откройте страницу Releases для загрузки."
+ ],
+ "update.unknown": [
+  "Yoxlamaq alınmadı (internet yoxdur?).",
+  "Could not check (no internet?).",
+  "Denetlenemedi (internet yok mu?).",
+  "Не удалось проверить (нет интернета?)."
+ ],
+ "update.releases": [
+  "Releases səhifəsi",
+  "Releases page",
+  "Releases sayfası",
+  "Страница Releases"
+ ],
+ "git.notRepo": [
+  "Bu qovluq Git deposu deyil.",
+  "This folder is not a Git repository.",
+  "Bu klasör bir Git deposu değil.",
+  "Эта папка не является Git-репозиторием."
+ ],
+ "git.init": [
+  "Git deposu yarat",
+  "Initialize repository",
+  "Depo başlat",
+  "Инициализировать репозиторий"
+ ],
+ "git.branch": [
+  "Budaq",
+  "Branch",
+  "Dal",
+  "Ветка"
+ ],
+ "git.newBranch": [
+  "Yeni budaq…",
+  "New branch…",
+  "Yeni dal…",
+  "Новая ветка…"
+ ],
+ "git.changes": [
+  "Dəyişikliklər",
+  "Changes",
+  "Değişiklikler",
+  "Изменения"
+ ],
+ "git.staged": [
+  "Hazırlanmış",
+  "Staged",
+  "Hazırlanan",
+  "Подготовлено"
+ ],
+ "git.message": [
+  "Commit mesajı",
+  "Commit message",
+  "Commit mesajı",
+  "Сообщение коммита"
+ ],
+ "git.commit": [
+  "Commit ({n})",
+  "Commit ({n})",
+  "Commit ({n})",
+  "Коммит ({n})"
+ ],
+ "git.history": [
+  "Tarixçə",
+  "History",
+  "Geçmiş",
+  "История"
+ ],
+ "git.noUpstream": [
+  "Uzaq depo qoşulmayıb — Pull/Push üçün remote əlavə et.",
+  "No remote configured — add a remote for pull/push.",
+  "Uzak depo yok — pull/push için remote ekle.",
+  "Удалённый репозиторий не настроен — добавьте remote для pull/push."
+ ],
+ "hud.project": [
+  "Layihə",
+  "Project",
+  "Proje",
+  "Проект"
+ ],
+ "hud.build": [
+  "Build",
+  "Build",
+  "Derleme",
+  "Сборка"
+ ],
+ "hud.opacity": [
+  "Şəffaflıq",
+  "Opacity",
+  "Opaklık",
+  "Прозрачность"
+ ],
+ "hud.noLocalAi": [
+  "Lokal AI yoxdur",
+  "No local AI",
+  "Yerel AI yok",
+  "Нет локального ИИ"
+ ],
+ "lab.proofIntro": [
+  "Proqramın özünü yoxlayır: tərcümələr, modullar, yaddaş, backend və şəbəkə vəziyyəti.",
+  "Checks the app itself: translations, modules, storage, backend and network state.",
+  "Uygulamanın kendisini denetler: çeviriler, modüller, depolama, backend ve ağ durumu.",
+  "Проверяет само приложение: переводы, модули, хранилище, бэкенд и сеть."
+ ],
+ "lab.browserOnly": [
+  "Brauzerdə işləyir — backend yalnız masaüstü proqramdadır.",
+  "Running in a browser — the backend exists only in the desktop app.",
+  "Tarayıcıda çalışıyor — backend yalnızca masaüstü uygulamada.",
+  "Работает в браузере — бэкенд есть только в настольном приложении."
+ ],
+ "lab.checkProject": [
+  "Layihəni yoxla",
+  "Check project",
+  "Projeyi denetle",
+  "Проверить проект"
+ ],
+ "lab.lawsIntro": [
+  "Aktiv qaydalar {name} layihəsinin fayllarına tətbiq olunur.",
+  "Enabled rules are checked against the files of {name}.",
+  "Etkin kurallar {name} dosyalarına uygulanır.",
+  "Включённые правила проверяются по файлам {name}."
+ ],
+ "lab.needProject": [
+  "Əvvəlcə Code Studio-da layihə aç.",
+  "Open a project in Code Studio first.",
+  "Önce Code Studio'da bir proje aç.",
+  "Сначала откройте проект в Code Studio."
+ ],
+ "lab.ruleName": [
+  "Qaydanın adı",
+  "Rule name",
+  "Kural adı",
+  "Название правила"
+ ],
+ "lab.mustExist": [
+  "Mütləq olmalıdır",
+  "Must exist",
+  "Var olmalı",
+  "Должно быть"
+ ],
+ "lab.addRule": [
+  "Əlavə et",
+  "Add",
+  "Ekle",
+  "Добавить"
+ ],
+ "lab.clean": [
+  "Pozuntu yoxdur ({n} fayl yoxlandı).",
+  "No violations ({n} files checked).",
+  "İhlal yok ({n} dosya denetlendi).",
+  "Нарушений нет (проверено файлов: {n})."
+ ],
+ "lab.found": [
+  "{n} pozuntu tapıldı ({files} fayl yoxlandı).",
+  "{n} violations found ({files} files checked).",
+  "{n} ihlal bulundu ({files} dosya denetlendi).",
+  "Найдено нарушений: {n} (проверено файлов: {files})."
+ ],
+ "lab.check.i18n": [
+  "Tərcümələr",
+  "Translations",
+  "Çeviriler",
+  "Переводы"
+ ],
+ "lab.check.modules": [
+  "Modullar tamamlanıb",
+  "Modules complete",
+  "Modüller tamam",
+  "Модули завершены"
+ ],
+ "lab.check.loaders": [
+  "Modul yükləyiciləri",
+  "Module loaders",
+  "Modül yükleyicileri",
+  "Загрузчики модулей"
+ ],
+ "lab.check.storage": [
+  "Lokal yaddaş",
+  "Local storage",
+  "Yerel depolama",
+  "Локальное хранилище"
+ ],
+ "lab.check.backend": [
+  "Rust backend",
+  "Rust backend",
+  "Rust backend",
+  "Rust-бэкенд"
+ ],
+ "lab.check.offline": [
+  "Şəbəkə",
+  "Network",
+  "Ağ",
+  "Сеть"
+ ],
+ "lab.law.secrets": [
+  "Kodda parol və ya açar yoxdur",
+  "No passwords or keys in code",
+  "Kodda parola veya anahtar yok",
+  "Нет паролей и ключей в коде"
+ ],
+ "lab.law.console": [
+  "console.log qalmayıb",
+  "No leftover console.log",
+  "console.log kalmamış",
+  "Нет забытых console.log"
+ ],
+ "lab.law.debugger": [
+  "debugger qalmayıb",
+  "No leftover debugger",
+  "debugger kalmamış",
+  "Нет забытых debugger"
+ ],
+ "lab.law.todo": [
+  "TODO / FIXME qeydləri",
+  "TODO / FIXME notes",
+  "TODO / FIXME notları",
+  "Заметки TODO / FIXME"
+ ],
+ "lab.law.bigfile": [
+  "Çox böyük fayl yoxdur",
+  "No oversized files",
+  "Aşırı büyük dosya yok",
+  "Нет слишком больших файлов"
+ ],
+ "lab.law.tests": [
+  "Layihədə test var",
+  "The project has tests",
+  "Projede test var",
+  "В проекте есть тесты"
+ ],
+ "mentor.title": [
+  "Ghost Mentor",
+  "Ghost Mentor",
+  "Ghost Mentor",
+  "Ghost Mentor"
+ ],
+ "mentor.settings": [
+  "Parametrlər",
+  "Settings",
+  "Ayarlar",
+  "Настройки"
+ ],
+ "mentor.clear": [
+  "Söhbəti təmizlə",
+  "Clear chat",
+  "Sohbeti temizle",
+  "Очистить чат"
+ ],
+ "mentor.providerLabel": [
+  "AI mənbəyi",
+  "AI provider",
+  "AI sağlayıcı",
+  "Провайдер ИИ"
+ ],
+ "mentor.provider.ollama": [
+  "Ollama (lokal, internetsiz)",
+  "Ollama (local, offline)",
+  "Ollama (yerel, çevrimdışı)",
+  "Ollama (локально, офлайн)"
+ ],
+ "mentor.provider.compatible": [
+  "OpenAI-uyğun server (LM Studio, llama.cpp…)",
+  "OpenAI-compatible server (LM Studio, llama.cpp…)",
+  "OpenAI uyumlu sunucu (LM Studio, llama.cpp…)",
+  "OpenAI-совместимый сервер (LM Studio, llama.cpp…)"
+ ],
+ "mentor.provider.openai": [
+  "OpenAI (onlayn)",
+  "OpenAI (online)",
+  "OpenAI (çevrimiçi)",
+  "OpenAI (онлайн)"
+ ],
+ "mentor.provider.anthropic": [
+  "Anthropic Claude (onlayn)",
+  "Anthropic Claude (online)",
+  "Anthropic Claude (çevrimiçi)",
+  "Anthropic Claude (онлайн)"
+ ],
+ "mentor.provider.gemini": [
+  "Google Gemini (onlayn)",
+  "Google Gemini (online)",
+  "Google Gemini (çevrimiçi)",
+  "Google Gemini (онлайн)"
+ ],
+ "mentor.model": [
+  "Model",
+  "Model",
+  "Model",
+  "Модель"
+ ],
+ "mentor.baseUrl": [
+  "Server ünvanı",
+  "Server address",
+  "Sunucu adresi",
+  "Адрес сервера"
+ ],
+ "mentor.apiKey": [
+  "API açarı",
+  "API key",
+  "API anahtarı",
+  "API-ключ"
+ ],
+ "mentor.keySaved": [
+  "Açar Windows Credential Manager-də saxlanılıb",
+  "Key stored in the system credential store",
+  "Anahtar sistem kimlik deposunda saklı",
+  "Ключ хранится в системном хранилище"
+ ],
+ "mentor.saveKey": [
+  "Açarı saxla",
+  "Save key",
+  "Anahtarı kaydet",
+  "Сохранить ключ"
+ ],
+ "mentor.deleteKey": [
+  "Açarı sil",
+  "Delete key",
+  "Anahtarı sil",
+  "Удалить ключ"
+ ],
+ "mentor.keyNote": [
+  "Açar yalnız sistemin təhlükəsiz yaddaşında saxlanılır, faylda və ya ehtiyat nüsxədə olmur.",
+  "The key is kept only in the system's secure store — never in a file or a backup.",
+  "Anahtar yalnızca sistemin güvenli deposunda tutulur — asla bir dosyada veya yedekte değil.",
+  "Ключ хранится только в защищённом хранилище системы — не в файлах и не в копиях."
+ ],
+ "mentor.modeLabel": [
+  "Rejim",
+  "Mode",
+  "Mod",
+  "Режим"
+ ],
+ "mentor.mode.teacher": [
+  "Müəllim",
+  "Teacher",
+  "Öğretmen",
+  "Учитель"
+ ],
+ "mentor.mode.teacher.desc": [
+  "İpucu və izah verir, hazır cavabı yalnız istəsən göstərir.",
+  "Gives hints and explanations; shows the full answer only if you ask.",
+  "İpucu ve açıklama verir; tam cevabı yalnızca istersen gösterir.",
+  "Даёт подсказки и объяснения; полный ответ — только по запросу."
+ ],
+ "mentor.mode.helper": [
+  "Köməkçi",
+  "Helper",
+  "Yardımcı",
+  "Помощник"
+ ],
+ "mentor.mode.helper.desc": [
+  "Birbaşa tam cavab və işlək kod verir.",
+  "Gives direct, complete answers and working code.",
+  "Doğrudan tam cevap ve çalışan kod verir.",
+  "Даёт прямые полные ответы и рабочий код."
+ ],
+ "mentor.noOllama": [
+  "Ollama tapılmadı.",
+  "Ollama was not found.",
+  "Ollama bulunamadı.",
+  "Ollama не найдена."
+ ],
+ "mentor.noOllamaHow": [
+  "ollama.com-dan quraşdır, sonra terminalda: ollama pull qwen2.5-coder:1.5b — və ya parametrlərdən başqa mənbə seç.",
+  "Install it from ollama.com, then in a terminal: ollama pull qwen2.5-coder:1.5b — or choose another provider in settings.",
+  "ollama.com'dan kur, sonra terminalde: ollama pull qwen2.5-coder:1.5b — veya ayarlardan başka sağlayıcı seç.",
+  "Установите с ollama.com, затем в терминале: ollama pull qwen2.5-coder:1.5b — или выберите другой провайдер."
+ ],
+ "mentor.needKey": [
+  "Bu mənbə üçün API açarı lazımdır.",
+  "This provider needs an API key.",
+  "Bu sağlayıcı için API anahtarı gerekir.",
+  "Для этого провайдера нужен API-ключ."
+ ],
+ "mentor.hello": [
+  "Salam! Kod, xəta və ya mövzu barədə soruş. Code Studio-da kodu seçib \"AI-dan soruş\" da deyə bilərsən.",
+  "Hi! Ask about code, an error or a topic. In Code Studio you can also select code and press \"Ask AI\".",
+  "Merhaba! Kod, hata veya bir konu hakkında sor. Code Studio'da kodu seçip \"AI'ya sor\" da diyebilirsin.",
+  "Привет! Спрашивайте о коде, ошибке или теме. В Code Studio можно выделить код и нажать «Спросить ИИ»."
+ ],
+ "mentor.placeholder": [
+  "Sualını yaz… (Enter — göndər, Shift+Enter — yeni sətir)",
+  "Type your question… (Enter to send, Shift+Enter for a new line)",
+  "Sorunu yaz… (Enter gönder, Shift+Enter yeni satır)",
+  "Ваш вопрос… (Enter — отправить, Shift+Enter — новая строка)"
+ ],
+ "mentor.send": [
+  "Göndər",
+  "Send",
+  "Gönder",
+  "Отправить"
+ ],
+ "mentor.consentTitle": [
+  "Mətn {name} xidmətinə göndərilsin?",
+  "Send text to {name}?",
+  "Metin {name} hizmetine gönderilsin mi?",
+  "Отправлять текст в {name}?"
+ ],
+ "mentor.consentBody": [
+  "Bu onlayn xidmətdir: sualın və əlavə etdiyin kod internet üzərindən onlara göndəriləcək. Gizli məlumat göndərmə. Lokal seçim üçün Ollama istifadə et.",
+  "This is an online service: your question and any code you attach will be sent to it over the internet. Don't send secrets. Use Ollama to stay local.",
+  "Bu çevrimiçi bir hizmettir: sorun ve eklediğin kod internet üzerinden gönderilir. Gizli bilgi gönderme. Yerel kalmak için Ollama kullan.",
+  "Это онлайн-сервис: вопрос и приложенный код будут отправлены через интернет. Не отправляйте секреты. Для локальной работы используйте Ollama."
+ ],
+ "mentor.consentYes": [
+  "Razıyam",
+  "I agree",
+  "Kabul ediyorum",
+  "Согласен"
+ ],
+ "mentor.copy": [
+  "Kopyala",
+  "Copy",
+  "Kopyala",
+  "Копировать"
+ ],
+ "mentor.lookAtThis": [
+  "Buna bax.",
+  "Take a look at this.",
+  "Şuna bak.",
+  "Посмотри на это."
+ ],
+ "mentor.desktopOnly": [
+  "AI söhbəti masaüstü proqramda işləyir.",
+  "AI chat works in the desktop app.",
+  "AI sohbeti masaüstü uygulamada çalışır.",
+  "ИИ-чат работает в настольном приложении."
+ ],
+ "mentor.quick.explainSimple": [
+  "Sadə dillə izah et",
+  "Explain it simply",
+  "Basitçe açıkla",
+  "Объясни просто"
+ ],
+ "mentor.quick.quiz": [
+  "Məni yoxla (3 sual)",
+  "Quiz me (3 questions)",
+  "Beni sına (3 soru)",
+  "Проверь меня (3 вопроса)"
+ ],
+ "mentor.quick.task": [
+  "Mənə kiçik tapşırıq ver",
+  "Give me a small exercise",
+  "Bana küçük bir alıştırma ver",
+  "Дай мне небольшое задание"
+ ],
+ "mentor.quick.review": [
+  "Kodumu yoxla",
+  "Review my code",
+  "Kodumu incele",
+  "Проверь мой код"
+ ],
+ "onb.back": [
+  "Geri",
+  "Back",
+  "Geri",
+  "Назад"
+ ],
+ "onb.next": [
+  "İrəli",
+  "Next",
+  "İleri",
+  "Далее"
+ ],
+ "onb.skip": [
+  "Keç",
+  "Skip",
+  "Atla",
+  "Пропустить"
+ ],
+ "onb.start": [
+  "Başla",
+  "Get started",
+  "Başla",
+  "Начать"
+ ],
+ "onb.replay": [
+  "Tanışlıq turunu yenidən göstər",
+  "Show the welcome tour again",
+  "Tanıtım turunu tekrar göster",
+  "Показать тур снова"
+ ],
+ "onb.welcome.title": [
+  "GhostCoder-ə xoş gəldin",
+  "Welcome to GhostCoder",
+  "GhostCoder'a hoş geldin",
+  "Добро пожаловать в GhostCoder"
+ ],
+ "onb.welcome.body": [
+  "Proqramlaşdırmanı öyrənmək və real proqramlar qurmaq üçün offline ekosistem. Hər şey bu kompüterdə işləyir.",
+  "An offline ecosystem for learning to code and building real software. Everything runs on this computer.",
+  "Kodlamayı öğrenmek ve gerçek yazılım geliştirmek için çevrimdışı bir ekosistem. Her şey bu bilgisayarda çalışır.",
+  "Офлайн-экосистема для обучения программированию и создания настоящих программ. Всё работает на этом компьютере."
+ ],
+ "onb.modes.title": [
+  "İş rejimləri",
+  "Work modes",
+  "Çalışma modları",
+  "Режимы работы"
+ ],
+ "onb.modes.body": [
+  "Öyrən, Qur, Araşdır və s. — rejim menyunu və fonu işinə uyğunlaşdırır.",
+  "Learn, Build, Research and more — a mode tailors the menu and background to your work.",
+  "Öğren, Kur, Araştır ve diğerleri — mod menüyü ve arka planı işine göre ayarlar.",
+  "Учёба, Разработка, Исследование и др. — режим подстраивает меню и фон под работу."
+ ],
+ "onb.studio.title": [
+  "Ghost Code Studio",
+  "Ghost Code Studio",
+  "Ghost Code Studio",
+  "Ghost Code Studio"
+ ],
+ "onb.studio.body": [
+  "Visual Studio tipli redaktor: fayllar, tablar, terminal, build, Git. Layihə qovluğunu aç və yaz.",
+  "A Visual Studio-style editor: files, tabs, terminal, build, Git. Open a project folder and start writing.",
+  "Visual Studio tarzı düzenleyici: dosyalar, sekmeler, terminal, derleme, Git. Bir proje klasörü aç ve yazmaya başla.",
+  "Редактор в стиле Visual Studio: файлы, вкладки, терминал, сборка, Git. Откройте папку проекта и пишите."
+ ],
+ "onb.mentor.title": [
+  "Ghost Mentor",
+  "Ghost Mentor",
+  "Ghost Mentor",
+  "Ghost Mentor"
+ ],
+ "onb.mentor.body": [
+  "Ctrl+J ilə AI köməkçini aç. Ollama ilə tam internetsiz, ya da öz API açarınla işləyir.",
+  "Open the AI helper with Ctrl+J. Works fully offline with Ollama, or with your own API key.",
+  "AI yardımcısını Ctrl+J ile aç. Ollama ile tamamen çevrimdışı veya kendi API anahtarınla çalışır.",
+  "Откройте ИИ-помощника клавишами Ctrl+J. Полностью офлайн с Ollama или с вашим API-ключом."
+ ],
+ "onb.palette.title": [
+  "Komanda paneli",
+  "Command palette",
+  "Komut paleti",
+  "Палитра команд"
+ ],
+ "onb.palette.body": [
+  "Ctrl+K ilə istənilən bölməyə, dərsə və ya əmrə bir anda keç.",
+  "Jump to any section, lesson or command instantly with Ctrl+K.",
+  "Ctrl+K ile herhangi bir bölüme, derse veya komuta anında geç.",
+  "Ctrl+K — мгновенный переход к любому разделу, уроку или команде."
+ ],
+ "onb.personal.title": [
+  "Özünə uyğunlaşdır",
+  "Make it yours",
+  "Kendine göre ayarla",
+  "Настройте под себя"
+ ],
+ "onb.personal.body": [
+  "Parametrlərdə dil, tema, Code Rain, Ghost Pulse və ehtiyat nüsxəni qur. Theme Creator ilə öz temanı yarat.",
+  "Set language, theme, Code Rain, Ghost Pulse and backups in Settings. Create your own theme in Theme Creator.",
+  "Ayarlar'da dil, tema, Code Rain, Ghost Pulse ve yedeklemeyi ayarla. Theme Creator ile kendi temanı oluştur.",
+  "В настройках выберите язык, тему, Code Rain, Ghost Pulse и копии. Свою тему создайте в Theme Creator."
+ ],
+ "themes.useBuiltin": [
+  "Standart tema",
+  "Built-in theme",
+  "Yerleşik tema",
+  "Встроенная тема"
+ ],
+ "themes.import": [
+  "İdxal et…",
+  "Import…",
+  "İçe aktar…",
+  "Импорт…"
+ ],
+ "themes.export": [
+  "İxrac",
+  "Export",
+  "Dışa aktar",
+  "Экспорт"
+ ],
+ "themes.invalid": [
+  "Tema faylı yanlışdır.",
+  "Invalid theme file.",
+  "Geçersiz tema dosyası.",
+  "Неверный файл темы."
+ ],
+ "themes.imported": [
+  "Tema əlavə edildi: {name}",
+  "Theme added: {name}",
+  "Tema eklendi: {name}",
+  "Тема добавлена: {name}"
+ ],
+ "themes.apply": [
+  "Tətbiq et",
+  "Apply",
+  "Uygula",
+  "Применить"
+ ],
+ "themes.edit": [
+  "Redaktə et",
+  "Edit",
+  "Düzenle",
+  "Изменить"
+ ],
+ "themes.duplicate": [
+  "Kopyala",
+  "Duplicate",
+  "Çoğalt",
+  "Дублировать"
+ ],
+ "themes.editor": [
+  "Tema redaktoru",
+  "Theme editor",
+  "Tema düzenleyici",
+  "Редактор темы"
+ ],
+ "themes.previewNote": [
+  "Dəyişikliklər dərhal göstərilir.",
+  "Changes preview live.",
+  "Değişiklikler anında önizlenir.",
+  "Изменения видны сразу."
+ ],
+ "themes.name": [
+  "Adı",
+  "Name",
+  "Ad",
+  "Название"
+ ],
+ "themes.base": [
+  "Əsas",
+  "Base",
+  "Temel",
+  "Основа"
+ ],
+ "themes.linked": [
+  "Bağlı effektlər",
+  "Linked effects",
+  "Bağlı efektler",
+  "Связанные эффекты"
+ ],
+ "themes.save": [
+  "Saxla və tətbiq et",
+  "Save and apply",
+  "Kaydet ve uygula",
+  "Сохранить и применить"
+ ],
+ "themes.deleteTitle": [
+  "Tema silinsin?",
+  "Delete theme?",
+  "Tema silinsin mi?",
+  "Удалить тему?"
+ ],
+ "themes.var.bg": [
+  "Fon",
+  "Background",
+  "Arka plan",
+  "Фон"
+ ],
+ "themes.var.sidebar": [
+  "Yan panel",
+  "Sidebar",
+  "Kenar çubuğu",
+  "Боковая панель"
+ ],
+ "themes.var.card": [
+  "Kart",
+  "Card",
+  "Kart",
+  "Карточка"
+ ],
+ "themes.var.editorBg": [
+  "Redaktor fonu",
+  "Editor background",
+  "Düzenleyici arka planı",
+  "Фон редактора"
+ ],
+ "themes.var.text": [
+  "Mətn",
+  "Text",
+  "Metin",
+  "Текст"
+ ],
+ "themes.var.text2": [
+  "İkinci mətn",
+  "Secondary text",
+  "İkincil metin",
+  "Вторичный текст"
+ ],
+ "themes.var.accent": [
+  "Vurğu",
+  "Accent",
+  "Vurgu",
+  "Акцент"
+ ],
+ "themes.var.accent2": [
+  "İkinci vurğu",
+  "Second accent",
+  "İkinci vurgu",
+  "Второй акцент"
+ ],
+ "themes.var.border": [
+  "Çərçivə",
+  "Border",
+  "Kenarlık",
+  "Граница"
+ ],
+ "themes.var.glow": [
+  "İşıqlanma",
+  "Glow",
+  "Parlama",
+  "Свечение"
+ ],
+ "themes.var.borderGlow": [
+  "Çərçivə işığı",
+  "Border glow",
+  "Kenarlık parlaması",
+  "Свечение границ"
+ ],
+ "themes.var.glass": [
+  "Şüşə qeyri-şəffaflığı",
+  "Glass opacity",
+  "Cam opaklığı",
+  "Непрозрачность стекла"
+ ],
+ "themes.var.radius": [
+  "Künc radiusu",
+  "Corner radius",
+  "Köşe yarıçapı",
+  "Радиус углов"
+ ],
+ "tl.project": [
+  "Layihə",
+  "Project",
+  "Proje",
+  "Проект"
+ ],
+ "tl.allProjects": [
+  "Bütün layihələr",
+  "All projects",
+  "Tüm projeler",
+  "Все проекты"
+ ],
+ "tl.search": [
+  "Hadisələrdə axtar…",
+  "Search events…",
+  "Olaylarda ara…",
+  "Поиск событий…"
+ ],
+ "tl.clear": [
+  "Tarixçəni təmizlə",
+  "Clear history",
+  "Geçmişi temizle",
+  "Очистить историю"
+ ],
+ "tl.clearTitle": [
+  "Bütün tarixçə silinsin?",
+  "Clear the whole history?",
+  "Tüm geçmiş silinsin mi?",
+  "Очистить всю историю?"
+ ],
+ "tl.clearBody": [
+  "Zaman xəttindəki bütün hadisələr bu kompüterdən silinəcək. Bu geri qaytarılmır.",
+  "All timeline events will be removed from this computer. This cannot be undone.",
+  "Zaman çizelgesindeki tüm olaylar bu bilgisayardan silinecek. Geri alınamaz.",
+  "Все события хронологии будут удалены с этого компьютера. Отменить нельзя."
+ ],
+ "tl.empty": [
+  "Hələ hadisə yoxdur. Fayl saxla, build et və ya commit et — burada görünəcək.",
+  "No events yet. Save a file, run a build or commit — it will appear here.",
+  "Henüz olay yok. Bir dosya kaydet, derle veya commit et — burada görünecek.",
+  "Событий пока нет. Сохраните файл, соберите проект или сделайте коммит — они появятся здесь."
+ ],
+ "tl.group.all": [
+  "Hamısı",
+  "All",
+  "Tümü",
+  "Все"
+ ],
+ "tl.group.project": [
+  "Layihələr",
+  "Projects",
+  "Projeler",
+  "Проекты"
+ ],
+ "tl.group.file": [
+  "Fayllar",
+  "Files",
+  "Dosyalar",
+  "Файлы"
+ ],
+ "tl.group.build": [
+  "Build",
+  "Builds",
+  "Derlemeler",
+  "Сборки"
+ ],
+ "tl.group.test": [
+  "Testlər",
+  "Tests",
+  "Testler",
+  "Тесты"
+ ],
+ "tl.group.git": [
+  "Git",
+  "Git",
+  "Git",
+  "Git"
+ ],
+ "tl.group.ai": [
+  "AI",
+  "AI",
+  "AI",
+  "ИИ"
+ ],
+ "tl.group.terminal": [
+  "Terminal",
+  "Terminal",
+  "Terminal",
+  "Терминал"
+ ],
+ "tl.stat.builds": [
+  "Build",
+  "Builds",
+  "Derleme",
+  "Сборок"
+ ],
+ "tl.stat.fails": [
+  "Uğursuz",
+  "Failures",
+  "Başarısız",
+  "Ошибок"
+ ],
+ "tl.stat.commits": [
+  "Commit",
+  "Commits",
+  "Commit",
+  "Коммитов"
+ ],
+ "tl.stat.saves": [
+  "Saxlama",
+  "Saves",
+  "Kaydetme",
+  "Сохранений"
+ ],
+ "tl.type.project.open": [
+  "Layihə açıldı",
+  "Project opened",
+  "Proje açıldı",
+  "Проект открыт"
+ ],
+ "tl.type.project.create": [
+  "Layihə yaradıldı",
+  "Project created",
+  "Proje oluşturuldu",
+  "Проект создан"
+ ],
+ "tl.type.file.save": [
+  "Fayl saxlandı",
+  "File saved",
+  "Dosya kaydedildi",
+  "Файл сохранён"
+ ],
+ "tl.type.file.create": [
+  "Fayl yaradıldı",
+  "File created",
+  "Dosya oluşturuldu",
+  "Файл создан"
+ ],
+ "tl.type.file.delete": [
+  "Fayl silindi",
+  "File deleted",
+  "Dosya silindi",
+  "Файл удалён"
+ ],
+ "tl.type.build.start": [
+  "Build başladı",
+  "Build started",
+  "Derleme başladı",
+  "Сборка начата"
+ ],
+ "tl.type.build.ok": [
+  "Build uğurlu",
+  "Build succeeded",
+  "Derleme başarılı",
+  "Сборка успешна"
+ ],
+ "tl.type.build.fail": [
+  "Build uğursuz",
+  "Build failed",
+  "Derleme başarısız",
+  "Сборка не удалась"
+ ],
+ "tl.type.build.cancel": [
+  "Build dayandırıldı",
+  "Build cancelled",
+  "Derleme iptal edildi",
+  "Сборка отменена"
+ ],
+ "tl.type.test.start": [
+  "Test başladı",
+  "Tests started",
+  "Testler başladı",
+  "Тесты начаты"
+ ],
+ "tl.type.test.ok": [
+  "Testlər keçdi",
+  "Tests passed",
+  "Testler geçti",
+  "Тесты пройдены"
+ ],
+ "tl.type.test.fail": [
+  "Testlər uğursuz",
+  "Tests failed",
+  "Testler başarısız",
+  "Тесты провалены"
+ ],
+ "tl.type.ai.start": [
+  "AI sorğusu",
+  "AI request",
+  "AI isteği",
+  "Запрос к ИИ"
+ ],
+ "tl.type.ai.done": [
+  "AI cavabı",
+  "AI answer",
+  "AI cevabı",
+  "Ответ ИИ"
+ ],
+ "tl.type.ai.error": [
+  "AI xətası",
+  "AI error",
+  "AI hatası",
+  "Ошибка ИИ"
+ ],
+ "tl.type.git.commit": [
+  "Commit",
+  "Commit",
+  "Commit",
+  "Коммит"
+ ],
+ "tl.type.git.branch": [
+  "Budaq dəyişdi",
+  "Branch switched",
+  "Dal değişti",
+  "Смена ветки"
+ ],
+ "tl.type.git.sync": [
+  "Git sinxronizasiya",
+  "Git sync",
+  "Git senkronizasyonu",
+  "Синхронизация Git"
+ ],
+ "tl.type.terminal.open": [
+  "Terminal açıldı",
+  "Terminal opened",
+  "Terminal açıldı",
+  "Терминал открыт"
+ ],
+ "top.online": [
+  "Onlayn",
+  "Online",
+  "Çevrimiçi",
+  "Онлайн"
+ ],
+ "top.offline": [
+  "Oflayn",
+  "Offline",
+  "Çevrimdışı",
+  "Офлайн"
+ ],
+ "top.hud": [
+  "Mini HUD",
+  "Mini HUD",
+  "Mini HUD",
+  "Mini HUD"
+ ],
+ "pulse.idle": [
+  "Gözləyir",
+  "Idle",
+  "Beklemede",
+  "Ожидание"
+ ],
+ "pulse.ai": [
+  "AI düşünür",
+  "AI thinking",
+  "AI düşünüyor",
+  "ИИ думает"
+ ],
+ "pulse.build": [
+  "Build gedir",
+  "Building",
+  "Derleniyor",
+  "Сборка"
+ ],
+ "pulse.test": [
+  "Test gedir",
+  "Testing",
+  "Test ediliyor",
+  "Тестирование"
+ ],
+ "pulse.coding": [
+  "Kod yazılır",
+  "Coding",
+  "Kod yazılıyor",
+  "Пишется код"
+ ],
+ "pulse.success": [
+  "Uğurlu",
+  "Success",
+  "Başarılı",
+  "Успех"
+ ],
+ "pulse.error": [
+  "Xəta",
+  "Error",
+  "Hata",
+  "Ошибка"
+ ],
+ "settings.pulse": [
+  "Ghost Pulse",
+  "Ghost Pulse",
+  "Ghost Pulse",
+  "Ghost Pulse"
+ ],
+ "settings.pulseHint": [
+  "Yuxarı paneldəki ruh real hadisələrə görə rəngini dəyişir: build, test, AI, xəta.",
+  "The ghost in the top bar changes with real events: builds, tests, AI, errors.",
+  "Üst çubuktaki hayalet gerçek olaylara göre değişir: derleme, test, AI, hata.",
+  "Призрак в верхней панели реагирует на реальные события: сборки, тесты, ИИ, ошибки."
+ ],
+ "settings.coderain.custom": [
+  "Öz rəngin",
+  "Custom colour",
+  "Özel renk",
+  "Свой цвет"
+ ],
+ "coderain.color.custom": [
+  "Öz rəngin",
+  "Custom",
+  "Özel",
+  "Свой"
+ ],
+ "coderain.style.project": [
+  "Layihənin dili",
+  "Project language",
+  "Proje dili",
+  "Язык проекта"
+ ],
+ "coderain.style.static": [
+  "Statik (animasiyasız)",
+  "Static (no animation)",
+  "Statik (animasyonsuz)",
+  "Статично (без анимации)"
+ ],
+ "factory.stage.idea": [
+  "İdeya",
+  "Idea",
+  "Fikir",
+  "Идея"
+ ],
+ "factory.stage.plan": [
+  "Plan",
+  "Plan",
+  "Plan",
+  "План"
+ ],
+ "factory.stage.structure": [
+  "Struktur",
+  "Structure",
+  "Yapı",
+  "Структура"
+ ],
+ "factory.stage.code": [
+  "Kod",
+  "Code",
+  "Kod",
+  "Код"
+ ],
+ "factory.stage.test": [
+  "Test",
+  "Test",
+  "Test",
+  "Тест"
+ ],
+ "factory.stage.build": [
+  "Build",
+  "Build",
+  "Derleme",
+  "Сборка"
+ ],
+ "factory.stage.package": [
+  "Paket",
+  "Package",
+  "Paket",
+  "Пакет"
+ ],
+ "factory.stage.publish": [
+  "Nəşr",
+  "Publish",
+  "Yayınla",
+  "Публикация"
+ ],
+ "factory.action.install": [
+  "Asılılıqlar",
+  "Dependencies",
+  "Bağımlılıklar",
+  "Зависимости"
+ ],
+ "factory.action.build": [
+  "Build",
+  "Build",
+  "Derleme",
+  "Сборка"
+ ],
+ "factory.action.test": [
+  "Test",
+  "Test",
+  "Test",
+  "Тесты"
+ ],
+ "factory.action.run": [
+  "İşə sal",
+  "Run",
+  "Çalıştır",
+  "Запуск"
+ ],
+ "factory.action.package": [
+  "Paketlə / quraşdırıcı",
+  "Package / installer",
+  "Paketle / yükleyici",
+  "Упаковка / установщик"
+ ],
+ "factory.tpl.react-vite": [
+  "React + Vite + TypeScript",
+  "React + Vite + TypeScript",
+  "React + Vite + TypeScript",
+  "React + Vite + TypeScript"
+ ],
+ "factory.tpl.react-vite.desc": [
+  "Müasir veb proqram.",
+  "A modern web app.",
+  "Modern bir web uygulaması.",
+  "Современное веб-приложение."
+ ],
+ "factory.tpl.html": [
+  "HTML / CSS / JS",
+  "HTML / CSS / JS",
+  "HTML / CSS / JS",
+  "HTML / CSS / JS"
+ ],
+ "factory.tpl.html.desc": [
+  "Asılılıqsız sadə veb səhifə.",
+  "A simple web page with no dependencies.",
+  "Bağımlılıksız basit bir web sayfası.",
+  "Простая веб-страница без зависимостей."
+ ],
+ "factory.tpl.node-cli": [
+  "Node.js CLI",
+  "Node.js CLI",
+  "Node.js CLI",
+  "Node.js CLI"
+ ],
+ "factory.tpl.node-cli.desc": [
+  "Terminal proqramı və testlər.",
+  "A terminal tool with tests.",
+  "Testli bir terminal aracı.",
+  "Консольная утилита с тестами."
+ ],
+ "factory.tpl.python": [
+  "Python",
+  "Python",
+  "Python",
+  "Python"
+ ],
+ "factory.tpl.python.desc": [
+  "Modul, giriş nöqtəsi və pytest.",
+  "A module, an entry point and pytest.",
+  "Modül, giriş noktası ve pytest.",
+  "Модуль, точка входа и pytest."
+ ],
+ "factory.tpl.rust": [
+  "Rust",
+  "Rust",
+  "Rust",
+  "Rust"
+ ],
+ "factory.tpl.rust.desc": [
+  "Cargo layihəsi, testlərlə.",
+  "A Cargo project with tests.",
+  "Testli bir Cargo projesi.",
+  "Проект Cargo с тестами."
+ ],
+ "factory.tpl.csharp": [
+  "C# / .NET konsol",
+  "C# / .NET console",
+  "C# / .NET konsol",
+  "C# / .NET консоль"
+ ],
+ "factory.tpl.csharp.desc": [
+  "dotnet build ilə qurulan konsol proqramı.",
+  "A console app built with dotnet build.",
+  "dotnet build ile derlenen konsol uygulaması.",
+  "Консольное приложение, собирается dotnet build."
+ ],
+ "factory.tpl.cpp-cmake": [
+  "C++ / CMake",
+  "C++ / CMake",
+  "C++ / CMake",
+  "C++ / CMake"
+ ],
+ "factory.tpl.cpp-cmake.desc": [
+  "CMake ilə C++ proqramı.",
+  "A C++ program built with CMake.",
+  "CMake ile bir C++ programı.",
+  "Программа на C++ с CMake."
+ ],
+ "factory.tpl.go": [
+  "Go",
+  "Go",
+  "Go",
+  "Go"
+ ],
+ "factory.tpl.go.desc": [
+  "Go modulu və test.",
+  "A Go module with a test.",
+  "Testli bir Go modülü.",
+  "Модуль Go с тестом."
+ ],
+ "ut.json": [
+  "JSON",
+  "JSON",
+  "JSON",
+  "JSON"
+ ],
+ "ut.regex": [
+  "Regex",
+  "Regex",
+  "Regex",
+  "Regex"
+ ],
+ "ut.base64": [
+  "Base64",
+  "Base64",
+  "Base64",
+  "Base64"
+ ],
+ "ut.jwt": [
+  "JWT",
+  "JWT",
+  "JWT",
+  "JWT"
+ ],
+ "ut.uuid": [
+  "UUID",
+  "UUID",
+  "UUID",
+  "UUID"
+ ],
+ "ut.hash": [
+  "Hash",
+  "Hash",
+  "Hash",
+  "Хэш"
+ ],
+ "ut.color": [
+  "Rəng",
+  "Colour",
+  "Renk",
+  "Цвет"
+ ],
+ "ut.cron": [
+  "Cron",
+  "Cron",
+  "Cron",
+  "Cron"
+ ],
+ "ut.time": [
+  "Vaxt",
+  "Time",
+  "Zaman",
+  "Время"
+ ],
+ "ut.diff": [
+  "Diff",
+  "Diff",
+  "Diff",
+  "Diff"
+ ],
+ "ut.url": [
+  "URL",
+  "URL",
+  "URL",
+  "URL"
+ ],
+ "ut.input": [
+  "Giriş",
+  "Input",
+  "Girdi",
+  "Ввод"
+ ],
+ "ut.indent": [
+  "Girinti",
+  "Indent",
+  "Girinti",
+  "Отступ"
+ ],
+ "ut.pattern": [
+  "Şablon",
+  "Pattern",
+  "Desen",
+  "Шаблон"
+ ],
+ "ut.flags": [
+  "Bayraqlar",
+  "Flags",
+  "Bayraklar",
+  "Флаги"
+ ],
+ "ut.noMatch": [
+  "Uyğunluq yoxdur.",
+  "No matches.",
+  "Eşleşme yok.",
+  "Совпадений нет."
+ ],
+ "ut.invalid": [
+  "Yanlış giriş.",
+  "Invalid input.",
+  "Geçersiz girdi.",
+  "Неверный ввод."
+ ],
+ "ut.encode": [
+  "Kodla",
+  "Encode",
+  "Kodla",
+  "Кодировать"
+ ],
+ "ut.decode": [
+  "Açıq et",
+  "Decode",
+  "Çöz",
+  "Декодировать"
+ ],
+ "ut.jwtNote": [
+  "Yalnız oxuyur, imzanı yoxlamır. Token kompüterdən çıxmır.",
+  "Decodes only; the signature is not verified. The token never leaves your computer.",
+  "Yalnızca çözer; imza doğrulanmaz. Token bilgisayarından çıkmaz.",
+  "Только декодирует, подпись не проверяется. Токен не покидает компьютер."
+ ],
+ "ut.generate": [
+  "5 ədəd yarat",
+  "Generate 5",
+  "5 tane üret",
+  "Создать 5"
+ ],
+ "ut.cronHelp": [
+  "dəqiqə saat gün ay həftəgünü",
+  "minute hour day month weekday",
+  "dakika saat gün ay haftagünü",
+  "минута час день месяц день_недели"
+ ],
+ "ut.days": [
+  "Bazar,Bazar ertəsi,Çərşənbə axşamı,Çərşənbə,Cümə axşamı,Cümə,Şənbə",
+  "Sunday,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday",
+  "Pazar,Pazartesi,Salı,Çarşamba,Perşembe,Cuma,Cumartesi",
+  "Воскресенье,Понедельник,Вторник,Среда,Четверг,Пятница,Суббота"
+ ],
+ "ut.now": [
+  "İndi",
+  "Now",
+  "Şimdi",
+  "Сейчас"
+ ],
+ "ut.before": [
+  "Əvvəl",
+  "Before",
+  "Önce",
+  "До"
+ ],
+ "ut.after": [
+  "Sonra",
+  "After",
+  "Sonra",
+  "После"
+ ],
+ "wd.title": [
+  "Canlı panel",
+  "Living dashboard",
+  "Canlı pano",
+  "Живая панель"
+ ],
+ "wd.customize": [
+  "Düzənlə",
+  "Customize",
+  "Özelleştir",
+  "Настроить"
+ ],
+ "wd.done": [
+  "Hazır",
+  "Done",
+  "Bitti",
+  "Готово"
+ ],
+ "wd.reset": [
+  "Sıfırla",
+  "Reset",
+  "Sıfırla",
+  "Сбросить"
+ ],
+ "wd.savePreset": [
+  "Düzəni saxla",
+  "Save layout",
+  "Düzeni kaydet",
+  "Сохранить макет"
+ ],
+ "wd.presetName": [
+  "Düzənin adı",
+  "Layout name",
+  "Düzen adı",
+  "Имя макета"
+ ],
+ "wd.resize": [
+  "Ölçünü dəyiş",
+  "Resize",
+  "Boyutlandır",
+  "Изменить размер"
+ ],
+ "wd.system": [
+  "Sistem",
+  "System",
+  "Sistem",
+  "Система"
+ ],
+ "wd.projects": [
+  "Son layihələr",
+  "Recent projects",
+  "Son projeler",
+  "Недавние проекты"
+ ],
+ "wd.activity": [
+  "Son fəaliyyət",
+  "Recent activity",
+  "Son etkinlik",
+  "Последние действия"
+ ],
+ "wd.build": [
+  "Son build",
+  "Last build",
+  "Son derleme",
+  "Последняя сборка"
+ ],
+ "wd.ai": [
+  "AI",
+  "AI",
+  "AI",
+  "ИИ"
+ ],
+ "wd.focus": [
+  "Fokus",
+  "Focus",
+  "Odak",
+  "Фокус"
+ ],
+ "wd.break": [
+  "Fasilə",
+  "Break",
+  "Mola",
+  "Перерыв"
+ ],
+ "wd.favorites": [
+  "Sevimlilər",
+  "Favourites",
+  "Favoriler",
+  "Избранное"
+ ],
+ "wd.week": [
+  "Bu həftə",
+  "This week",
+  "Bu hafta",
+  "Эта неделя"
+ ],
+ "wd.noProjects": [
+  "Hələ layihə yoxdur.",
+  "No projects yet.",
+  "Henüz proje yok.",
+  "Проектов пока нет."
+ ],
+ "wd.noBuilds": [
+  "Hələ build olmayıb.",
+  "No builds yet.",
+  "Henüz derleme yok.",
+  "Сборок пока нет."
+ ],
+ "wd.noFavorites": [
+  "Sevimli yoxdur — bölmələrdə ulduzu bas.",
+  "No favourites — press the star on a section.",
+  "Favori yok — bir bölümde yıldıza bas.",
+  "Нет избранного — нажмите звёздочку в разделе."
+ ],
+ "wd.start": [
+  "Başla",
+  "Start",
+  "Başla",
+  "Старт"
+ ],
+ "wd.stop": [
+  "Dayandır",
+  "Stop",
+  "Durdur",
+  "Стоп"
+ ],
+ "wd.focusDone": [
+  "Fokus bitdi — fasilə ver.",
+  "Focus done — take a break.",
+  "Odak bitti — mola ver.",
+  "Фокус окончен — сделайте перерыв."
+ ],
+ "wd.breakDone": [
+  "Fasilə bitdi — işə qayıt.",
+  "Break over — back to work.",
+  "Mola bitti — işe dön.",
+  "Перерыв окончен — за работу."
+ ]
+}

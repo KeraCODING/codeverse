@@ -1,0 +1,8 @@
+.craft-grid { display: grid; gap: var(--gap); grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); align-items: start; }
+.craft-ev { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; }
+.craft-ev li { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border); font-size: 13px; }
+.craft-ev li .tl-type { grid-column: 1 / -1; }
+.craft-report ul { margin: 4px 0; padding-left: 18px; font-size: 13px; }
+.craft-report h3 { font-size: 0.95em; margin: 10px 0 4px; }
+.page .aic-chip[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 14px -6px var(--glow, transparent); }
+.fx-stages .linklike { display: flex; align-items: center; gap: 6px; text-decoration: none; color: inherit; }

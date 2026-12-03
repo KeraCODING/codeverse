@@ -23,10 +23,11 @@ import { ConfirmDialog } from "../../ui/ConfirmDialog";
 import { resetStudyTime } from "../../core/study/useStudy";
 import { useProfile } from "../../app/TopBar";
 import { GhostHero } from "../../ui/brand/GhostMark";
+import { DataCard } from "./DataCard";
 
 const LOCALE_NAMES: Record<string, string> = { az: "Azərbaycanca", tr: "Türkçe", en: "English", ru: "Русский" };
 
-const SECTIONS = ["general", "appearance", "coderain", "language", "learning", "editor", "privacy", "data", "performance", "planned", "about"] as const;
+const SECTIONS = ["general", "appearance", "coderain", "data", "language", "learning", "editor", "privacy", "performance", "planned", "about"] as const;
 
 const PLANNED = ["ai", "ide", "notifications", "sync", "updates"];
 
@@ -130,7 +131,11 @@ export default function SettingsPage() {
         <RangeField label={t("settings.coderain.density")} value={s.codeRainDensity} min={1} max={10} onChange={set("codeRainDensity")} />
         <SelectField label={t("settings.coderain.color")} value={s.codeRainColor} options={opts(RAIN_COLOR_VALUES, "coderain.color")} onChange={set("codeRainColor")} />
         <SelectField label={t("settings.coderain.style")} value={s.codeRainStyle} options={opts(RAIN_STYLE_VALUES, "coderain.style")} onChange={set("codeRainStyle")} />
+        {s.codeRainColor === "custom" && (
+          <label className="field"><span>{t("settings.coderain.custom")}</span><input type="color" value={s.codeRainCustom} onChange={(e) => void update({ codeRainCustom: e.target.value })} /></label>
+        )}
         <ToggleField label={t("settings.coderain.glow")} value={s.codeRainGlow} onChange={set("codeRainGlow")} />
+        <ToggleField label={t("settings.pulse")} hint={t("settings.pulseHint")} value={s.ghostPulse} onChange={set("ghostPulse")} />
         <p className="muted small">{t("settings.coderain.note")}</p>
       </div>
 
@@ -234,6 +239,8 @@ export default function SettingsPage() {
           ))}
         </ul>
       </div>
+
+      <DataCard />
 
       <div className="card section" id="s-about">
         <h2>{t("settings.about.title")}</h2>

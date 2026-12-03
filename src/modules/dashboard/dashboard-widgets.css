@@ -1,0 +1,20 @@
+.wd { display: grid; gap: 10px; }
+.wd h2 { margin: 0; font-size: 1.05em; }
+.wd-add { gap: 6px; }
+.wd-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); }
+.wd-card { display: grid; gap: 8px; align-content: start; min-height: 120px; }
+.wd-card[data-wide="true"] { grid-column: span 2; }
+@media (max-width: 620px) { .wd-card[data-wide="true"] { grid-column: auto; } }
+.wd-head { display: flex; align-items: center; justify-content: space-between; }
+.wd-head h3 { margin: 0; font-size: 0.85em; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-2); }
+.wd-tools { display: flex; gap: 2px; }
+.wd-tools button { border: 1px solid var(--border); background: var(--bg-2); color: var(--text); border-radius: 6px; width: 24px; height: 24px; cursor: pointer; }
+.wd-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 13px; }
+.wd-state { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); }
+.wd-state.ok { color: var(--success); }
+.wd-state.fail { color: var(--error); }
+.wd-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; height: 90px; align-items: end; }
+.wd-week div { display: grid; grid-template-rows: 1fr auto; height: 100%; text-align: center; font-size: 11px; color: var(--text-2); }
+.wd-week i { align-self: end; display: block; min-height: 2px; border-radius: 4px 4px 0 0; background: linear-gradient(180deg, var(--accent), var(--accent-2)); transition: height var(--dur-slow) var(--ease-out); }
+.wd-focus { display: grid; justify-items: start; gap: 6px; }
+.wd-focus b { font-size: 2em; font-variant-numeric: tabular-nums; }

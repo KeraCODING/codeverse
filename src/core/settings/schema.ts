@@ -18,8 +18,8 @@ export type MotionLevel = (typeof MOTION_LEVELS)[number];
 /** Work modes filter the sidebar; every module stays reachable from search and Ctrl+K. */
 export const WORK_MODES = ["all", "learn", "build", "analyze"] as const;
 export type WorkMode = (typeof WORK_MODES)[number];
-export const RAIN_COLOR_VALUES = ["purple", "blue", "cyan", "accent"] as const;
-export const RAIN_STYLE_VALUES = ["code", "glyphs", "binary"] as const;
+export const RAIN_COLOR_VALUES = ["purple", "blue", "cyan", "accent", "custom"] as const;
+export const RAIN_STYLE_VALUES = ["code", "project", "glyphs", "binary", "static"] as const;
 export const SKILL_LEVELS = ["absolute", "beginner", "intermediate", "advanced", "professional"] as const;
 export const HINT_MODES = ["progressive", "onRequest", "off"] as const;
 export const SOLUTION_MODES = ["afterAttempts", "onRequest", "never"] as const;
@@ -42,12 +42,16 @@ export interface Settings {
   motion: MotionLevel;
   workMode: WorkMode;
   // Ghost Code Rain (animated background)
+  ghostPulse: boolean;
+  autoBackup: boolean;
+  checkUpdates: boolean;
   codeRain: boolean;
   codeRainOpacity: number; // %
   codeRainSpeed: number; // 1..10
   codeRainDensity: number; // 1..10
   codeRainColor: (typeof RAIN_COLOR_VALUES)[number];
   codeRainGlow: boolean;
+  codeRainCustom: string; // #rrggbb, used when codeRainColor = "custom"
   codeRainStyle: (typeof RAIN_STYLE_VALUES)[number];
   // Language
   uiLocale: Locale;
@@ -86,12 +90,16 @@ export const DEFAULT_SETTINGS: Readonly<Settings> = Object.freeze({
   reduceMotion: false,
   motion: "balanced",
   workMode: "all",
+  ghostPulse: true,
+  autoBackup: true,
+  checkUpdates: true,
   codeRain: true,
   codeRainOpacity: 35,
   codeRainSpeed: 4,
   codeRainDensity: 5,
   codeRainColor: "purple",
   codeRainGlow: true,
+  codeRainCustom: "#8b5cf6",
   codeRainStyle: "code",
   uiLocale: "az",
   lessonLocale: "az",
@@ -117,7 +125,8 @@ type Rule =
   | { kind: "enum"; values: readonly string[] }
   | { kind: "int"; min: number; max: number }
   | { kind: "bool" }
-  | { kind: "font" };
+  | { kind: "font" }
+  | { kind: "hex" };
 
 export const RULES: { [K in keyof Settings]: Rule } = {
   startPage: { kind: "enum", values: START_PAGES },
@@ -131,12 +140,16 @@ export const RULES: { [K in keyof Settings]: Rule } = {
   reduceMotion: { kind: "bool" },
   motion: { kind: "enum", values: MOTION_LEVELS },
   workMode: { kind: "enum", values: WORK_MODES },
+  ghostPulse: { kind: "bool" },
+  autoBackup: { kind: "bool" },
+  checkUpdates: { kind: "bool" },
   codeRain: { kind: "bool" },
   codeRainOpacity: { kind: "int", min: 5, max: 60 },
   codeRainSpeed: { kind: "int", min: 1, max: 10 },
   codeRainDensity: { kind: "int", min: 1, max: 10 },
   codeRainColor: { kind: "enum", values: RAIN_COLOR_VALUES },
   codeRainGlow: { kind: "bool" },
+  codeRainCustom: { kind: "hex" },
   codeRainStyle: { kind: "enum", values: RAIN_STYLE_VALUES },
   uiLocale: { kind: "enum", values: LOCALES },
   lessonLocale: { kind: "enum", values: LOCALES },
@@ -169,6 +182,8 @@ export function validateValue(rule: Rule, value: unknown): unknown {
         : undefined;
     case "bool":
       return typeof value === "boolean" ? value : undefined;
+    case "hex":
+      return typeof value === "string" && /^#[0-9a-f]{6}$/i.test(value) ? value : undefined;
     case "font":
       // Font names only: letters, digits, spaces, hyphens. Blocks CSS injection.
       return typeof value === "string" && /^[\p{L}\p{N} \-]{1,48}$/u.test(value) ? value : undefined;

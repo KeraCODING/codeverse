@@ -52,7 +52,13 @@ export const MODULES: ModuleDef[] = [
   { id: "incidents", icon: "alert", group: "practice", phase: 9, status: "done", load: () => import("../modules/incidents/IncidentsPage") },
   // PRACTICE_PLACEHOLDER
 
+  { id: "studio", icon: "code", group: "tools", phase: 11, status: "done", load: () => import("../modules/studio/StudioPage") },
+  { id: "factory", icon: "box", group: "tools", phase: 11, status: "done", load: () => import("../modules/factory/FactoryPage") },
   { id: "devtools", icon: "terminal", group: "tools", phase: 10, status: "done", load: () => import("../modules/devtools/DevToolsPage") },
+  { id: "utilities", icon: "tool", group: "tools", phase: 11, status: "done", load: () => import("../modules/utilities/UtilitiesPage") },
+  { id: "ghostlab", icon: "shield", group: "tools", phase: 11, status: "done", load: () => import("../modules/ghostlab/GhostLabPage") },
+  { id: "craft", icon: "layers", group: "tools", phase: 11, status: "done", load: () => import("../modules/craft/CraftPage") },
+  { id: "timeline", icon: "clock", group: "workspace", phase: 11, status: "done", load: () => import("../modules/timeline/TimelinePage") },
   { id: "aicenter", icon: "gauge", group: "tools", phase: 10, status: "done", load: () => import("../modules/aicenter/AiCenterPage") },
   { id: "explain", icon: "spark", group: "tools", phase: 3, status: "done", load: () => import("../modules/explain/ExplainPage") },
   { id: "search", icon: "search", group: "tools", phase: 3, status: "done", load: () => import("../modules/search/SearchPage") },
@@ -67,6 +73,7 @@ export const MODULES: ModuleDef[] = [
   { id: "notes", icon: "note", group: "workspace", phase: 5, status: "done", load: () => import("../modules/notes/NotesPage") },
   { id: "library", icon: "bookmark", group: "workspace", phase: 5, status: "done", load: () => import("../modules/library/LibraryPage") },
 
+  { id: "themes", icon: "palette", group: "system", phase: 11, status: "done", load: () => import("../modules/themes/ThemesPage") },
   { id: "settings", icon: "gear", group: "system", phase: 1, status: "done", load: () => import("../modules/settings/SettingsPage") },
   { id: "diagnostics", icon: "gauge", group: "system", phase: 1, status: "done", load: () => import("../modules/diagnostics/DiagnosticsPage") },
 ];

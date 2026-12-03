@@ -13,6 +13,7 @@ export interface CodeRainProps {
   style: RainStyle;
   motion: MotionLevel;
   light: boolean;
+  custom?: string;
 }
 
 interface Drop {
@@ -52,8 +53,8 @@ export function CodeRain(p: CodeRainProps) {
     const source = sourceFor(p.style);
     const pick = () => source[(Math.random() * source.length) | 0];
     const accent = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim();
-    const [trailColor, headColor] = paletteFor(p.color, p.light, accent);
-    const fps = prefersReduced() ? 0 : fpsFor(p.motion);
+    const [trailColor, headColor] = paletteFor(p.color, p.light, accent, p.custom);
+    const fps = prefersReduced() || p.style === "static" ? 0 : fpsFor(p.motion);
     const colW = columnWidth(p.density);
 
     const makeChars = () => {
@@ -164,7 +165,7 @@ export function CodeRain(p: CodeRainProps) {
       main?.removeEventListener("scroll", onScroll);
       document.removeEventListener("visibilitychange", onVisibility);
     };
-  }, [p.enabled, p.speed, p.density, p.color, p.glow, p.style, p.motion, p.light]);
+  }, [p.enabled, p.speed, p.density, p.color, p.glow, p.style, p.motion, p.light, p.custom]);
 
   if (!p.enabled) return null;
   return <canvas ref={ref} className="code-rain" aria-hidden="true" style={{ opacity: alpha }} />;

@@ -98,3 +98,8 @@ Planned, in this order, each as its own release that keeps the app buildable:
 
 Not possible in the current environment: building or running the macOS bundle (no macOS runner configured), and
 verifying the Windows taskbar/Start-menu icon by eye (requires installing on a Windows machine).
+
+## Update for 1.0.0
+
+Implemented since 0.6.0: embedded terminal tabs, API providers with keys in the OS credential store, Project Factory builds, split-view editor, Ghost Pulse, Mini HUD, Theme Creator, GhostProof, Ghost Laws, Visual Timeline, Living Dashboard widgets, Reverse Engineering Studio, backups, update check.
+Still open: agent execution/orchestration, Agent Observatory, State Matrix, Contract Radar, Data Journey, Network Simulator, Upgrade Theater, Blackbox recorder, workspace presets, shortcut editor.

@@ -13,6 +13,10 @@ import { CodeRain } from "../ui/fx/CodeRain";
 import { intensityFor } from "../ui/fx/rainConfig";
 import { installPointerEffects, installReveal } from "../ui/fx/interactions";
 import { motionLevel, resolveTheme, systemPrefersDark } from "../core/theme/theme";
+import { GhostMentor } from "../modules/mentor/GhostMentor";
+import { toggleMentor } from "../modules/mentor/store";
+import { Onboarding } from "./Onboarding";
+import { BackgroundJobs } from "./BackgroundJobs";
 
 // Scroll position per module for this session, restored when you come back to a section.
 const scrollMemory = new Map<string, number>();
@@ -70,6 +74,11 @@ export function Shell({ storageWarning }: { storageWarning?: string }) {
   // Ctrl+K / ⌘K opens Universal Search from anywhere (a key listener, not polling).
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === "j") {
+        e.preventDefault();
+        toggleMentor();
+        return;
+      }
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         if (currentRoute() === "search") document.querySelector<HTMLInputElement>(".search-input.big")?.focus();
@@ -147,6 +156,7 @@ export function Shell({ storageWarning }: { storageWarning?: string }) {
         style={settings.codeRainStyle}
         motion={motion}
         light={light}
+        custom={settings.codeRainCustom}
       />
       <a className="skip-link" href="#main">
         {t("nav.skip")}
@@ -166,6 +176,9 @@ export function Shell({ storageWarning }: { storageWarning?: string }) {
           </div>
         </Suspense>
       </main>
+      <GhostMentor where={t(`module.${id}.title`)} />
+      <Onboarding />
+      <BackgroundJobs />
       {paletteOpen && (
         <Suspense fallback={null}>
           <CommandPalette onClose={() => setPaletteOpen(false)} />

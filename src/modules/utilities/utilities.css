@@ -1,0 +1,14 @@
+.ut-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.ut-tabs .aic-chip[aria-selected="true"] { border-color: var(--accent); color: var(--accent); box-shadow: 0 0 14px -6px var(--glow, transparent); }
+.ut-body { display: grid; gap: 10px; animation: gc-pop var(--dur) var(--ease-out) both; }
+.ut-field { display: grid; gap: 4px; font-size: 13px; }
+.ut-field textarea, .ut-field input, .ut-body input.mono { width: 100%; box-sizing: border-box; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-2); color: var(--text); font-family: var(--code-font); font-size: 13px; }
+.ut-out { position: relative; }
+.ut-out pre, .ut-diff { margin: 0; padding: 10px 12px; border-radius: 8px; background: var(--bg-2); border: 1px solid var(--border); white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; max-height: 420px; overflow: auto; }
+.ut-out .btn { position: absolute; top: 6px; right: 6px; }
+.ut-err { color: var(--error); }
+.ut-two { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.ut-diff span[data-tag="-"] { color: var(--error); background: color-mix(in srgb, var(--error) 10%, transparent); }
+.ut-diff span[data-tag="+"] { color: var(--success); background: color-mix(in srgb, var(--success) 10%, transparent); }
+.ut-swatch { width: 48px; height: 28px; border-radius: 6px; border: 1px solid var(--border); }
+.mono { font-family: var(--code-font); }

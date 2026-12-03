@@ -1,0 +1,16 @@
+.tl-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+.tl-stats .hero-stat { display: grid; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--card); }
+.tl-stats b { font-size: 1.6em; font-variant-numeric: tabular-nums; }
+.tl-filters { gap: 6px; align-items: center; }
+.tl-filters .aic-chip[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.tl-filters select, .tl-filters input { padding: 6px 8px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-2); color: var(--text); }
+.tl-date { font-size: 0.85em; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-2); margin: 18px 0 6px; }
+.tl-list { list-style: none; margin: 0; padding: 0 0 0 18px; border-left: 2px solid color-mix(in srgb, var(--accent) 35%, transparent); display: grid; gap: 8px; }
+.tl-item { position: relative; }
+.tl-dot { position: absolute; left: -25px; top: 14px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--bg), 0 0 10px var(--glow, transparent); }
+.tl-item[data-kind="ok"] .tl-dot, .tl-item[data-kind="commit"] .tl-dot { background: var(--success); }
+.tl-item[data-kind="fail"] .tl-dot, .tl-item[data-kind="error"] .tl-dot { background: var(--error); }
+.tl-item[data-group="ai"] .tl-dot { background: var(--accent-2); }
+.tl-card { display: grid; gap: 2px; width: 100%; text-align: left; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: var(--text); cursor: pointer; font: inherit; }
+.tl-type { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); }
+.tl-detail { margin: 4px 0 0; padding: 8px 10px; border-radius: 8px; background: var(--bg-2); white-space: pre-wrap; font-size: 12px; max-height: 260px; overflow: auto; animation: gc-pop var(--dur) var(--ease-out) both; }

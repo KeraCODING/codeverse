@@ -1,0 +1,32 @@
+/* Ghost Mentor drawer */
+.mentor { position: fixed; top: 0; right: 0; bottom: 0; width: min(440px, 100vw); z-index: 60; display: flex; flex-direction: column; background: var(--card); border-left: 1px solid var(--line-strong, var(--border)); box-shadow: -20px 0 60px -20px rgb(0 0 0 / 0.6); animation: gc-in-right var(--dur-slow) var(--ease-out) both; }
+:root[data-skin="cyber"] .mentor { background: linear-gradient(180deg, rgb(139 92 246 / 0.08), transparent 30%), #0d0b18; }
+.mentor-head { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--line, var(--border)); }
+.mentor-title { display: grid; flex: 1; min-width: 0; }
+.mentor-title span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mentor-cfg { display: grid; gap: 8px; padding: 12px 14px; border-bottom: 1px solid var(--line, var(--border)); animation: gc-pop var(--dur) var(--ease-out) both; }
+.mentor-cfg .field { display: grid; gap: 4px; font-size: 13px; }
+.mentor-cfg input, .mentor-cfg select { width: 100%; padding: 6px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg-2); color: var(--text); }
+.mentor-cfg .btn[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.mentor-setup { margin: 10px 14px 0; padding: 10px 12px; border-radius: 8px; border: 1px dashed var(--line-strong, var(--border)); display: grid; gap: 6px; }
+.mentor-setup p { margin: 0; }
+.mentor-list { flex: 1; overflow: auto; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+.mentor-empty { margin: auto 0; text-align: center; color: var(--text-2); }
+.mentor-quick { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 10px; }
+.mentor-msg { max-width: 92%; padding: 8px 12px; border-radius: 12px; font-size: 13.5px; line-height: 1.55; animation: gc-pop var(--dur) var(--ease-out) both; overflow-wrap: anywhere; }
+.mentor-msg p { margin: 0 0 6px; }
+.mentor-msg p:last-child { margin-bottom: 0; }
+.mentor-msg.user { align-self: flex-end; background: linear-gradient(135deg, #6d4be0, #4f62e0); color: #fff; border-bottom-right-radius: 4px; }
+:root:not([data-skin="cyber"]) .mentor-msg.user { background: var(--accent); color: var(--on-accent); }
+.mentor-msg.assistant { align-self: flex-start; background: var(--bg-2); border: 1px solid var(--line, var(--border)); border-bottom-left-radius: 4px; }
+.mentor-msg.error { border-color: color-mix(in srgb, var(--error) 50%, transparent); color: var(--error); }
+.md ul { margin: 4px 0 6px; padding-left: 18px; }
+.md code { font-family: var(--code-font); font-size: 0.92em; background: color-mix(in srgb, var(--accent) 12%, transparent); padding: 1px 4px; border-radius: 4px; }
+.md-code { margin: 6px 0; border-radius: 8px; overflow: hidden; border: 1px solid var(--line, var(--border)); }
+.md-code-bar { display: flex; justify-content: space-between; padding: 3px 8px; font-size: 11px; color: var(--text-2); background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.md-code-bar button { border: 0; background: none; color: var(--accent); cursor: pointer; font-size: 11px; }
+.md-code pre { margin: 0; padding: 8px 10px; overflow-x: auto; background: #0b0915; color: #e6e0f8; }
+.md-code pre code { background: none; padding: 0; }
+.mentor-input { display: flex; gap: 8px; align-items: flex-end; padding: 10px 14px 14px; border-top: 1px solid var(--line, var(--border)); }
+.mentor-input textarea { flex: 1; resize: none; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line-strong, var(--border)); background: var(--bg-2); color: var(--text); font: inherit; font-size: 13.5px; max-height: 160px; }
+.mentor-consent { position: absolute; left: 14px; right: 14px; bottom: 80px; padding: 12px 14px; border-radius: 10px; background: var(--card); border: 1px solid var(--accent); box-shadow: var(--shadow-pop, 0 10px 30px rgb(0 0 0 / 0.5)); animation: gc-pop var(--dur) var(--ease-spring) both; }

@@ -14,6 +14,7 @@ import { toggleFavorite, useFavorites, useRecent } from "../../core/activity/act
 import { useProfile } from "../../app/TopBar";
 import { GROUPS } from "../../app/modules";
 import { GhostHero, EmptyState } from "../../ui/brand/GhostMark";
+import { Widgets } from "./Widgets";
 
 const QUICK: { href: string; icon: IconName; title: string; sub: string }[] = [
   { href: "#/lessons", icon: "book", title: "hero.q.lessons", sub: "hero.q.lessonsSub" },
@@ -108,6 +109,7 @@ export default function Dashboard() {
     <section className="page" aria-labelledby="page-title">
       <Hero completed={completed} resumeHref={resume ? `#/languages/${resume.language}/${resume.id}` : "#/lessons"} resumeTitle={resume ? tx(resume.title) : null} />
       <h1 id="page-title" className="sr-only">{t("dashboard.title")}</h1>
+      <Widgets />
 
       <nav className="quick stagger" aria-label={t("hero.quick")}>
         {QUICK.map((q) => (

@@ -1,0 +1,12 @@
+.th-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.th-card { display: grid; gap: 8px; padding: 12px; border-radius: 12px; border: 2px solid; }
+.th-card[data-active="true"] { box-shadow: 0 0 22px -8px var(--glow, transparent); }
+.th-preview { height: 54px; border: 1px solid; display: flex; align-items: center; gap: 6px; padding: 0 10px; }
+.th-preview span { width: 18px; height: 18px; border-radius: 50%; }
+.th-preview i { margin-left: auto; font-style: normal; font-weight: 700; }
+.th-card .btn { background: rgb(255 255 255 / 0.06); color: inherit; border-color: currentColor; }
+.th-editor { display: grid; gap: 10px; animation: gc-pop var(--dur-slow) var(--ease-out) both; }
+.th-fields { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+.th-color { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.th-color input { width: 36px; height: 28px; padding: 0; border: 1px solid var(--border); border-radius: 6px; background: none; }
+.th-editor .field input[type="range"] { width: 100%; }

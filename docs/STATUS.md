@@ -371,3 +371,9 @@ preferences are stored now and labelled with the phase that will use them.
   font files, to save size; Inter and JetBrains Mono appear only if installed.
 * Study time is not tracked yet, because there are no lessons (phase 2); the dashboard says so.
 * Test coverage is unit-level only; no end-to-end test runner yet.
+
+## 1.0.0 (2026-12-03)
+
+Shipped: Ghost Code Studio (editor, explorer, tabs, split, search, terminal, build, Git), Ghost Mentor AI chat, Project Factory with templates, Developer Utilities, Ghost Lab (GhostProof + Ghost Laws), Reverse Engineering Studio, Visual Timeline, Ghost Pulse, Mini HUD, dashboard widgets, Theme Creator, tray + global shortcut, backup/restore + daily auto backup, update check, onboarding, portable build.
+Verified: `tsc`, 418 Vitest tests, `cargo clippy` (0 warnings), 49 Rust unit tests (fs sandbox, build detection, git parsing, AI stream parsing, scaffolding), browser render of every new page, Windows CI build.
+Not done: shortcut editor, workspace layout presets, language server / debugger, agent orchestration, the remaining concept systems — see `docs/releases/1.0.0.md`.
